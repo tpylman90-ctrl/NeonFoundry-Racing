@@ -14,6 +14,7 @@ public static class NeonFoundryUnityBuild
     private const string ScenePath = "Assets/Scenes/FoundryGarage.unity";
     private const string CraftPath = "Assets/Resources/Foundry/ForgeReviewCraft.obj";
     private const string GaragePath = "Assets/Resources/Foundry/FoundryGarage.obj";
+    private const string WalkGeometryPath = "Assets/Resources/Foundry/GarageWalkSurfaces.obj";
     private const string CellStationPath = "Assets/Resources/Foundry/NF_BW01_R6_UnityInspection.fbx";
     private const string HmiTexturePath = "Assets/Resources/Foundry/NF_BW01_R6_HMI_LCD.png";
     private const string RendererPath = "Assets/Settings/FoundryRenderer.asset";
@@ -29,6 +30,7 @@ public static class NeonFoundryUnityBuild
         EnsureFolder(MaterialsPath);
         Require(CraftPath);
         Require(GaragePath);
+        Require(WalkGeometryPath);
         Require(CellStationPath);
         Require(HmiTexturePath);
 
@@ -327,30 +329,47 @@ public static class NeonFoundryUnityBuild
         mat.SetTextureScale("_BaseMap", tiling);
         EditorUtility.SetDirty(mat);
     }
-    /// <summary>Lightweight walkable proxy geometry, without attaching expensive
-    /// collision meshes to the detailed batched 3D environment.</summary>
+    /// <summary>Use the actual Blender export transform for floor, stairs
+    /// and raised deck. No hand-converted Z/Y constants; this OBJ was exported
+    /// by the same Blender scene and OBJ axis settings as the visible garage.
+    /// 26 tiny mesh colliders are much cheaper than detailed prop colliders.</summary>
     private static void SetupWalkableSurfaces()
     {
-        var root = new GameObject("Walkable | collision proxies");
-        AddWalkBox(root.transform, "Garage floor", new Vector3(0,-.22f,0),
-            new Vector3(35,.32f,37));
-        // Mirror exact Blender tread coordinates and the raised deck.
-        // Keeping render and collision geometry consistent avoids invisible
-        // steps, inaccessible top landings and camera/floor mismatches.
-        AddWalkBox(root.transform, "Observation deck", new Vector3(12.5125f,4.35f,-13.725f),
-            new Vector3(9.525f,.25f,9.0f));
-        for(int i=0;i<24;i++)
-            AddWalkBox(root.transform, "Access stair " + (i+1),
-                new Vector3(9.35f,.12f+i*.184f,-(-1.20f+i*.46f)),
-                new Vector3(2f,.16f,.446f));
-    }
-    private static void AddWalkBox(Transform root, string label, Vector3 center, Vector3 dimensions)
-    {
-        var obj = new GameObject(label);
-        obj.transform.SetParent(root,false);
-        obj.transform.position = center;
-        var collider = obj.AddComponent<BoxCollider>();
-        collider.size = dimensions;
+        var proxy=Instantiate(WalkGeometryPath,"Walkable | Blender exact source coordinates");
+        proxy.transform.position=Vector3.zero;
+        proxy.transform.rotation=Quaternion.identity;
+        var filters=proxy.GetComponentsInChildren<MeshFilter>(true);
+        if(filters.Length<1)throw new Exception("WalkSurface OBJ has no meshes");
+        int triangleTotal=0,meshCount=0;
+        Bounds all=new Bounds(Vector3.zero,Vector3.zero);
+        bool haveBounds=false;
+        foreach(var f in filters)
+        {
+            if(f.sharedMesh==null)continue;
+            var go=f.gameObject;
+            var collider=go.AddComponent<MeshCollider>();
+            collider.sharedMesh=f.sharedMesh;
+            collider.convex=false;
+            var r=go.GetComponent<Renderer>();
+            if(r!=null)
+            {
+                if(!haveBounds){all=r.bounds;haveBounds=true;}
+                else all.Encapsulate(r.bounds);
+                // This is an invisible collision-only import, never duplicate
+                // the visible stairs/deck geometry or their draw calls.
+                r.enabled=false;
+            }
+            triangleTotal+=f.sharedMesh.triangles.Length/3;
+            meshCount++;
+        }
+        if(meshCount<1 || triangleTotal<200 || triangleTotal>4000)
+            throw new Exception("Unexpected stair collider mesh count/triangles "+
+                meshCount+" / "+triangleTotal);
+        if(!haveBounds || all.size.x<25f || all.size.z<28f ||
+           all.size.y<4.1f || all.size.y>5.0f)
+            throw new Exception("Walk collision OBJ scale/axes mismatch "+all.size);
+        Debug.Log("NF_WALK_SOURCE_MESH_COLLIDERS_OK meshes="+meshCount+
+                  " triangles="+triangleTotal+" world="+all);
     }
     private static void SetupEnvironment()
     {
@@ -453,7 +472,7 @@ public static class NeonFoundryUnityBuild
         PrepareScene();
         PlayerSettings.companyName="Neon Foundry";
         PlayerSettings.productName="Neon Foundry Garage Preview";
-        PlayerSettings.bundleVersion="0.3.2";
+        PlayerSettings.bundleVersion="0.3.3";
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,
             "com.tpylman.neonfoundryracing.unityreview");
