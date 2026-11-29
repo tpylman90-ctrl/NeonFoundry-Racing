@@ -27,7 +27,7 @@ assert math.isclose(deck_rear,back_inner,abs_tol=.002)
 assert deck_left<7.80 and math.isclose(deck_front,9.225,abs_tol=.002)
 assert 'box("DECK | elevated overlook",(12.5125,13.725,DECK_Z),(9.525,9.0,.25)' in gen
 assert 'box("WALK | Deck",(12.5125,13.725,4.35),(9.525,9.0,.25)' in gen
-assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes,min_bytes=4000)' in gen
 assert 'new Vector3(12.50f, 4.50f, -14.0f)' in editor
 
 # Actual tread top meets true balcony top with a walkable small rise.
@@ -39,7 +39,7 @@ assert 0<deck_top-step_last_top<.10
 assert abs(last_y-deck_front)<.25
 assert "STAIR_COUNT=24" in gen and 'STAIR_X=9.35' in gen
 assert 'for i in range(STAIR_COUNT):' in gen
-assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes,min_bytes=4000)' in gen
 assert 'for x in (7.82,10.64,12.02,13.8,15.5,17.19):' in detail
 # Guard rails leave room at actual landing and ascend with the treads.
 assert 'start=(sx,-1.40,.88)' in detail
@@ -68,7 +68,7 @@ assert 'GarageWalkSurfaces.obj' in editor
 # once in visible batched OBJ and once as an invisible 26-box collision OBJ.
 assert 'forward_axis="NEGATIVE_Z",up_axis="Y"' in gen
 assert 'export_obj("FoundryGarage.obj",garage)' in gen
-assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes,min_bytes=4000)' in gen
 assert 'len(collision_meshes)==26' in gen
 
 # Treads as authored rise monotonically and meet the deck within 10cm.
