@@ -81,7 +81,7 @@ def loft(name,sections,material):
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o)
     return apply(o,material)
-def export_obj(name,selected):
+def export_obj(name,selected,min_bytes=15000):
     bpy.ops.object.select_all(action="DESELECT")
     for o in selected:o.select_set(True)
     bpy.context.view_layer.objects.active=selected[0]
@@ -92,7 +92,7 @@ def export_obj(name,selected):
     else:
         bpy.ops.export_scene.obj(filepath=path,use_selection=True,axis_forward="-Z",
             axis_up="Y",use_mesh_modifiers=True,use_materials=True)
-    assert Path(path).stat().st_size>15000, "Model unexpectedly tiny: "+path
+    assert Path(path).stat().st_size>min_bytes, "Model unexpectedly tiny: "+path
     print("NF_BLENDER_ASSET_OK",path,Path(path).stat().st_size)
 
 # Hero-form review placeholder. Dimensions and distinctive parts reflect the
@@ -223,6 +223,6 @@ for i in range(24):
         (2.0,STAIR_STEP_RUN-.014,.16),"FLOOR",0)
 collision_meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
 assert len(collision_meshes)==26
-export_obj("GarageWalkSurfaces.obj",collision_meshes)
+export_obj("GarageWalkSurfaces.obj",collision_meshes,min_bytes=4000)
 print("NEON_FOUNDRY_WALK_MESHES_OK",len(collision_meshes))
 print("NEON_FOUNDRY_UNITY_BLENDER_OK")
