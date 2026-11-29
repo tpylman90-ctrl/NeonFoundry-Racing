@@ -38,8 +38,8 @@ last_y=first_y+(n-1)*step_run
 assert 0<deck_top-step_last_top<.10
 assert abs(last_y-deck_front)<.25
 assert "STAIR_COUNT=24" in gen and 'STAIR_X=9.35' in gen
-assert 'for(int i=0;i<24;i++)' in editor
-assert 'new Vector3(9.35f,.12f+i*.184f,-(-1.20f+i*.46f))' in editor
+assert 'for i in range(STAIR_COUNT):' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
 assert 'for x in (7.82,10.64,12.02,13.8,15.5,17.19):' in detail
 # Guard rails leave room at actual landing and ascend with the treads.
 assert 'start=(sx,-1.40,.88)' in detail
