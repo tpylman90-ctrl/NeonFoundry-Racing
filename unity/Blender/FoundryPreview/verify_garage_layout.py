@@ -26,8 +26,8 @@ assert math.isclose(deck_right,right_inner,abs_tol=.002)
 assert math.isclose(deck_rear,back_inner,abs_tol=.002)
 assert deck_left<7.80 and math.isclose(deck_front,9.225,abs_tol=.002)
 assert 'box("DECK | elevated overlook",(12.5125,13.725,DECK_Z),(9.525,9.0,.25)' in gen
-assert 'new Vector3(12.5125f,4.35f,-13.725f)' in editor
-assert 'new Vector3(9.525f,.25f,9.0f)' in editor
+assert 'box("WALK | Deck",(12.5125,13.725,4.35),(9.525,9.0,.25)' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
 assert 'new Vector3(12.50f, 4.50f, -14.0f)' in editor
 
 # Actual tread top meets true balcony top with a walkable small rise.
