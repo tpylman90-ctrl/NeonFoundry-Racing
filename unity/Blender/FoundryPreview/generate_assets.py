@@ -209,4 +209,20 @@ upgrade_garage(box,cyl,tor,loft,M)
 garage=merge_by_material()
 author_texture_maps(OUT)
 export_obj("FoundryGarage.obj",garage)
+# Walk collision MUST be exported with the exact same Blender->Unity OBJ
+# axis conversion as the visible garage. Former hard-coded Unity positions
+# and a camera-teleport "height" script were on the opposite stair footprint.
+# Keep the walk meshes as 26 separate cheap boxes (~312 triangles overall).
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.delete(use_global=False)
+box("WALK | Floor", (0,0,-.22), (35,37,.32), "FLOOR",0)
+box("WALK | Deck",(12.5125,13.725,4.35),(9.525,9.0,.25),"FLOOR",0)
+for i in range(24):
+    box("WALK | Stair %02d" % (i+1),
+        (STAIR_X,STAIR_START_Y+i*STAIR_STEP_RUN,.12+i*STAIR_RISE),
+        (2.0,STAIR_STEP_RUN-.014,.16),"FLOOR",0)
+collision_meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+assert len(collision_meshes)==26
+export_obj("GarageWalkSurfaces.obj",collision_meshes)
+print("NEON_FOUNDRY_WALK_MESHES_OK",len(collision_meshes))
 print("NEON_FOUNDRY_UNITY_BLENDER_OK")
