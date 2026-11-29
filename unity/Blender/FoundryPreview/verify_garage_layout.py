@@ -45,22 +45,36 @@ assert 'for x in (7.82,10.64,12.02,13.8,15.5,17.19):' in detail
 assert 'start=(sx,-1.40,.88)' in detail
 assert 'end=(sx,9.67,5.34)' in detail
 
-# Confirm movement no longer relies on raycast finding deck vs tread.
-assert 'Mathf.FloorToInt((1.20f-walker.z+.23f)/.46f)' in viewer
-assert 'if (inDeck && walker.y >= 5.10f)' in viewer
+# Walk controls must have physical capsule collision and cannot teleport
+# vertically via a hard-coded analytic step height or arbitrary raycast.
+assert 'CharacterController walkingCapsule' in viewer
+assert 'walkingCapsule.stepOffset=.31f' in viewer
+assert 'walkingCapsule.Move(horizontal+Vector3.up' in viewer
+assert 'walker.y=Mathf.MoveTowards' not in viewer
+assert 'Mathf.FloorToInt((1.20f-walker.z' not in viewer
+assert 'transform.SetPositionAndRotation(walker' not in viewer
 assert 'new Vector3(9.35f,1.64f,2.65f)' in viewer
 assert 'walkYaw = 180f;' in viewer
 assert '"STAIR ENTRY"' in viewer
+assert 'GarageWalkSurfaces.obj' in gen
+assert 'NEON_FOUNDRY_WALK_MESHES_OK' in gen
+assert 'const string WalkGeometryPath' in editor
+assert 'collider.sharedMesh=f.sharedMesh' in editor
+assert 'NF_WALK_SOURCE_MESH_COLLIDERS_OK' in editor
+assert 'AddWalkBox(' not in editor
+assert 'GarageWalkSurfaces.obj' in editor
 
-# Stand at first tread and walk toward negative Unity Z; ascent must be
-# monotonically increasing and top tread accessible without a >10cm jump.
-heights=[]
-for i in range(n):
-    center_unity_z=-(first_y+i*step_run)
-    idx=max(0,min(n-1,math.floor((1.20-center_unity_z+.23)/.46)))
-    heights.append(.20+idx*.184)
-assert len(heights)==24 and all(a<=b for a,b in zip(heights,heights[1:]))
-assert max(abs(heights[i]-(.20+i*rise)) for i in range(n))<.001
+# Same physical geometry must be exported twice with the same axis settings:
+# once in visible batched OBJ and once as an invisible 26-box collision OBJ.
+assert 'forward_axis="NEGATIVE_Z",up_axis="Y"' in gen
+assert 'export_obj("FoundryGarage.obj",garage)' in gen
+assert 'export_obj("GarageWalkSurfaces.obj",collision_meshes)' in gen
+assert 'len(collision_meshes)==26' in gen
+
+# Treads as authored rise monotonically and meet the deck within 10cm.
+heights=[.20+i*.184 for i in range(n)]
+assert all(a<b for a,b in zip(heights,heights[1:]))
+assert abs(heights[-1]-step_last_top)<.001
 
 # Under-deck service bay, no staircase footprint overlap.
 station_x=13.25
