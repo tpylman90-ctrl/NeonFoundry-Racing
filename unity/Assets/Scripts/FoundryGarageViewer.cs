@@ -7,6 +7,8 @@ using System.Collections.Generic;
 public sealed class FoundryGarageViewer : MonoBehaviour
 {
     private Camera cam;
+    private CharacterController walkingCapsule;
+    private float verticalVelocity;
     [SerializeField] private Transform craftTarget, cellTarget, deckTarget, stationTarget;
     [SerializeField] private GameObject stationRoot;
     private readonly List<Renderer> guardPanels = new List<Renderer>();
@@ -63,6 +65,17 @@ public sealed class FoundryGarageViewer : MonoBehaviour
     void Awake()
     {
         cam = GetComponent<Camera>();
+        walkingCapsule = GetComponent<CharacterController>();
+        if (walkingCapsule==null) walkingCapsule=gameObject.AddComponent<CharacterController>();
+        walkingCapsule.height=1.65f;
+        walkingCapsule.radius=.29f;
+        walkingCapsule.center=new Vector3(0f,-.825f,0f);
+        walkingCapsule.stepOffset=.31f;
+        walkingCapsule.slopeLimit=55f;
+        walkingCapsule.skinWidth=.035f;
+        walkingCapsule.minMoveDistance=0f;
+        walkingCapsule.detectCollisions=true;
+        walkingCapsule.enabled=false;
         destinations = new[] { craftTarget, cellTarget, deckTarget, stationTarget };
         CacheGuardPanels();
         Application.targetFrameRate = 60;
@@ -173,30 +186,17 @@ public sealed class FoundryGarageViewer : MonoBehaviour
         }
         Vector3 motion = new Vector3(leftStick.x, 0f, leftStick.y);
         if (motion.sqrMagnitude > 1f) motion.Normalize();
-        walker += Quaternion.Euler(0, walkYaw, 0) * motion * (3.15f * Time.deltaTime);
-        walker.x = Mathf.Clamp(walker.x, -15.7f, 15.7f);
-        walker.z = Mathf.Clamp(walker.z, -16.5f, 16.5f);
-        // Robust under-deck stair ascent. Previously the low raycast would
-        // reject the overhead deck and could instead hit unrelated equipment.
-        // Use the SAME stair run/rise and floor coordinates as Blender.
-        const float floorTop=-.06f, deckTop=4.475f;
-        float surfaceHeight=floorTop;
-        bool onStair = walker.x >= 8.27f && walker.x <= 10.43f
-            && walker.z <= 1.43f && walker.z >= -9.65f;
-        if (onStair)
-        {
-            int index=Mathf.Clamp(Mathf.FloorToInt((1.20f-walker.z+.23f)/.46f),0,23);
-            surfaceHeight=.20f+index*.184f;
-        }
-        bool inDeck = walker.x >= 7.75f && walker.x <= 17.275f
-            && walker.z <= -9.225f && walker.z >= -18.225f;
-        // A player on the ground under the deck must NOT be lifted through
-        // the slab. Only someone who climbed the stairs can occupy this level.
-        if (inDeck && walker.y >= 5.10f)
-            surfaceHeight=deckTop;
-        if (!onStair && !inDeck) surfaceHeight=floorTop;
-        float targetEye=surfaceHeight+1.70f;
-        walker.y=Mathf.MoveTowards(walker.y,targetEye,7.0f*Time.deltaTime);
+        // Real CharacterController collision against the *same* Blender
+        // stair/deck/floor OBJ that renders in the garage. Never teleport the
+        // camera vertically or infer the stairs on the other side of the map.
+        if (walkingCapsule == null || !walkingCapsule.enabled) return;
+        Vector3 horizontal=Quaternion.Euler(0f,walkYaw,0f)*motion*
+                           (3.10f*Time.deltaTime);
+        if (walkingCapsule.isGrounded && verticalVelocity<0f)
+            verticalVelocity=-2.0f;
+        else verticalVelocity=Mathf.Max(verticalVelocity-17.0f*Time.deltaTime,-14f);
+        walkingCapsule.Move(horizontal+Vector3.up*(verticalVelocity*Time.deltaTime));
+        walker=transform.position;
     }
     bool OverTopButtons(Vector2 point)
     {
@@ -207,7 +207,10 @@ public sealed class FoundryGarageViewer : MonoBehaviour
     {
         if (walkMode)
         {
-            transform.SetPositionAndRotation(walker, Quaternion.Euler(lookPitch, walkYaw, 0));
+            // CharacterController.Move already updated position and performed
+            // collision resolution; do not overwrite that solved position.
+            transform.rotation=Quaternion.Euler(lookPitch,walkYaw,0f);
+            walker=transform.position;
         }
         else
         {
@@ -240,16 +243,26 @@ public sealed class FoundryGarageViewer : MonoBehaviour
         walkMode = !walkMode;
         leftFinger = rightFinger = -1;
         if (walkMode) SpawnAtStairEntry();
-        else SelectLocation(locationIndex);
+        else
+        {
+            if (walkingCapsule!=null) walkingCapsule.enabled=false;
+            SelectLocation(locationIndex);
+        }
     }
     private void SpawnAtStairEntry()
     {
         // Clearly reproducible entry, facing along -Z toward the staircase.
+        // This is the START of the stair route, not a hard-coded raised
+        // walking surface. Capsule feet begin just above the garage floor.
+        if(walkingCapsule!=null)walkingCapsule.enabled=false;
         walker = new Vector3(9.35f,1.64f,2.65f);
+        transform.position=walker;
         walkYaw = 180f;
         lookPitch = 3f;
+        verticalVelocity=-2f;
         leftStick = Vector2.zero;
         leftFinger = rightFinger = -1;
+        if(walkingCapsule!=null)walkingCapsule.enabled=true;
     }
     void EnsureStyles()
     {
