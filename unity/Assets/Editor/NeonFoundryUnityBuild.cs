@@ -132,8 +132,9 @@ public static class NeonFoundryUnityBuild
         EditorUtility.SetDirty(m);
         return m;
     }
-    private static void ApplyMaterials(GameObject root)
+    internal static void ApplyMaterials(GameObject root)
     {
+        EnsureFolder(MaterialsPath);
         var armor=EnsureMaterial("NF_ARMOR",new Color(.29f,.37f,.44f),.70f,.71f);
         var carbon=EnsureMaterial("NF_CARBON",new Color(.014f,.023f,.035f),.20f,.48f);
         var steel=EnsureMaterial("NF_STEEL",new Color(.57f,.61f,.65f),.78f,.64f);
@@ -451,12 +452,18 @@ public static class NeonFoundryUnityBuild
     public static void BuildAndroid()
     {
         PrepareScene();
+        BuildAndroidScene(ScenePath, "Neon Foundry Garage Preview",
+            "com.tpylman.neonfoundryracing.unityreview", "0.3.2", ApkPath);
+    }
+
+    internal static void BuildAndroidScene(string scenePath, string productName, string applicationId,
+        string bundleVersion, string apkPath)
+    {
         PlayerSettings.companyName="Neon Foundry";
-        PlayerSettings.productName="Neon Foundry Garage Preview";
-        PlayerSettings.bundleVersion="0.3.2";
+        PlayerSettings.productName=productName;
+        PlayerSettings.bundleVersion=bundleVersion;
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
-        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,
-            "com.tpylman.neonfoundryracing.unityreview");
+        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, applicationId);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
         PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel26;
@@ -467,9 +474,9 @@ public static class NeonFoundryUnityBuild
             new[]{ GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLES3 });
         EditorUserBuildSettings.buildAppBundle=false;
         var projectRoot=Directory.GetParent(Application.dataPath).FullName;
-        string apk=Path.GetFullPath(Path.Combine(projectRoot,ApkPath));
+        string apk=Path.GetFullPath(Path.Combine(projectRoot,apkPath));
         Directory.CreateDirectory(Path.GetDirectoryName(apk));
-        var result=BuildPipeline.BuildPlayer(new[]{ScenePath},apk,BuildTarget.Android,BuildOptions.None);
+        var result=BuildPipeline.BuildPlayer(new[]{scenePath},apk,BuildTarget.Android,BuildOptions.None);
         if(result.summary.result != BuildResult.Succeeded)
             throw new Exception("Neon Foundry Android build failed: "+result.summary.result);
         if(!File.Exists(apk) || new FileInfo(apk).Length==0)
