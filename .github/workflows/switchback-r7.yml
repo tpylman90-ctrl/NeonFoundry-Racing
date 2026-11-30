@@ -1,0 +1,124 @@
+name: Switchback R7 asset build
+on:
+  push:
+    branches: [assets/switchback-r7]
+    paths:
+      - switchback/NFR_Switchback_R6.zip
+      - .github/workflows/switchback-r7.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check R6 source
+        id: source
+        run: |
+          if test -f switchback/NFR_Switchback_R6.zip; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Blender 4.5.3
+        if: steps.source.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libx11-6 libxrender1 libxi6
+          file=blender-4.5.3-linux-x64.tar.xz
+          for host in mirror.blender.org download.blender.org; do
+            if curl -fsSL --retry 2 "https://$host/release/Blender4.5/$file" -o "$RUNNER_TEMP/$file"; then
+              break
+            fi
+          done
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xJf "$RUNNER_TEMP/$file" --strip-components=1 -C "$RUNNER_TEMP/blender"
+          "$RUNNER_TEMP/blender/blender" --version
+      - name: Build Switchback GLBs
+        if: steps.source.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          unzip -p switchback/NFR_Switchback_R6.zip NFR_Switchback_R6.glb > output/NFR_Switchback_R6.glb
+          cat > "$RUNNER_TEMP/switchback.py" <<'PY'
+          import json
+          from pathlib import Path
+          import bpy
+          from mathutils import Vector
+
+          output = Path("output").resolve()
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.import_scene.gltf(filepath=str(output / "NFR_Switchback_R6.glb"))
+          objects = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+          assert objects and bpy.data.images, "Expected textured Switchback geometry"
+
+          def select(meshes):
+              bpy.ops.object.select_all(action="DESELECT")
+              for obj in meshes:
+                  obj.select_set(True)
+              bpy.context.view_layer.objects.active = meshes[0]
+
+          def export(name, meshes):
+              select(meshes)
+              result = bpy.ops.export_scene.gltf(
+                  filepath=str(output / name), use_selection=True, export_apply=True
+              )
+              assert "FINISHED" in result
+
+          def triangles(mesh):
+              mesh.calc_loop_triangles()
+              return len(mesh.loop_triangles)
+
+          def bounds(meshes):
+              points = [obj.matrix_world @ Vector(v) for obj in meshes for v in obj.bound_box]
+              return tuple(Vector(tuple(f(p[axis] for p in points) for axis in range(3)))
+                           for f in (min, max))
+
+          groups = ("Central monocoque", "L outrigger", "R outrigger")
+          proxies = {}
+          for name in groups:
+              group = [obj for obj in objects if obj.name.startswith(name)]
+              assert group, name
+              proxies[name] = bounds(group)
+          original_count = sum(triangles(obj.data) for obj in objects)
+          select(objects)
+          bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+          bpy.ops.object.join()
+          near = bpy.context.object
+          near.name = "Switchback_LOD0"
+          assert triangles(near.data) == original_count
+          export("NFR_Switchback_R7.glb", [near])
+
+          far = near.copy()
+          far.data = near.data.copy()
+          bpy.context.collection.objects.link(far)
+          far.name = "Switchback_LOD1"
+          select([far])
+          decimate = far.modifiers.new("Distance simplification", "DECIMATE")
+          decimate.ratio = 0.48
+          bpy.ops.object.modifier_apply(modifier=decimate.name)
+          far_count = triangles(far.data)
+          assert 0 < far_count < original_count
+          export("NFR_Switchback_R7_LOD1.glb", [far])
+
+          collision = []
+          for name, (low, high) in proxies.items():
+              bpy.ops.mesh.primitive_cube_add(size=1, location=(low + high) / 2)
+              proxy = bpy.context.object
+              proxy.name = name + "_Collision"
+              proxy.dimensions = high - low
+              bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+              collision.append(proxy)
+          export("NFR_Switchback_R7_Collision.glb", collision)
+          summary = {"blender": bpy.app.version_string, "lod0_triangles": original_count,
+                     "lod1_triangles": far_count, "collision_boxes": len(collision)}
+          (output / "build-summary.json").write_text(json.dumps(summary, indent=2))
+          PY
+          "$RUNNER_TEMP/blender/blender" -b --python-exit-code 1 --python "$RUNNER_TEMP/switchback.py"
+          cat output/build-summary.json
+      - uses: actions/upload-artifact@v4
+        if: steps.source.outputs.present == 'true'
+        with:
+          name: NFR-Switchback-R7
+          path: output/
+          if-no-files-found: error
