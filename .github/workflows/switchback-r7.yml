@@ -3,7 +3,7 @@ on:
   push:
     branches: [assets/switchback-r7]
     paths:
-      - switchback/NFR_Switchback_R6.zip
+      - NFR_Switchback_R6.zip
       - .github/workflows/switchback-r7.yml
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - name: Check R6 source
         id: source
         run: |
-          if test -f switchback/NFR_Switchback_R6.zip; then
+          if test -f NFR_Switchback_R6.zip; then
             echo 'present=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Install Blender 4.5.3
@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p output
-          unzip -p switchback/NFR_Switchback_R6.zip NFR_Switchback_R6.glb > output/NFR_Switchback_R6.glb
+          unzip -p NFR_Switchback_R6.zip NFR_Switchback_R6.glb > output/NFR_Switchback_R6.glb
           cat > "$RUNNER_TEMP/switchback.py" <<'PY'
           import json
           from pathlib import Path
