@@ -1,0 +1,40 @@
+{
+  "manufacturers": {
+    "FORGE": {
+      "positioning": "Top-tier marque",
+      "prototype": "forge07"
+    }
+  },
+  "craft": [
+    {
+      "id": "forge07",
+      "name": "FORGE 07",
+      "manufacturer": "FORGE",
+      "vehicle_class": "E",
+      "description": "Early prototype of the top-tier FORGE marque.",
+      "file": "FORGE-07-Android.glb",
+      "triangles": 44800,
+      "sha256": "66fee8298e6b1154587aed9350b95968dc1ceeb09b90af9099abded23b497a58"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "manufacturer": "Vantage Aeromotive",
+      "vehicle_class": "E",
+      "description": "Purpose-built early racer with twin rectangular intakes and exposed turbines.",
+      "file": "Vantage-Codex.glb",
+      "triangles": 42000,
+      "sha256": "702e6e6aa63f4db63bd38b0a4fec5d2f7e7e334c5a6fa14bf055bbb83f184a04"
+    },
+    {
+      "id": "dunbar_yard_tug",
+      "name": "Yard Tug",
+      "manufacturer": "Dunbar Utility",
+      "vehicle_class": "E",
+      "description": "Industrial yard tug converted for club racing.",
+      "file": "Dunbar-Yard-Tug.glb",
+      "triangles": 42000,
+      "sha256": "22815ee0553c6a841f889cecdb6fb1d59effd20faf2a6d08c7e925e1d05f82b0"
+    }
+  ]
+}
