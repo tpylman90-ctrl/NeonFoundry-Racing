@@ -68,19 +68,19 @@ func _run() -> void:
 		if i!=0:
 			var active_candidate := _capture(metro, true)
 			check(active_candidate.summary.eligible_batches.size()>=2,"Moving did not retain active distance policy")
-			game.visibility_button.pressed.emit()
+			metro.set_detail_ranges(false)
 		check(not metro.detail_ranges_enabled and game.visibility_button.text=="Detail: Stock","Stock state missing")
 		var baseline := _capture(metro,false)
 		check(baseline.summary.eligible_batches.size()>=2,"No relevant detail on route")
 		var keys: Array = metro.residents.keys()
 		var sun := game.get_node("Sun") as DirectionalLight3D
 		var saved_shadow := sun.directional_shadow_max_distance
-		game.visibility_button.pressed.emit()
-		check(metro.detail_ranges_enabled and game.visibility_button.text=="Detail: Ranged","Candidate toggle state missing")
+		metro.set_detail_ranges(true)
+		check(metro.detail_ranges_enabled,"Candidate toggle state missing")
 		var candidate := _capture(metro,true)
 		check(baseline == candidate and metro.residents.keys()==keys,"Mode changed geometry identity, residency, or collision")
 		check(game.dusk_on == (i==2) and sun.directional_shadow_max_distance==saved_shadow,"Mode changed lighting")
-		game.visibility_button.pressed.emit()
+		metro.set_detail_ranges(false)
 		check(_capture(metro,false)==baseline,"Stock could not be restored")
 		report.append({"position_xz":[p.x,p.y],"mode":"dusk_air" if i==2 else "day_ground",
 			"invariants":baseline.summary,"visibility_ranges":metro.DETAIL_RANGES.keys()})

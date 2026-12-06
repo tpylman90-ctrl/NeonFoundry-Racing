@@ -40,6 +40,21 @@ const DETAIL_RANGES := {
 	"Neighborhood props": Vector2(295., 24.),
 	"Freight doors": Vector2(295., 24.),
 }
+# Camera-to-batch-center meters. Low flight opens the view between the two
+# more aggressive profiles. Static shells, navigable surfaces and collision
+# never enter this allowlist; only full flight ranges the grouped facade glass.
+enum DetailBand { GROUND, LOW_AIR, FULL_FLIGHT }
+const DETAIL_BAND_LABELS := ["Ground", "Low Air", "Full Flight"]
+const ADAPTIVE_RANGES := {
+	"Metro planted verges and fixtures": [240.0, 305.0, 195.0],
+	"Street-level reveals and furnishings": [255.0, 310.0, 225.0],
+	"Neighborhood props": [220.0, 295.0, 180.0],
+	"Freight doors": [255.0, 295.0, 225.0],
+	"Metro opaque glazing": [0.0, 0.0, 650.0],
+}
+const ADAPTIVE_MARGIN := 24.0
+var adaptive_detail := false
+var detail_band := DetailBand.GROUND
 const RANGE_META := &"detail_range_baseline"
 var detail_ranges_enabled := false
 const ROAD_CELL: = 64.0
@@ -220,20 +235,55 @@ func drive_height(p: Vector2, natural: float) -> float:
 	return lerpf(natural, maxf(natural, 2.75), road)
 
 func set_detail_ranges(on: bool) -> void:
-	if on == detail_ranges_enabled: return
+	if on == detail_ranges_enabled and not adaptive_detail: return
+	adaptive_detail = false
 	detail_ranges_enabled = on
+	_refresh_detail_ranges()
+
+func set_adaptive_detail(on: bool, agl: float, airborne: bool) -> void:
+	if on == adaptive_detail and not detail_ranges_enabled: return
+	adaptive_detail = on
+	detail_ranges_enabled = false
+	detail_band = _band_for_height(agl, airborne, DetailBand.GROUND)
+	_refresh_detail_ranges()
+
+func update_detail_altitude(agl: float, airborne: bool) -> void:
+	if not adaptive_detail: return
+	var band := _band_for_height(agl, airborne, detail_band)
+	if band == detail_band: return
+	detail_band = band
+	_refresh_detail_ranges()
+
+func _band_for_height(agl: float, airborne: bool, prior: DetailBand) -> DetailBand:
+	if not airborne: return DetailBand.GROUND
+	if agl >= 36.0 or (prior == DetailBand.FULL_FLIGHT and agl > 30.0):
+		return DetailBand.FULL_FLIGHT
+	if agl >= 14.0 or (prior != DetailBand.GROUND and agl > 9.0):
+		return DetailBand.LOW_AIR
+	return DetailBand.GROUND
+
+func _refresh_detail_ranges() -> void:
 	for tile: Node3D in residents.values():
 		_apply_detail_ranges(tile)
 
 func _apply_detail_ranges(tile: Node3D) -> void:
 	for child: Node in tile.get_children():
-		if child is not GeometryInstance3D or not DETAIL_RANGES.has(String(child.name)): continue
+		if child is not GeometryInstance3D: continue
+		var name_ := String(child.name)
+		if not ADAPTIVE_RANGES.has(name_): continue
 		var item := child as GeometryInstance3D
 		if not item.has_meta(RANGE_META):
+			if not DETAIL_RANGES.has(name_) and not adaptive_detail: continue
 			item.set_meta(RANGE_META, Vector2(item.visibility_range_end, item.visibility_range_end_margin))
-		var limits: Vector2 = DETAIL_RANGES[String(item.name)] if detail_ranges_enabled else item.get_meta(RANGE_META)
-		item.visibility_range_end = limits.x
-		item.visibility_range_end_margin = limits.y
+		var limits: Vector2 = item.get_meta(RANGE_META)
+		if adaptive_detail:
+			var endpoint: float = ADAPTIVE_RANGES[name_][detail_band]
+			if endpoint > 0.0:
+				limits = Vector2(endpoint, ADAPTIVE_MARGIN)
+		elif detail_ranges_enabled and DETAIL_RANGES.has(name_):
+			limits = DETAIL_RANGES[name_]
+		if item.visibility_range_end != limits.x: item.visibility_range_end = limits.x
+		if item.visibility_range_end_margin != limits.y: item.visibility_range_end_margin = limits.y
 
 func stream(at: Vector2, ahead: Vector2) -> void :
 	var k: = _key(at)

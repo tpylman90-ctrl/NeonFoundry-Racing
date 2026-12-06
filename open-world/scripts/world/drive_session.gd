@@ -274,6 +274,8 @@ func _ready() -> void :
 			yaw = PI if sign_ == 1 else 0.0
 			depot_next_direction = -sign_
 			metro.set_depot_staged(lab.staged)
+			metro.set_adaptive_detail(lab.adaptive, 0.0, false)
+			if lab.adaptive: visibility_button.text = "Detail: Adaptive"
 			stream_button.text = "Stream: Staged" if lab.staged else "Stream: Stock"
 			depot_button.text = "Depot: Face North" if depot_next_direction == 1 else "Depot: Face South"
 		craft.position = Vector3(spawn.x, 0.65 + world.elevation(Vector3(spawn.x, 0, spawn.y)), spawn.y)
@@ -432,8 +434,8 @@ func _toggle_sidewalk() -> void :
 func _toggle_detail_ranges() -> void:
 	if not exotic_free_drive or not driving: return
 	var metro = world.region.metro
-	metro.set_detail_ranges(not metro.detail_ranges_enabled)
-	visibility_button.text = "Detail: Ranged" if metro.detail_ranges_enabled else "Detail: Stock"
+	metro.set_adaptive_detail(not metro.adaptive_detail, craft.position.y - world.elevation(craft.position), flight.airborne)
+	visibility_button.text = "Detail: Adaptive" if metro.adaptive_detail else "Detail: Stock"
 	_restart_frame_diagnostics()
 
 func _toggle_depot_stream() -> void:
@@ -446,7 +448,7 @@ func _toggle_depot_stream() -> void:
 func _restart_at_depot() -> void:
 	if not exotic_free_drive or not driving: return
 	get_tree().set_meta("nfr_graphics_test", "free_drive_exotic")
-	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged})
+	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged,"adaptive":world.region.metro.adaptive_detail})
 	get_tree().reload_current_scene()
 
 func _make_craft() -> void :
@@ -1336,7 +1338,11 @@ func _process(delta: float) -> void :
 	if not driving:
 		frame_diagnostics.suspend()
 		return
-	mood.set_craft_at(craft.position, craft.rotation.y, world.elevation(craft.position))
+	var ground_y: float = world.elevation(craft.position)
+	var agl := maxf(0.0, craft.position.y - ground_y)
+	mood.set_craft_at(craft.position, craft.rotation.y, ground_y)
+	if exotic_free_drive:
+		world.region.metro.update_detail_altitude(agl, flight.airborne)
 	var now := Time.get_ticks_usec()
 	frame_diagnostics.sample_at(now)
 	if exotic_free_drive:
@@ -1362,14 +1368,15 @@ func _process(delta: float) -> void :
 		if exotic_free_drive:
 			var metro = world.region.metro
 			var calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+			var detail: String = metro.DETAIL_BAND_LABELS[metro.detail_band] if metro.adaptive_detail else "Stock"
 			frame_caption += "\n%s · %d draws · %d+%d tiles · %d built" % [
-				"Ranged" if metro.detail_ranges_enabled else "Stock", calls, metro.residents.size(), metro.horizon.size(), metro.allocated]
+				detail, calls, metro.residents.size(), metro.horizon.size(), metro.allocated]
 			if depot_peak_ms > 0.0:
 				frame_caption += "\nDepot %.1f ms worst · Approach %.1f ms · %d ≥33 ms · %d ready" % [depot_peak_ms,depot_approach_peak_ms,depot_over_33,metro.depot_hits]
 	display_timer += delta
 	if display_timer >= 0.18:
 		display_timer = 0.0
-		var alt: = maxf(0.0, craft.position.y - float(world.elevation(craft.position)))
+		var alt := agl
 		if flight.airborne:
 			flight_status.text = "%s  ·  %.1f m above ground  ·  %+.1f m/s" % [
 				("Landing" if flight.landing else ("Skimming" if flight.rank == "C" else "Flight")), alt, flight.vertical_speed]
