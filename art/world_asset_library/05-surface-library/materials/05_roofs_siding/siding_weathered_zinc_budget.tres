@@ -1,0 +1,19 @@
+[gd_resource type="ORMMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/05_roofs_siding/siding_weathered_zinc/base_color.jpg" id="albedo"]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/05_roofs_siding/siding_weathered_zinc/orm.png" id="orm"]
+
+[resource]
+
+resource_name = "Corrugated weathered zinc (budget)"
+
+albedo_texture = ExtResource("albedo")
+
+orm_texture = ExtResource("orm")
+
+ao_enabled = true
+
+texture_filter = 3
+
+texture_repeat = true

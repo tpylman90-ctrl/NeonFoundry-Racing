@@ -1,0 +1,1463 @@
+{
+  "title": "Neon Foundry Surface Library | Batch 05",
+  "count": 36,
+  "color_space": {
+    "albedo": "sRGB",
+    "normal": "linear tangent space +Y",
+    "orm": "linear, R occlusion G roughness B metallic"
+  },
+  "materials": [
+    {
+      "id": "asphalt_fine",
+      "name": "Fine rolled asphalt",
+      "group": "01_roads",
+      "tile_m": [
+        3,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Clean primary lanes and races; use paint as a separate decal.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/asphalt_fine/base_color.jpg",
+          "bytes": 23425,
+          "sha256": "54a94d87d00e3d8dd54e45e65964b0776e168b37431101fb60a23275d63a425a",
+          "mean_wrap_jump": 0.002653
+        },
+        "normal": {
+          "file": "textures/01_roads/asphalt_fine/normal.png",
+          "bytes": 255509,
+          "sha256": "38c4b196726ae0b5ad9b3158cf1bb611e16bffc096926d49772c176827793934",
+          "mean_wrap_jump": 0.015539
+        },
+        "orm": {
+          "file": "textures/01_roads/asphalt_fine/orm.png",
+          "bytes": 43022,
+          "sha256": "f4d17f16cbe5fe7e388260c11587a54095794cbd69b2fba3f2bf522b1946f706",
+          "mean_wrap_jump": 7.1e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/asphalt_fine_budget.tres",
+        "detail": "materials/01_roads/asphalt_fine_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/01_roads/asphalt_fine/base_color.jpg",
+            "bytes": 66949,
+            "sha256": "9ee1cd7ac21aac2815c3a87358ea2177be4dacd3729d85a0417db3f36b0ffd3c",
+            "mean_wrap_jump": 0.001391
+          },
+          "normal": {
+            "file": "hero_1024/01_roads/asphalt_fine/normal.png",
+            "bytes": 935549,
+            "sha256": "030b40511d1489ccfa5c9ddba876b092b91602aa9f56fa9bb6746a28596209ea",
+            "mean_wrap_jump": 0.01014
+          },
+          "orm": {
+            "file": "hero_1024/01_roads/asphalt_fine/orm.png",
+            "bytes": 102266,
+            "sha256": "48d995abfc30b2a8df9a5dda58830dfd48ed3545f4b3e9bfe63698b05db92e3b",
+            "mean_wrap_jump": 3.2e-05
+          }
+        },
+        "preset": "hero_1024/01_roads/asphalt_fine_hero.tres"
+      }
+    },
+    {
+      "id": "asphalt_aged",
+      "name": "Aged city asphalt",
+      "group": "01_roads",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Warm weathered arterial or neighborhood street.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/asphalt_aged/base_color.jpg",
+          "bytes": 33394,
+          "sha256": "f52f7573842d143e36df236a51b9c27bfecef2bf841653d938861abf1950c1f8",
+          "mean_wrap_jump": 0.005056
+        },
+        "normal": {
+          "file": "textures/01_roads/asphalt_aged/normal.png",
+          "bytes": 255621,
+          "sha256": "d8a531c81c0a5bd627d2c12b2d56fe71102e7c0b66861b521d734d701b3c8bf6",
+          "mean_wrap_jump": 0.02537
+        },
+        "orm": {
+          "file": "textures/01_roads/asphalt_aged/orm.png",
+          "bytes": 51615,
+          "sha256": "f0a8d4fa2fb8ad196f8207635db1dd884aaba54445f819f576232dd6436c8f48",
+          "mean_wrap_jump": 0.000105
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/asphalt_aged_budget.tres",
+        "detail": "materials/01_roads/asphalt_aged_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/01_roads/asphalt_aged/base_color.jpg",
+            "bytes": 93837,
+            "sha256": "1bd15cdf68eabd42b37cea22b5dfbfe5b63022ecff48ed5a6b2ceb07a2c0f29f",
+            "mean_wrap_jump": 0.002767
+          },
+          "normal": {
+            "file": "hero_1024/01_roads/asphalt_aged/normal.png",
+            "bytes": 931981,
+            "sha256": "42338322a5e10da76afff51ac77b3bb1ba37281f695b25e40dacf2c5c994126a",
+            "mean_wrap_jump": 0.016149
+          },
+          "orm": {
+            "file": "hero_1024/01_roads/asphalt_aged/orm.png",
+            "bytes": 127201,
+            "sha256": "d9bd70d81b5e32c2610fec3331987e3a4820df867f8748a7804d9ca7e63242b2",
+            "mean_wrap_jump": 4.8e-05
+          }
+        },
+        "preset": "hero_1024/01_roads/asphalt_aged_hero.tres"
+      }
+    },
+    {
+      "id": "asphalt_utility_patch",
+      "name": "Utility trench patches",
+      "group": "01_roads",
+      "tile_m": [
+        5,
+        5
+      ],
+      "primary_px": 512,
+      "placement": "Use as infrequent variation on old city asphalt.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/asphalt_utility_patch/base_color.jpg",
+          "bytes": 31871,
+          "sha256": "179edb8576c870b6f1ca2a03e60bf266c66f22e181530c7cd36c32de5b4d5f03",
+          "mean_wrap_jump": 0.00378
+        },
+        "normal": {
+          "file": "textures/01_roads/asphalt_utility_patch/normal.png",
+          "bytes": 255139,
+          "sha256": "426024e0c72ee1a31b6f2567ab22294d033c3fe9516b995e470529ff36af8ae9",
+          "mean_wrap_jump": 0.024987
+        },
+        "orm": {
+          "file": "textures/01_roads/asphalt_utility_patch/orm.png",
+          "bytes": 56078,
+          "sha256": "52b4627e96470e658ee4f012b4a35e6e4735e272cf0a0512754093e94e7f4351",
+          "mean_wrap_jump": 9e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/asphalt_utility_patch_budget.tres",
+        "detail": "materials/01_roads/asphalt_utility_patch_detail.tres"
+      }
+    },
+    {
+      "id": "asphalt_sealed_joins",
+      "name": "Sealed asphalt joints",
+      "group": "01_roads",
+      "tile_m": [
+        6,
+        6
+      ],
+      "primary_px": 512,
+      "placement": "Country paved loop or industrial service drive.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/asphalt_sealed_joins/base_color.jpg",
+          "bytes": 32197,
+          "sha256": "de96bafb0e0854403c4a3cc0ef4f00d1840d82e88b82699898069c8c69f9ccd9",
+          "mean_wrap_jump": 0.004656
+        },
+        "normal": {
+          "file": "textures/01_roads/asphalt_sealed_joins/normal.png",
+          "bytes": 255384,
+          "sha256": "cd6e85b221c7623d67becb144e93bda4da45e04dc40abf15d88404a6b06b81c7",
+          "mean_wrap_jump": 0.018208
+        },
+        "orm": {
+          "file": "textures/01_roads/asphalt_sealed_joins/orm.png",
+          "bytes": 56503,
+          "sha256": "6cdab6de2ab00e08f0a07b89d0e105171fb6c71804918711da060400ffdd51b2",
+          "mean_wrap_jump": 0.000451
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/asphalt_sealed_joins_budget.tres",
+        "detail": "materials/01_roads/asphalt_sealed_joins_detail.tres"
+      }
+    },
+    {
+      "id": "rural_chipseal",
+      "name": "Rural chipseal",
+      "group": "01_roads",
+      "tile_m": [
+        3.5,
+        3.5
+      ],
+      "primary_px": 512,
+      "placement": "Grayer country road and slip lane; coarser aggregate than asphalt.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/rural_chipseal/base_color.jpg",
+          "bytes": 58411,
+          "sha256": "dbb1e0f4ae4487a6f681a767a008cf0dd787fa68ca97fb7017ee14c2e6a5dff9",
+          "mean_wrap_jump": 0.012163
+        },
+        "normal": {
+          "file": "textures/01_roads/rural_chipseal/normal.png",
+          "bytes": 244620,
+          "sha256": "1a29bdf4787c626b42044c8b9a7581373978384c57dcfacd2b064862408d7b48",
+          "mean_wrap_jump": 0.044842
+        },
+        "orm": {
+          "file": "textures/01_roads/rural_chipseal/orm.png",
+          "bytes": 182046,
+          "sha256": "21e77ab464f972aafc06e8b7dee8945b1078513b1d38a0ce3475905c61cd3bae",
+          "mean_wrap_jump": 0.003872
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/rural_chipseal_budget.tres",
+        "detail": "materials/01_roads/rural_chipseal_detail.tres"
+      }
+    },
+    {
+      "id": "asphalt_damp",
+      "name": "Damp asphalt",
+      "group": "01_roads",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Controlled damp look; no reflections or dynamic lights required.",
+      "maps": {
+        "albedo": {
+          "file": "textures/01_roads/asphalt_damp/base_color.jpg",
+          "bytes": 20431,
+          "sha256": "d134ce0f9a7cdbc9ac15b2dac15c81363b4ee1370ce0b3daea29adad477c3326",
+          "mean_wrap_jump": 0.002091
+        },
+        "normal": {
+          "file": "textures/01_roads/asphalt_damp/normal.png",
+          "bytes": 255175,
+          "sha256": "06caebef7a4fb16518e2ab1af0517dbbd977b326a4f10e8c871de23bc4ff6614",
+          "mean_wrap_jump": 0.011201
+        },
+        "orm": {
+          "file": "textures/01_roads/asphalt_damp/orm.png",
+          "bytes": 50744,
+          "sha256": "6da777dd9a27ae356c612330a466e0975f8a58e32cb45b9effcf84b6c738ad99",
+          "mean_wrap_jump": 6.2e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/01_roads/asphalt_damp_budget.tres",
+        "detail": "materials/01_roads/asphalt_damp_detail.tres"
+      }
+    },
+    {
+      "id": "pea_gravel_lane",
+      "name": "Pea gravel lane",
+      "group": "02_terrain",
+      "tile_m": [
+        3,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Driveways, parking aprons and maintenance tracks.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/pea_gravel_lane/base_color.jpg",
+          "bytes": 64789,
+          "sha256": "1570e8680163a6c1ae26dcb0abf7b8bf7804efb49272c0f501e35da82c7fa2a5",
+          "mean_wrap_jump": 0.014909
+        },
+        "normal": {
+          "file": "textures/02_terrain/pea_gravel_lane/normal.png",
+          "bytes": 244551,
+          "sha256": "dc058d3f6d42b6d416e0764972c8e3d7744bd7157407e0fe67f5ddacca8fcfdd",
+          "mean_wrap_jump": 0.048618
+        },
+        "orm": {
+          "file": "textures/02_terrain/pea_gravel_lane/orm.png",
+          "bytes": 179555,
+          "sha256": "510d6f6340e17540bce6643fe264a29ffdc1c6c451a2129d0435d32feee4a218",
+          "mean_wrap_jump": 0.00441
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/pea_gravel_lane_budget.tres",
+        "detail": "materials/02_terrain/pea_gravel_lane_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/02_terrain/pea_gravel_lane/base_color.jpg",
+            "bytes": 167002,
+            "sha256": "1caacd169b331c40288593f2b543b7e3d5e7ce18e85e902e21329802be1db576",
+            "mean_wrap_jump": 0.008411
+          },
+          "normal": {
+            "file": "hero_1024/02_terrain/pea_gravel_lane/normal.png",
+            "bytes": 812110,
+            "sha256": "c6d02ffc795545624cb02951b9068d32cea88acf346fb0d64e7786bd15302a0a",
+            "mean_wrap_jump": 0.028805
+          },
+          "orm": {
+            "file": "hero_1024/02_terrain/pea_gravel_lane/orm.png",
+            "bytes": 498762,
+            "sha256": "6953cd8519f28bce67d443f4715d8fe453b6862dc192528bc54d8d9c0ef6c14a",
+            "mean_wrap_jump": 0.002382
+          }
+        },
+        "preset": "hero_1024/02_terrain/pea_gravel_lane_hero.tres"
+      }
+    },
+    {
+      "id": "caliche_packed",
+      "name": "Packed caliche",
+      "group": "02_terrain",
+      "tile_m": [
+        4.5,
+        4.5
+      ],
+      "primary_px": 512,
+      "placement": "Pale west-side dirt roads and field margins.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/caliche_packed/base_color.jpg",
+          "bytes": 49058,
+          "sha256": "fb0c5861b5c83177a00294f61db5561e8b3a6cf47c6542ea31881d794df05415",
+          "mean_wrap_jump": 0.007477
+        },
+        "normal": {
+          "file": "textures/02_terrain/caliche_packed/normal.png",
+          "bytes": 256223,
+          "sha256": "f22086c14b1ccb8b4cd989cfb4641d1b57643821f8aaf606b9bcaa20473e1bb7",
+          "mean_wrap_jump": 0.022443
+        },
+        "orm": {
+          "file": "textures/02_terrain/caliche_packed/orm.png",
+          "bytes": 47508,
+          "sha256": "3645bddacbde3a94bf5fec01d375b609a053e1a26dff68300a30632deefc5c25",
+          "mean_wrap_jump": 8.2e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/caliche_packed_budget.tres",
+        "detail": "materials/02_terrain/caliche_packed_detail.tres"
+      }
+    },
+    {
+      "id": "prairie_red_dirt",
+      "name": "Prairie red dirt",
+      "group": "02_terrain",
+      "tile_m": [
+        4.5,
+        4.5
+      ],
+      "primary_px": 512,
+      "placement": "Worn red-soil turnout or open farm ground.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/prairie_red_dirt/base_color.jpg",
+          "bytes": 55279,
+          "sha256": "85d434e9603ba87089fbafab6b4aa6de9e05848095522b25ddb784f03cf69752",
+          "mean_wrap_jump": 0.006327
+        },
+        "normal": {
+          "file": "textures/02_terrain/prairie_red_dirt/normal.png",
+          "bytes": 256407,
+          "sha256": "8f9bc7e198090a56f5ebea9b040941df198823d9e1ed47c1aca75e7f9b4b7879",
+          "mean_wrap_jump": 0.033218
+        },
+        "orm": {
+          "file": "textures/02_terrain/prairie_red_dirt/orm.png",
+          "bytes": 53354,
+          "sha256": "f2312494e05d47cc04b29aef13d1f6d6ef65c0064a29bf11eed23d18fc92bc47",
+          "mean_wrap_jump": 0.0001
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/prairie_red_dirt_budget.tres",
+        "detail": "materials/02_terrain/prairie_red_dirt_detail.tres"
+      }
+    },
+    {
+      "id": "river_silt",
+      "name": "Riverbank silt",
+      "group": "02_terrain",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Between waterline and reedy plants; not used on water.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/river_silt/base_color.jpg",
+          "bytes": 36330,
+          "sha256": "7315f026778eb3ac2dabdbdc853f646970301b44a4a76aea1dc8fa3a22dc6cde",
+          "mean_wrap_jump": 0.004336
+        },
+        "normal": {
+          "file": "textures/02_terrain/river_silt/normal.png",
+          "bytes": 255102,
+          "sha256": "5d556bcb3012cc2406f379f099c2c35f85f3dbc3519299f0c6827e96acd4572b",
+          "mean_wrap_jump": 0.02109
+        },
+        "orm": {
+          "file": "textures/02_terrain/river_silt/orm.png",
+          "bytes": 57861,
+          "sha256": "039f35dc49a752b7f7863e304d2f5b647e7ca3283a337e5aa3db3089d4621551",
+          "mean_wrap_jump": 7.7e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/river_silt_budget.tres",
+        "detail": "materials/02_terrain/river_silt_detail.tres"
+      }
+    },
+    {
+      "id": "lawn_short",
+      "name": "Short dry lawn",
+      "group": "02_terrain",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Front yards, median banks, and clipped park verge.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/lawn_short/base_color.jpg",
+          "bytes": 64843,
+          "sha256": "a3f32524f6c4b8937e76090f8c5da35913eebc721b027e003a2d44a69ec53cd0",
+          "mean_wrap_jump": 0.009072
+        },
+        "normal": {
+          "file": "textures/02_terrain/lawn_short/normal.png",
+          "bytes": 257142,
+          "sha256": "750c6eddd4e50aff19d8130f7f8986c06bc9d84b04d66b9ce9d6ca68ef1be631",
+          "mean_wrap_jump": 0.048393
+        },
+        "orm": {
+          "file": "textures/02_terrain/lawn_short/orm.png",
+          "bytes": 51421,
+          "sha256": "dc147a5663c1b5b70aff79b4ffcee7f8528c1c41d651504502a565dd95a40062",
+          "mean_wrap_jump": 9.3e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/lawn_short_budget.tres",
+        "detail": "materials/02_terrain/lawn_short_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/02_terrain/lawn_short/base_color.jpg",
+            "bytes": 185946,
+            "sha256": "f2f6af6a62fbdacd2333c45a223c1ec4b56ebd7e6610a2f68fec2b595fcd8b56",
+            "mean_wrap_jump": 0.005006
+          },
+          "normal": {
+            "file": "hero_1024/02_terrain/lawn_short/normal.png",
+            "bytes": 982329,
+            "sha256": "e5810961479d1614d397c30068dd4d759a272793c79fd460b849efebf8e5e01b",
+            "mean_wrap_jump": 0.030631
+          },
+          "orm": {
+            "file": "hero_1024/02_terrain/lawn_short/orm.png",
+            "bytes": 125974,
+            "sha256": "0d90fbfd4cbfbc47a929910ca735ec885948617bae3659fef80b18ceb130c7be",
+            "mean_wrap_jump": 4.2e-05
+          }
+        },
+        "preset": "hero_1024/02_terrain/lawn_short_hero.tres"
+      }
+    },
+    {
+      "id": "river_pebble_shore",
+      "name": "Pebble shore",
+      "group": "02_terrain",
+      "tile_m": [
+        2.5,
+        2.5
+      ],
+      "primary_px": 512,
+      "placement": "Use sparse at water approach, retaining larger rocks as meshes.",
+      "maps": {
+        "albedo": {
+          "file": "textures/02_terrain/river_pebble_shore/base_color.jpg",
+          "bytes": 61949,
+          "sha256": "72492bdb6f3d57278edec068f2f6e3f54b18016dea0b1d7c09c7c358ea94ceec",
+          "mean_wrap_jump": 0.013625
+        },
+        "normal": {
+          "file": "textures/02_terrain/river_pebble_shore/normal.png",
+          "bytes": 245493,
+          "sha256": "35f6f809cf28d3454d88474e56537f4622df399b7b3b09f531904bc4c9441d4d",
+          "mean_wrap_jump": 0.054109
+        },
+        "orm": {
+          "file": "textures/02_terrain/river_pebble_shore/orm.png",
+          "bytes": 185408,
+          "sha256": "19768fd62a83734f4b558fcadc244b9b3d72c16e44cc05fe5b8e6716a5b57c9c",
+          "mean_wrap_jump": 0.003427
+        }
+      },
+      "presets": {
+        "budget": "materials/02_terrain/river_pebble_shore_budget.tres",
+        "detail": "materials/02_terrain/river_pebble_shore_detail.tres"
+      }
+    },
+    {
+      "id": "sidewalk_broom",
+      "name": "Broomed sidewalk slabs",
+      "group": "03_concrete",
+      "tile_m": [
+        3.2,
+        3.2
+      ],
+      "primary_px": 512,
+      "placement": "2 x 2 slab pattern: 1.6 m joints.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/sidewalk_broom/base_color.jpg",
+          "bytes": 60861,
+          "sha256": "e1e71121a5bcb3343897291fcf1bb094b8799f4db9f24cd0db14943823817c07",
+          "mean_wrap_jump": 0.003661
+        },
+        "normal": {
+          "file": "textures/03_concrete/sidewalk_broom/normal.png",
+          "bytes": 251994,
+          "sha256": "a0e6b134f82a0adc78493b54fda4c981c2fddc6ebaec21a7a0275b6f8cd60b7a",
+          "mean_wrap_jump": 0.025764
+        },
+        "orm": {
+          "file": "textures/03_concrete/sidewalk_broom/orm.png",
+          "bytes": 94092,
+          "sha256": "3fbfd8364ce8977b407f7874b20c951f63cc52bcd7d74d378fc11236c01a0aa4",
+          "mean_wrap_jump": 0.000732
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/sidewalk_broom_budget.tres",
+        "detail": "materials/03_concrete/sidewalk_broom_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/03_concrete/sidewalk_broom/base_color.jpg",
+            "bytes": 164156,
+            "sha256": "68f8f5f9a7f8336b713788472c765ba134de46c92d4466ba4aa5ff4415178363",
+            "mean_wrap_jump": 0.002655
+          },
+          "normal": {
+            "file": "hero_1024/03_concrete/sidewalk_broom/normal.png",
+            "bytes": 890792,
+            "sha256": "eea1787f3a329b2fc2210b7c53324c1204b91d0a913de0ad8f7965bae062fe30",
+            "mean_wrap_jump": 0.018556
+          },
+          "orm": {
+            "file": "hero_1024/03_concrete/sidewalk_broom/orm.png",
+            "bytes": 238329,
+            "sha256": "87bd9ef836aef16ff3a8500462703faafe2977f87fef95e405a7c3470664c74c",
+            "mean_wrap_jump": 0.000533
+          }
+        },
+        "preset": "hero_1024/03_concrete/sidewalk_broom_hero.tres"
+      }
+    },
+    {
+      "id": "concrete_iron_trowel",
+      "name": "Troweled garage concrete",
+      "group": "03_concrete",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Starter workshop floors, shot-blast scuffs are baked in.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/concrete_iron_trowel/base_color.jpg",
+          "bytes": 49522,
+          "sha256": "8553581abcb9ff02d13d5b1608b5d4049135600a41b7d1bd191b6a4d2eac9eb2",
+          "mean_wrap_jump": 0.005766
+        },
+        "normal": {
+          "file": "textures/03_concrete/concrete_iron_trowel/normal.png",
+          "bytes": 252335,
+          "sha256": "15fc1b13628bf185a1859107c571c2b90246b41470419649a191528ca54d6502",
+          "mean_wrap_jump": 0.026384
+        },
+        "orm": {
+          "file": "textures/03_concrete/concrete_iron_trowel/orm.png",
+          "bytes": 87707,
+          "sha256": "06efadebec4276564bb721dc626b03349141ae10afe7822305be3fb111a75d5c",
+          "mean_wrap_jump": 0.000786
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/concrete_iron_trowel_budget.tres",
+        "detail": "materials/03_concrete/concrete_iron_trowel_detail.tres"
+      }
+    },
+    {
+      "id": "concrete_precast",
+      "name": "Precast curb and barriers",
+      "group": "03_concrete",
+      "tile_m": [
+        3,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Use on existing curb profiles and median barriers.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/concrete_precast/base_color.jpg",
+          "bytes": 56711,
+          "sha256": "9fc4c8999f82f938c0768d3f30641a14d111e391bba512584965242491d1582d",
+          "mean_wrap_jump": 0.006985
+        },
+        "normal": {
+          "file": "textures/03_concrete/concrete_precast/normal.png",
+          "bytes": 253407,
+          "sha256": "e3954fe944acb6e3d865ddc259eb417d008330f177d1c5e7ddbb3829c6b444b9",
+          "mean_wrap_jump": 0.023886
+        },
+        "orm": {
+          "file": "textures/03_concrete/concrete_precast/orm.png",
+          "bytes": 89221,
+          "sha256": "eae54611e373cf4e387253ff6c2349dc249ca8b439a2cb499232e5777e741b2a",
+          "mean_wrap_jump": 0.000804
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/concrete_precast_budget.tres",
+        "detail": "materials/03_concrete/concrete_precast_detail.tres"
+      }
+    },
+    {
+      "id": "concrete_formwork",
+      "name": "Cast dock wall",
+      "group": "03_concrete",
+      "tile_m": [
+        4,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Freight quay, wall panels with form marks and tie holes.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/concrete_formwork/base_color.jpg",
+          "bytes": 61334,
+          "sha256": "d58568785b62db5f03a0b73360b1b205120522a1e384cf1a749615a5b1fed8c9",
+          "mean_wrap_jump": 0.004098
+        },
+        "normal": {
+          "file": "textures/03_concrete/concrete_formwork/normal.png",
+          "bytes": 252367,
+          "sha256": "96908219f7aaa94285be5dadb79747df0753463bf30325d3231e270444adc643",
+          "mean_wrap_jump": 0.027419
+        },
+        "orm": {
+          "file": "textures/03_concrete/concrete_formwork/orm.png",
+          "bytes": 95993,
+          "sha256": "ef512a4032290c4752191c2fa74ffc413bdc67183eab2dffcf341347f1a9d1b7",
+          "mean_wrap_jump": 0.000853
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/concrete_formwork_budget.tres",
+        "detail": "materials/03_concrete/concrete_formwork_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/03_concrete/concrete_formwork/base_color.jpg",
+            "bytes": 166206,
+            "sha256": "e737f505e148b511dadcfe3b25c0affb710b7fbc869945385bea4f856618e9f6",
+            "mean_wrap_jump": 0.002881
+          },
+          "normal": {
+            "file": "hero_1024/03_concrete/concrete_formwork/normal.png",
+            "bytes": 894514,
+            "sha256": "ac914bcffa0269d7ba8319aecc3a194205e131ae9d5f0d1b99b935720bf74880",
+            "mean_wrap_jump": 0.018876
+          },
+          "orm": {
+            "file": "hero_1024/03_concrete/concrete_formwork/orm.png",
+            "bytes": 245006,
+            "sha256": "2f195add841e88bc40696c1a541874b3ae446898ee4ef201e0e760a09d9bd968",
+            "mean_wrap_jump": 0.00061
+          }
+        },
+        "preset": "hero_1024/03_concrete/concrete_formwork_hero.tres"
+      }
+    },
+    {
+      "id": "concrete_salt_stained",
+      "name": "Salt-stained quay concrete",
+      "group": "03_concrete",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Waterfront terraces, retaining walls and stairs.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/concrete_salt_stained/base_color.jpg",
+          "bytes": 58436,
+          "sha256": "c5bf78ec434ada75d6352efe31bedf0a2c46f2c2e159a4707a1e202137f96955",
+          "mean_wrap_jump": 0.00886
+        },
+        "normal": {
+          "file": "textures/03_concrete/concrete_salt_stained/normal.png",
+          "bytes": 252664,
+          "sha256": "2f5e430f4e57be13b86b27973f940350d6cd8ce3cdb1b18c8ba9f09e0a0ac84a",
+          "mean_wrap_jump": 0.030517
+        },
+        "orm": {
+          "file": "textures/03_concrete/concrete_salt_stained/orm.png",
+          "bytes": 95024,
+          "sha256": "5bf69cccca246e4864f656b0dbe1270f8f3acc15c1f9f9368b6179137d26f397",
+          "mean_wrap_jump": 0.001096
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/concrete_salt_stained_budget.tres",
+        "detail": "materials/03_concrete/concrete_salt_stained_detail.tres"
+      }
+    },
+    {
+      "id": "paving_terracotta",
+      "name": "Terracotta plaza pavers",
+      "group": "03_concrete",
+      "tile_m": [
+        2.4,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Small civic plaza or storefront apron; staggered joints.",
+      "maps": {
+        "albedo": {
+          "file": "textures/03_concrete/paving_terracotta/base_color.jpg",
+          "bytes": 75574,
+          "sha256": "8a5100473fa663a0ecbdcbfaee43ffaec8b9075783fb59a199cd0b6da3b4e6c6",
+          "mean_wrap_jump": 0.002709
+        },
+        "normal": {
+          "file": "textures/03_concrete/paving_terracotta/normal.png",
+          "bytes": 225294,
+          "sha256": "e4e0a9d9197b236333732a1cff87f2ce56ed84d64aaacb06f9c6d833d6d9da4c",
+          "mean_wrap_jump": 0.012525
+        },
+        "orm": {
+          "file": "textures/03_concrete/paving_terracotta/orm.png",
+          "bytes": 98833,
+          "sha256": "aaefffa189bd812af68bf4923db8a7e17f4429146e897910610f63803b34f5be",
+          "mean_wrap_jump": 0.000813
+        }
+      },
+      "presets": {
+        "budget": "materials/03_concrete/paving_terracotta_budget.tres",
+        "detail": "materials/03_concrete/paving_terracotta_detail.tres"
+      }
+    },
+    {
+      "id": "brick_red_common",
+      "name": "Red common brick",
+      "group": "04_facades",
+      "tile_m": [
+        2.04,
+        1.44
+      ],
+      "primary_px": 512,
+      "placement": "Trinity upper stories and traditional commercial streets.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/brick_red_common/base_color.jpg",
+          "bytes": 73785,
+          "sha256": "783bfdce08893cd9933c02f908e9b36b848621732630ea9f9a102c58704a03b7",
+          "mean_wrap_jump": 0.001489
+        },
+        "normal": {
+          "file": "textures/04_facades/brick_red_common/normal.png",
+          "bytes": 197644,
+          "sha256": "2f0abc9e6f26753a12c709ff79b5cf362bf2ecfe3170bae52486b5f3225dd344",
+          "mean_wrap_jump": 0.008842
+        },
+        "orm": {
+          "file": "textures/04_facades/brick_red_common/orm.png",
+          "bytes": 94743,
+          "sha256": "393a969a59bb5353d31445faa3fc6d9934050a49e8c56e8caadf6aee1c1f438d",
+          "mean_wrap_jump": 0.000771
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/brick_red_common_budget.tres",
+        "detail": "materials/04_facades/brick_red_common_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/04_facades/brick_red_common/base_color.jpg",
+            "bytes": 190695,
+            "sha256": "a2f4259deec2a18e852b6c04ab9f7cd92357977016a1c7e01f62cd032ed8f1c8",
+            "mean_wrap_jump": 0.001016
+          },
+          "normal": {
+            "file": "hero_1024/04_facades/brick_red_common/normal.png",
+            "bytes": 669081,
+            "sha256": "f6306c38b1266c9e715992668ee507b4e55a2f91b0ac43dc8e695bbc487ec17b",
+            "mean_wrap_jump": 0.006231
+          },
+          "orm": {
+            "file": "hero_1024/04_facades/brick_red_common/orm.png",
+            "bytes": 231233,
+            "sha256": "4bae10d3bcdd7c49933014cfdc0724c082a34c1547d3796d29d65ed3d8c32b8c",
+            "mean_wrap_jump": 0.00052
+          }
+        },
+        "preset": "hero_1024/04_facades/brick_red_common_hero.tres"
+      }
+    },
+    {
+      "id": "brick_smoked_industrial",
+      "name": "Smoked industrial brick",
+      "group": "04_facades",
+      "tile_m": [
+        2.04,
+        1.44
+      ],
+      "primary_px": 512,
+      "placement": "Stockyard buildings and older interior workshop walls.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/brick_smoked_industrial/base_color.jpg",
+          "bytes": 60100,
+          "sha256": "0b028d8248e1eee9c43e378f597623a205bf792cb866d9306d6a6458651a994f",
+          "mean_wrap_jump": 0.001809
+        },
+        "normal": {
+          "file": "textures/04_facades/brick_smoked_industrial/normal.png",
+          "bytes": 199921,
+          "sha256": "6e00a6dcacf496ca6b20e920aa456cfb913fa1ea12bb1a95e75cdf5c071944cc",
+          "mean_wrap_jump": 0.013919
+        },
+        "orm": {
+          "file": "textures/04_facades/brick_smoked_industrial/orm.png",
+          "bytes": 98321,
+          "sha256": "88513a85e22a872673db8c742a8f9b5cb10672cbc566bf0b90f2b0df82314a8c",
+          "mean_wrap_jump": 0.00081
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/brick_smoked_industrial_budget.tres",
+        "detail": "materials/04_facades/brick_smoked_industrial_detail.tres"
+      }
+    },
+    {
+      "id": "brick_painted_cream",
+      "name": "Painted cream brick",
+      "group": "04_facades",
+      "tile_m": [
+        2.04,
+        1.44
+      ],
+      "primary_px": 512,
+      "placement": "Low sun-washed shopfronts, darker grout behind paint flakes.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/brick_painted_cream/base_color.jpg",
+          "bytes": 77853,
+          "sha256": "128099d303c024d745cc5385f6d5aa0ed8944d3f057845002abc456c56b9a37c",
+          "mean_wrap_jump": 0.002194
+        },
+        "normal": {
+          "file": "textures/04_facades/brick_painted_cream/normal.png",
+          "bytes": 196089,
+          "sha256": "c6fbd1158752d80ddff26c6f5931529ba97a63e08b586b36e5b5a248839da31f",
+          "mean_wrap_jump": 0.006062
+        },
+        "orm": {
+          "file": "textures/04_facades/brick_painted_cream/orm.png",
+          "bytes": 92704,
+          "sha256": "4e2b2f0d44ede211224cf8b28f0bbcc8bdcf1cd76b6be2122abd067945cf871b",
+          "mean_wrap_jump": 0.000675
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/brick_painted_cream_budget.tres",
+        "detail": "materials/04_facades/brick_painted_cream_detail.tres"
+      }
+    },
+    {
+      "id": "limestone_cut_block",
+      "name": "Cut limestone block",
+      "group": "04_facades",
+      "tile_m": [
+        3.2,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Civic walls and light stone storefront trim.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/limestone_cut_block/base_color.jpg",
+          "bytes": 64738,
+          "sha256": "15ae6326d84cafe3ee862535396d53917ab7cec0e059530b7dd4c19aad59ecdc",
+          "mean_wrap_jump": 0.003488
+        },
+        "normal": {
+          "file": "textures/04_facades/limestone_cut_block/normal.png",
+          "bytes": 224735,
+          "sha256": "90b6fde3ffe4b4241fc82665ccb5de000f7ab3f527f8b3d5beb2e38051e08af5",
+          "mean_wrap_jump": 0.01095
+        },
+        "orm": {
+          "file": "textures/04_facades/limestone_cut_block/orm.png",
+          "bytes": 92977,
+          "sha256": "89c2db20277bd5f32ef4087a2905bca8922513011c6b21fdfca8648898a1f286",
+          "mean_wrap_jump": 0.000949
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/limestone_cut_block_budget.tres",
+        "detail": "materials/04_facades/limestone_cut_block_detail.tres"
+      }
+    },
+    {
+      "id": "stucco_warm_lime",
+      "name": "Warm lime stucco",
+      "group": "04_facades",
+      "tile_m": [
+        3,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Motels and modest sunlit town exteriors.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/stucco_warm_lime/base_color.jpg",
+          "bytes": 71081,
+          "sha256": "28cfda7d296df80a8950dbd6c9728e0aed0aa4558184db2fb6d77a0480f29c79",
+          "mean_wrap_jump": 0.007221
+        },
+        "normal": {
+          "file": "textures/04_facades/stucco_warm_lime/normal.png",
+          "bytes": 252215,
+          "sha256": "dc3b68ac270e7ec08cbe75f87b5ab35cb9ec61598e9dc992bae8a63e5e74136d",
+          "mean_wrap_jump": 0.038662
+        },
+        "orm": {
+          "file": "textures/04_facades/stucco_warm_lime/orm.png",
+          "bytes": 92110,
+          "sha256": "b967e9be528fec57327fb513f7a3dff357224e22581d8da1d6000de938c641c8",
+          "mean_wrap_jump": 0.000652
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/stucco_warm_lime_budget.tres",
+        "detail": "materials/04_facades/stucco_warm_lime_detail.tres"
+      }
+    },
+    {
+      "id": "stucco_tideglass_mint",
+      "name": "Tideglass mint plaster",
+      "group": "04_facades",
+      "tile_m": [
+        3,
+        3
+      ],
+      "primary_px": 512,
+      "placement": "Art Deco upper walls. Apply no additional baked sun or shadow.",
+      "maps": {
+        "albedo": {
+          "file": "textures/04_facades/stucco_tideglass_mint/base_color.jpg",
+          "bytes": 60313,
+          "sha256": "004a763fd59faab36e85c511655ec24f798c4683929fd2be9229b96a86742ddf",
+          "mean_wrap_jump": 0.008042
+        },
+        "normal": {
+          "file": "textures/04_facades/stucco_tideglass_mint/normal.png",
+          "bytes": 251018,
+          "sha256": "d2237a95987350ecb359ea4cd85904d4a76b55bf7610244511f9dddca0a6a23a",
+          "mean_wrap_jump": 0.038784
+        },
+        "orm": {
+          "file": "textures/04_facades/stucco_tideglass_mint/orm.png",
+          "bytes": 89342,
+          "sha256": "62ea07d1f24caafab803aa979571511a8dcbc01c17151b41075c3dc49f082a6b",
+          "mean_wrap_jump": 0.000899
+        }
+      },
+      "presets": {
+        "budget": "materials/04_facades/stucco_tideglass_mint_budget.tres",
+        "detail": "materials/04_facades/stucco_tideglass_mint_detail.tres"
+      }
+    },
+    {
+      "id": "siding_warm_clapboard",
+      "name": "Painted clapboard",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        3.0,
+        1.92
+      ],
+      "primary_px": 512,
+      "placement": "Trailer park skirt panels and older porch buildings.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/siding_warm_clapboard/base_color.jpg",
+          "bytes": 36419,
+          "sha256": "6411c87117878b27183cc54f9b78013f302d2dc882eb60bd0460eed72e875f36",
+          "mean_wrap_jump": 0.001713
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/siding_warm_clapboard/normal.png",
+          "bytes": 232469,
+          "sha256": "3ccfc60e4b4c6ee0cf5d4784438d7801284962dedb041a05f465cf925dd129e4",
+          "mean_wrap_jump": 0.009503
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/siding_warm_clapboard/orm.png",
+          "bytes": 55285,
+          "sha256": "ba21a79343a273bf3e6d2abbabf2da3eb63232c6883f9cf4a5a69eee4f91886b",
+          "mean_wrap_jump": 7.8e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/siding_warm_clapboard_budget.tres",
+        "detail": "materials/05_roofs_siding/siding_warm_clapboard_detail.tres"
+      }
+    },
+    {
+      "id": "roof_tar_grain",
+      "name": "Grained tar roof",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        5,
+        5
+      ],
+      "primary_px": 512,
+      "placement": "Flat city roof corners and high distant silhouettes.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/roof_tar_grain/base_color.jpg",
+          "bytes": 29811,
+          "sha256": "0b3cd6c23faf17454e9ee647c155977c2747c55ef46784b6ba8f83b004bdd103",
+          "mean_wrap_jump": 0.00369
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/roof_tar_grain/normal.png",
+          "bytes": 255295,
+          "sha256": "fa468a1ef800bae062278789e6c7bd1f1c88c24f5218425b41256f9153b3ca87",
+          "mean_wrap_jump": 0.02463
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/roof_tar_grain/orm.png",
+          "bytes": 51173,
+          "sha256": "5f30d07ffd7d50f36eda39944be10485b5f238c8335d4885cd90605842f13d1f",
+          "mean_wrap_jump": 0.00011
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/roof_tar_grain_budget.tres",
+        "detail": "materials/05_roofs_siding/roof_tar_grain_detail.tres"
+      }
+    },
+    {
+      "id": "roof_oxide_tile",
+      "name": "Oxide terracotta roof",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        3.2,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Porches and civic gables. Align rows across ridge.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/roof_oxide_tile/base_color.jpg",
+          "bytes": 33685,
+          "sha256": "303b76b545420e494c2d64e40795b2ef291bb403a585a45ef2c1dfcb57f50893",
+          "mean_wrap_jump": 0.000922
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/roof_oxide_tile/normal.png",
+          "bytes": 229600,
+          "sha256": "7406a7503b510dfc2a3876096829179d8ef508373eb376be470d05fd41355add",
+          "mean_wrap_jump": 0.007705
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/roof_oxide_tile/orm.png",
+          "bytes": 68090,
+          "sha256": "cc21a27483b4b232ebb670da262ee779db7027794d6980979456e989c570ddae",
+          "mean_wrap_jump": 9.5e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/roof_oxide_tile_budget.tres",
+        "detail": "materials/05_roofs_siding/roof_oxide_tile_detail.tres"
+      }
+    },
+    {
+      "id": "roof_base_zinc",
+      "name": "Standing seam zinc",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        2.4,
+        4.0
+      ],
+      "primary_px": 512,
+      "placement": "Industrial metal roofing. Run ribs parallel to fall.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/roof_base_zinc/base_color.jpg",
+          "bytes": 26395,
+          "sha256": "65dcf0f252ac919d7691e3d5f75862bf6fdfeb55343b348725f94641881baae9",
+          "mean_wrap_jump": 0.001201
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/roof_base_zinc/normal.png",
+          "bytes": 244904,
+          "sha256": "48f358829f27027496b3fde9e29000efdc37c756284cd36f4e3a5f5ac1972f3a",
+          "mean_wrap_jump": 0.005714
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/roof_base_zinc/orm.png",
+          "bytes": 89562,
+          "sha256": "f5a0e83fd3626bca806db0f27727a0450d465e66e346a4a2cce7672ab2291d98",
+          "mean_wrap_jump": 0.000101
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/roof_base_zinc_budget.tres",
+        "detail": "materials/05_roofs_siding/roof_base_zinc_detail.tres"
+      }
+    },
+    {
+      "id": "siding_weathered_zinc",
+      "name": "Corrugated weathered zinc",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        1.8,
+        3.2
+      ],
+      "primary_px": 512,
+      "placement": "Sheds, warehouse shells and rural siding.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/siding_weathered_zinc/base_color.jpg",
+          "bytes": 28392,
+          "sha256": "dcd7faf18f717fac81c07dd63976554ea69f509c0511010ac351988349d3a757",
+          "mean_wrap_jump": 0.001396
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/siding_weathered_zinc/normal.png",
+          "bytes": 249219,
+          "sha256": "d5477b59d261e2faa755a57afdae223079e8090673bb557cfcabd22c393d4ded",
+          "mean_wrap_jump": 0.007751
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/siding_weathered_zinc/orm.png",
+          "bytes": 74276,
+          "sha256": "7c6ea1a6a74ac21e6e71e653745ae502c54e123ca9a2b2db782cdb589cdf5f02",
+          "mean_wrap_jump": 9.8e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/siding_weathered_zinc_budget.tres",
+        "detail": "materials/05_roofs_siding/siding_weathered_zinc_detail.tres"
+      }
+    },
+    {
+      "id": "roof_faded_roll",
+      "name": "Faded rolled roofing",
+      "group": "05_roofs_siding",
+      "tile_m": [
+        4,
+        4
+      ],
+      "primary_px": 512,
+      "placement": "Modest sheds, bus shelters and weathered overhangs.",
+      "maps": {
+        "albedo": {
+          "file": "textures/05_roofs_siding/roof_faded_roll/base_color.jpg",
+          "bytes": 22308,
+          "sha256": "1587a0633277bf2719f5bad3adf30491c4b96abbcbbf5253b369472d1bf4d3b4",
+          "mean_wrap_jump": 0.000901
+        },
+        "normal": {
+          "file": "textures/05_roofs_siding/roof_faded_roll/normal.png",
+          "bytes": 252616,
+          "sha256": "63acfe1921f9d3bab6273389b3c98447b4bbd3cb223e4b939f822ed0afd8b3ac",
+          "mean_wrap_jump": 0.007805
+        },
+        "orm": {
+          "file": "textures/05_roofs_siding/roof_faded_roll/orm.png",
+          "bytes": 64052,
+          "sha256": "8eceb5c1e24bbd2ca72010acf9bca1a509b5aac990d0cda6d3f1954113c8fa7c",
+          "mean_wrap_jump": 8.7e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/05_roofs_siding/roof_faded_roll_budget.tres",
+        "detail": "materials/05_roofs_siding/roof_faded_roll_detail.tres"
+      }
+    },
+    {
+      "id": "steel_teal_enamel",
+      "name": "Weathered teal enamel",
+      "group": "06_workshop",
+      "tile_m": [
+        2.4,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Toolboxes, doors, salvage carts and shop equipment.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/steel_teal_enamel/base_color.jpg",
+          "bytes": 37739,
+          "sha256": "99a6ea216edf3858cefc8c964ee5411caf992103425eff172e9d30d248853ee5",
+          "mean_wrap_jump": 0.003887
+        },
+        "normal": {
+          "file": "textures/06_workshop/steel_teal_enamel/normal.png",
+          "bytes": 244684,
+          "sha256": "fb45f84b4fc1a8479bcbea6069ed0d504f7906b56c1e69e714fa910388f29913",
+          "mean_wrap_jump": 0.006007
+        },
+        "orm": {
+          "file": "textures/06_workshop/steel_teal_enamel/orm.png",
+          "bytes": 76041,
+          "sha256": "0c3b2416e85fb5919f1b888855284d8d5d34c38cc62b4dc33c27ced4ee16851e",
+          "mean_wrap_jump": 0.000517
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/steel_teal_enamel_budget.tres",
+        "detail": "materials/06_workshop/steel_teal_enamel_detail.tres"
+      },
+      "optional_hero": {
+        "size_px": 1024,
+        "maps": {
+          "albedo": {
+            "file": "hero_1024/06_workshop/steel_teal_enamel/base_color.jpg",
+            "bytes": 105373,
+            "sha256": "7a62a7d54e4156b7baeb9727d55bd45c5af7ce4ce668e2561a56ecc1e4fdd4da",
+            "mean_wrap_jump": 0.001895
+          },
+          "normal": {
+            "file": "hero_1024/06_workshop/steel_teal_enamel/normal.png",
+            "bytes": 855920,
+            "sha256": "5c1fd96b3ae7fbf5c257a42185a1e30a8a8a3b34c4a528a252efb09b2702a42e",
+            "mean_wrap_jump": 0.003457
+          },
+          "orm": {
+            "file": "hero_1024/06_workshop/steel_teal_enamel/orm.png",
+            "bytes": 192513,
+            "sha256": "20834b7130856273e0c163d04d183ac5599deea1fb389d3642ed6580b87c601e",
+            "mean_wrap_jump": 0.000275
+          }
+        },
+        "preset": "hero_1024/06_workshop/steel_teal_enamel_hero.tres"
+      }
+    },
+    {
+      "id": "steel_burgundy_enamel",
+      "name": "Burgundy shop enamel",
+      "group": "06_workshop",
+      "tile_m": [
+        2.4,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Starter garage fixtures, railings and industrial trim.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/steel_burgundy_enamel/base_color.jpg",
+          "bytes": 37827,
+          "sha256": "7c434bcfe646603331999a040fc9312f264e692987679be037e07189fb75d735",
+          "mean_wrap_jump": 0.005842
+        },
+        "normal": {
+          "file": "textures/06_workshop/steel_burgundy_enamel/normal.png",
+          "bytes": 244769,
+          "sha256": "5ee3bb4e39e8b38cfa61c6a645d38de019f236fb8516a57dad787e70547845e6",
+          "mean_wrap_jump": 0.01674
+        },
+        "orm": {
+          "file": "textures/06_workshop/steel_burgundy_enamel/orm.png",
+          "bytes": 94421,
+          "sha256": "3713ae6aaa63ae4b1ccbc79b4d7ee33f890268345ab2bb7683aa54505995f751",
+          "mean_wrap_jump": 0.013245
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/steel_burgundy_enamel_budget.tres",
+        "detail": "materials/06_workshop/steel_burgundy_enamel_detail.tres"
+      }
+    },
+    {
+      "id": "steel_brushed_oily",
+      "name": "Brushed workshop steel",
+      "group": "06_workshop",
+      "tile_m": [
+        2.4,
+        2.4
+      ],
+      "primary_px": 512,
+      "placement": "Exposed worktops and lift components; opaque finish.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/steel_brushed_oily/base_color.jpg",
+          "bytes": 32299,
+          "sha256": "5d1cc78842ed3439b04e981f7ae8c03dcddd66f1e9d2554d447abf05be4432af",
+          "mean_wrap_jump": 0.010774
+        },
+        "normal": {
+          "file": "textures/06_workshop/steel_brushed_oily/normal.png",
+          "bytes": 231149,
+          "sha256": "29a97ce2e732bcc667c0c8a29a4ec9fa65814008f86229b72ac5bbc238528a8d",
+          "mean_wrap_jump": 0.02597
+        },
+        "orm": {
+          "file": "textures/06_workshop/steel_brushed_oily/orm.png",
+          "bytes": 83383,
+          "sha256": "86518b0350cdf2e677d96dfc354065482c182eacc1b5f8b094b71632b9d2b896",
+          "mean_wrap_jump": 8.9e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/steel_brushed_oily_budget.tres",
+        "detail": "materials/06_workshop/steel_brushed_oily_detail.tres"
+      }
+    },
+    {
+      "id": "steel_oxidized",
+      "name": "Oxidized salvage steel",
+      "group": "06_workshop",
+      "tile_m": [
+        2.6,
+        2.6
+      ],
+      "primary_px": 512,
+      "placement": "Secondary rusty salvage pieces and freight yard braces.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/steel_oxidized/base_color.jpg",
+          "bytes": 39390,
+          "sha256": "32a811c0cda59f8349dd95e52d792a5f6a441fe485fce9978e35e012cbd81a74",
+          "mean_wrap_jump": 0.001257
+        },
+        "normal": {
+          "file": "textures/06_workshop/steel_oxidized/normal.png",
+          "bytes": 244833,
+          "sha256": "60785e8886cbea0cc2b19f5ea03ee01a729b4a5d9ca16aa0cf7e016590f5ef03",
+          "mean_wrap_jump": 0.015152
+        },
+        "orm": {
+          "file": "textures/06_workshop/steel_oxidized/orm.png",
+          "bytes": 138253,
+          "sha256": "df8e9628e39d48f4ea101f5feee123ea9c5a381237b9730ba27cb51d4a3c7a67",
+          "mean_wrap_jump": 0.001422
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/steel_oxidized_budget.tres",
+        "detail": "materials/06_workshop/steel_oxidized_detail.tres"
+      }
+    },
+    {
+      "id": "rubber_workshop_tiles",
+      "name": "Textured rubber mat",
+      "group": "06_workshop",
+      "tile_m": [
+        1.6,
+        1.6
+      ],
+      "primary_px": 512,
+      "placement": "Workshop staging or caution zones with little square tiles.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/rubber_workshop_tiles/base_color.jpg",
+          "bytes": 25568,
+          "sha256": "5108d09b58c5fe66eb69e1eceb90d6c11960fa51205ebdd2c502c3220d887abf",
+          "mean_wrap_jump": 0.000524
+        },
+        "normal": {
+          "file": "textures/06_workshop/rubber_workshop_tiles/normal.png",
+          "bytes": 231699,
+          "sha256": "8626b9a73240c86376fc9513dc2d9b3f5a039fd0a3b9aaff562f9791e63168d9",
+          "mean_wrap_jump": 0.006906
+        },
+        "orm": {
+          "file": "textures/06_workshop/rubber_workshop_tiles/orm.png",
+          "bytes": 71351,
+          "sha256": "4e28aa21bb204d3fd33e40f39cadbbdcf87d6e64c9ed1720d6eeafce18cd71fb",
+          "mean_wrap_jump": 7.7e-05
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/rubber_workshop_tiles_budget.tres",
+        "detail": "materials/06_workshop/rubber_workshop_tiles_detail.tres"
+      }
+    },
+    {
+      "id": "steel_checker_safety",
+      "name": "Safety-marked steel",
+      "group": "06_workshop",
+      "tile_m": [
+        2.0,
+        2.0
+      ],
+      "primary_px": 512,
+      "placement": "Painted hazard plates and clearance markers. Not road lane paint.",
+      "maps": {
+        "albedo": {
+          "file": "textures/06_workshop/steel_checker_safety/base_color.jpg",
+          "bytes": 77917,
+          "sha256": "972270b26099b42a08fb6e0dd06a0a236352bd29ae87f8c9779ab9fa5ec71334",
+          "mean_wrap_jump": 0.00876
+        },
+        "normal": {
+          "file": "textures/06_workshop/steel_checker_safety/normal.png",
+          "bytes": 244946,
+          "sha256": "bd603862d4f746d94e3e83ad852cb35c6e0e89c1049998d43ac0cbe51a09da18",
+          "mean_wrap_jump": 0.006403
+        },
+        "orm": {
+          "file": "textures/06_workshop/steel_checker_safety/orm.png",
+          "bytes": 85692,
+          "sha256": "0a2212a4b76ddbddbf31999aea85610b1cbd5802393025ada748933e3bcd63f6",
+          "mean_wrap_jump": 0.001086
+        }
+      },
+      "presets": {
+        "budget": "materials/06_workshop/steel_checker_safety_budget.tres",
+        "detail": "materials/06_workshop/steel_checker_safety_detail.tres"
+      }
+    }
+  ]
+}

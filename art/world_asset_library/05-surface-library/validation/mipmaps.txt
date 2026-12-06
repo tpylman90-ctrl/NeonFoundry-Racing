@@ -1,0 +1,1 @@
+MIPMAP_IMPORT_SETTINGS 132 textures; now reimport in Godot

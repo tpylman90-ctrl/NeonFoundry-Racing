@@ -1,0 +1,613 @@
+[gd_scene load_steps=74 format=3]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/asphalt_fine_detail.tres" id="m00"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/asphalt_aged_detail.tres" id="m01"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/asphalt_utility_patch_detail.tres" id="m02"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/asphalt_sealed_joins_detail.tres" id="m03"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/rural_chipseal_detail.tres" id="m04"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/01_roads/asphalt_damp_detail.tres" id="m05"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/pea_gravel_lane_detail.tres" id="m06"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/caliche_packed_detail.tres" id="m07"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/prairie_red_dirt_detail.tres" id="m08"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/river_silt_detail.tres" id="m09"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/lawn_short_detail.tres" id="m10"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/02_terrain/river_pebble_shore_detail.tres" id="m11"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/sidewalk_broom_detail.tres" id="m12"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/concrete_iron_trowel_detail.tres" id="m13"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/concrete_precast_detail.tres" id="m14"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/concrete_formwork_detail.tres" id="m15"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/concrete_salt_stained_detail.tres" id="m16"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/03_concrete/paving_terracotta_detail.tres" id="m17"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/brick_red_common_detail.tres" id="m18"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/brick_smoked_industrial_detail.tres" id="m19"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/brick_painted_cream_detail.tres" id="m20"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/limestone_cut_block_detail.tres" id="m21"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/stucco_warm_lime_detail.tres" id="m22"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/04_facades/stucco_tideglass_mint_detail.tres" id="m23"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/siding_warm_clapboard_detail.tres" id="m24"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/roof_tar_grain_detail.tres" id="m25"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/roof_oxide_tile_detail.tres" id="m26"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/roof_base_zinc_detail.tres" id="m27"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/siding_weathered_zinc_detail.tres" id="m28"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/05_roofs_siding/roof_faded_roll_detail.tres" id="m29"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/steel_teal_enamel_detail.tres" id="m30"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/steel_burgundy_enamel_detail.tres" id="m31"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/steel_brushed_oily_detail.tres" id="m32"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/steel_oxidized_detail.tres" id="m33"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/rubber_workshop_tiles_detail.tres" id="m34"]
+
+[ext_resource type="Material" path="res://art/world_asset_library/05-surface-library/materials/06_workshop/steel_checker_safety_detail.tres" id="m35"]
+
+[sub_resource type="BoxMesh" id="preview0"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m00")
+
+[sub_resource type="BoxMesh" id="preview1"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m01")
+
+[sub_resource type="BoxMesh" id="preview2"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m02")
+
+[sub_resource type="BoxMesh" id="preview3"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m03")
+
+[sub_resource type="BoxMesh" id="preview4"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m04")
+
+[sub_resource type="BoxMesh" id="preview5"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m05")
+
+[sub_resource type="BoxMesh" id="preview6"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m06")
+
+[sub_resource type="BoxMesh" id="preview7"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m07")
+
+[sub_resource type="BoxMesh" id="preview8"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m08")
+
+[sub_resource type="BoxMesh" id="preview9"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m09")
+
+[sub_resource type="BoxMesh" id="preview10"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m10")
+
+[sub_resource type="BoxMesh" id="preview11"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m11")
+
+[sub_resource type="BoxMesh" id="preview12"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m12")
+
+[sub_resource type="BoxMesh" id="preview13"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m13")
+
+[sub_resource type="BoxMesh" id="preview14"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m14")
+
+[sub_resource type="BoxMesh" id="preview15"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m15")
+
+[sub_resource type="BoxMesh" id="preview16"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m16")
+
+[sub_resource type="BoxMesh" id="preview17"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m17")
+
+[sub_resource type="BoxMesh" id="preview18"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m18")
+
+[sub_resource type="BoxMesh" id="preview19"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m19")
+
+[sub_resource type="BoxMesh" id="preview20"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m20")
+
+[sub_resource type="BoxMesh" id="preview21"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m21")
+
+[sub_resource type="BoxMesh" id="preview22"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m22")
+
+[sub_resource type="BoxMesh" id="preview23"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m23")
+
+[sub_resource type="BoxMesh" id="preview24"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m24")
+
+[sub_resource type="BoxMesh" id="preview25"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m25")
+
+[sub_resource type="BoxMesh" id="preview26"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m26")
+
+[sub_resource type="BoxMesh" id="preview27"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m27")
+
+[sub_resource type="BoxMesh" id="preview28"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m28")
+
+[sub_resource type="BoxMesh" id="preview29"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m29")
+
+[sub_resource type="BoxMesh" id="preview30"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m30")
+
+[sub_resource type="BoxMesh" id="preview31"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m31")
+
+[sub_resource type="BoxMesh" id="preview32"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m32")
+
+[sub_resource type="BoxMesh" id="preview33"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m33")
+
+[sub_resource type="BoxMesh" id="preview34"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m34")
+
+[sub_resource type="BoxMesh" id="preview35"]
+
+size = Vector3(1.16, 0.12, 1.13)
+
+material = ExtResource("m35")
+
+[sub_resource type="Environment" id="studio"]
+
+background_mode = 1
+
+background_color = Color(0.14, 0.18, 0.20, 1)
+
+ambient_light_source = 3
+
+ambient_light_color = Color(0.75, 0.82, 0.88, 1)
+
+ambient_light_energy = 0.52
+
+[node name="SurfaceSamples" type="Node3D"]
+
+[node name="SingleStudioSun" type="DirectionalLight3D" parent="."]
+
+rotation_degrees = Vector3(-53, -35, 0)
+
+light_energy = 1.25
+
+[node name="StudioEnvironment" type="WorldEnvironment" parent="."]
+
+environment = SubResource("studio")
+
+[node name="GalleryCamera" type="Camera3D" parent="."]
+
+position = Vector3(0, 10, 6.5)
+
+rotation_degrees = Vector3(-59, 0, 0)
+
+projection = 1
+
+size = 9.1
+
+current = true
+
+[node name="asphalt_fine" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, -3.350)
+
+mesh = SubResource("preview0")
+
+cast_shadow = 0
+
+[node name="asphalt_aged" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, -3.350)
+
+mesh = SubResource("preview1")
+
+cast_shadow = 0
+
+[node name="asphalt_utility_patch" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, -3.350)
+
+mesh = SubResource("preview2")
+
+cast_shadow = 0
+
+[node name="asphalt_sealed_joins" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, -3.350)
+
+mesh = SubResource("preview3")
+
+cast_shadow = 0
+
+[node name="rural_chipseal" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, -3.350)
+
+mesh = SubResource("preview4")
+
+cast_shadow = 0
+
+[node name="asphalt_damp" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, -3.350)
+
+mesh = SubResource("preview5")
+
+cast_shadow = 0
+
+[node name="pea_gravel_lane" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, -2.010)
+
+mesh = SubResource("preview6")
+
+cast_shadow = 0
+
+[node name="caliche_packed" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, -2.010)
+
+mesh = SubResource("preview7")
+
+cast_shadow = 0
+
+[node name="prairie_red_dirt" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, -2.010)
+
+mesh = SubResource("preview8")
+
+cast_shadow = 0
+
+[node name="river_silt" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, -2.010)
+
+mesh = SubResource("preview9")
+
+cast_shadow = 0
+
+[node name="lawn_short" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, -2.010)
+
+mesh = SubResource("preview10")
+
+cast_shadow = 0
+
+[node name="river_pebble_shore" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, -2.010)
+
+mesh = SubResource("preview11")
+
+cast_shadow = 0
+
+[node name="sidewalk_broom" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, -0.670)
+
+mesh = SubResource("preview12")
+
+cast_shadow = 0
+
+[node name="concrete_iron_trowel" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, -0.670)
+
+mesh = SubResource("preview13")
+
+cast_shadow = 0
+
+[node name="concrete_precast" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, -0.670)
+
+mesh = SubResource("preview14")
+
+cast_shadow = 0
+
+[node name="concrete_formwork" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, -0.670)
+
+mesh = SubResource("preview15")
+
+cast_shadow = 0
+
+[node name="concrete_salt_stained" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, -0.670)
+
+mesh = SubResource("preview16")
+
+cast_shadow = 0
+
+[node name="paving_terracotta" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, -0.670)
+
+mesh = SubResource("preview17")
+
+cast_shadow = 0
+
+[node name="brick_red_common" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, 0.670)
+
+mesh = SubResource("preview18")
+
+cast_shadow = 0
+
+[node name="brick_smoked_industrial" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, 0.670)
+
+mesh = SubResource("preview19")
+
+cast_shadow = 0
+
+[node name="brick_painted_cream" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, 0.670)
+
+mesh = SubResource("preview20")
+
+cast_shadow = 0
+
+[node name="limestone_cut_block" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, 0.670)
+
+mesh = SubResource("preview21")
+
+cast_shadow = 0
+
+[node name="stucco_warm_lime" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, 0.670)
+
+mesh = SubResource("preview22")
+
+cast_shadow = 0
+
+[node name="stucco_tideglass_mint" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, 0.670)
+
+mesh = SubResource("preview23")
+
+cast_shadow = 0
+
+[node name="siding_warm_clapboard" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, 2.010)
+
+mesh = SubResource("preview24")
+
+cast_shadow = 0
+
+[node name="roof_tar_grain" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, 2.010)
+
+mesh = SubResource("preview25")
+
+cast_shadow = 0
+
+[node name="roof_oxide_tile" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, 2.010)
+
+mesh = SubResource("preview26")
+
+cast_shadow = 0
+
+[node name="roof_base_zinc" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, 2.010)
+
+mesh = SubResource("preview27")
+
+cast_shadow = 0
+
+[node name="siding_weathered_zinc" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, 2.010)
+
+mesh = SubResource("preview28")
+
+cast_shadow = 0
+
+[node name="roof_faded_roll" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, 2.010)
+
+mesh = SubResource("preview29")
+
+cast_shadow = 0
+
+[node name="steel_teal_enamel" type="MeshInstance3D" parent="."]
+
+position = Vector3(-3.325, 0, 3.350)
+
+mesh = SubResource("preview30")
+
+cast_shadow = 0
+
+[node name="steel_burgundy_enamel" type="MeshInstance3D" parent="."]
+
+position = Vector3(-1.995, 0, 3.350)
+
+mesh = SubResource("preview31")
+
+cast_shadow = 0
+
+[node name="steel_brushed_oily" type="MeshInstance3D" parent="."]
+
+position = Vector3(-0.665, 0, 3.350)
+
+mesh = SubResource("preview32")
+
+cast_shadow = 0
+
+[node name="steel_oxidized" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.665, 0, 3.350)
+
+mesh = SubResource("preview33")
+
+cast_shadow = 0
+
+[node name="rubber_workshop_tiles" type="MeshInstance3D" parent="."]
+
+position = Vector3(1.995, 0, 3.350)
+
+mesh = SubResource("preview34")
+
+cast_shadow = 0
+
+[node name="steel_checker_safety" type="MeshInstance3D" parent="."]
+
+position = Vector3(3.325, 0, 3.350)
+
+mesh = SubResource("preview35")
+
+cast_shadow = 0

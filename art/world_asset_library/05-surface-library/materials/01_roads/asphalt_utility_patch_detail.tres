@@ -1,0 +1,27 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/01_roads/asphalt_utility_patch/base_color.jpg" id="albedo"]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/01_roads/asphalt_utility_patch/orm.png" id="orm"]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/01_roads/asphalt_utility_patch/normal.png" id="normal"]
+
+[resource]
+
+resource_name = "Utility trench patches (detail)"
+
+albedo_texture = ExtResource("albedo")
+
+orm_texture = ExtResource("orm")
+
+ao_enabled = true
+
+texture_filter = 3
+
+texture_repeat = true
+
+normal_enabled = true
+
+normal_scale = 0.56
+
+normal_texture = ExtResource("normal")

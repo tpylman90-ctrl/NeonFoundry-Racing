@@ -1,0 +1,27 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/06_workshop/rubber_workshop_tiles/base_color.jpg" id="albedo"]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/06_workshop/rubber_workshop_tiles/orm.png" id="orm"]
+
+[ext_resource type="Texture2D" path="res://art/world_asset_library/05-surface-library/textures/06_workshop/rubber_workshop_tiles/normal.png" id="normal"]
+
+[resource]
+
+resource_name = "Textured rubber mat (detail)"
+
+albedo_texture = ExtResource("albedo")
+
+orm_texture = ExtResource("orm")
+
+ao_enabled = true
+
+texture_filter = 3
+
+texture_repeat = true
+
+normal_enabled = true
+
+normal_scale = 0.52
+
+normal_texture = ExtResource("normal")
