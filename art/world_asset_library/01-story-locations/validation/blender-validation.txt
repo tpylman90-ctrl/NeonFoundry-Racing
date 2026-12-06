@@ -1,0 +1,6 @@
+Info: Saved "Neon-Foundry-Story-Locations.blend"
+BLENDER_ASSET_PREVIEWS 71
+Blender 4.3.2
+Read blend: "[local build]"
+
+Blender quit

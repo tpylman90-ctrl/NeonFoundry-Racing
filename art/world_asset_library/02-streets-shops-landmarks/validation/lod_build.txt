@@ -1,0 +1,1 @@
+LOD_COMPANIONS 25 average_reduction 75.2

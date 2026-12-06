@@ -1,0 +1,7 @@
+# Neon Foundry Racing asset catalogs
+VERSION 1
+87cb1e8c-aba5-53ef-8201-9f716fed8c27:01 Hollow Creek Trailer Park:01 Hollow Creek Trailer Park
+a7330fae-aff9-5a7a-9d9b-71b170ef8f28:02 County Roads and River:02 County Roads and River
+5e3a0719-8edf-501e-b46d-7fd7971ac46f:03 Starter Salvage Garage:03 Starter Salvage Garage
+84097952-0e09-5b7e-beb1-89548e3aca29:04 FORGE Factory and Proving Grounds:04 FORGE Factory and Proving Grounds
+b693a3fa-d812-5775-a64e-bb0b1e58bc6b:05 Town and Public Services:05 Town and Public Services

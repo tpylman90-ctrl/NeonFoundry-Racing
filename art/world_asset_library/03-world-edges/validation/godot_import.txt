@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS edge_curb_straight | m (4.0, 0.17, 0.34) | 20.0 triangles
+PASS edge_curb_convex90 | m (1.92, 0.17, 1.92) | 80.0 triangles
+PASS edge_curb_concave90 | m (1.92, 0.17, 1.92) | 80.0 triangles
+PASS edge_driveway_curb_cut | m (4.0, 0.17, 0.34) | 44.0 triangles
+PASS edge_driveway_concrete_apron | m (3.99, 0.2, 2.28) | 72.0 triangles
+PASS edge_road_gravel_shoulder | m (4.0, 0.135454, 1.35) | 741.0 triangles
+PASS edge_storm_drain_inlet | m (1.78, 0.195, 0.61) | 204.0 triangles
+PASS edge_sidewalk_access_ramp | m (2.36, 0.185, 1.72) | 696.0 triangles
+PASS yard_split_rail_straight | m (2.515, 1.1, 0.15) | 48.0 triangles
+PASS yard_split_rail_corner | m (2.515, 1.1, 2.55) | 84.0 triangles
+PASS yard_sheet_privacy_staggered | m (2.815, 1.68, 0.1685) | 228.0 triangles
+PASS yard_mesh_double_gate | m (3.865, 1.25, 0.2) | 372.0 triangles
+PASS yard_stone_planter_corner | m (2.036829, 0.501052, 2.025291) | 693.0 triangles
+PASS yard_short_lawn_strip | m (4.0, 0.18, 1.35) | 117.0 triangles
+PASS yard_pipe_and_meter | m (0.6715, 0.54, 0.43) | 120.0 triangles
+PASS yard_low_hedge_run | m (2.134323, 0.671894, 0.583351) | 528.0 triangles
+PASS river_riprap_cluster | m (3.184751, 0.510144, 1.482592) | 594.0 triangles
+PASS river_terraced_bank_wedge | m (3.2, 0.84, 1.875) | 486.0 triangles
+PASS river_reed_shelf | m (2.196715, 0.811022, 1.118652) | 960.0 triangles
+PASS river_short_gabion_wall | m (2.433, 0.74, 0.473529) | 1497.0 triangles
+PASS river_precast_headwall_pair | m (2.5, 0.915, 1.165) | 156.0 triangles
+PASS river_box_footbridge_deck | m (1.8, 1.1545, 4.25) | 384.0 triangles
+PASS river_flood_hazard_post | m (0.34, 1.94, 0.34) | 192.0 triangles
+PASS river_silt_fence_battered | m (3.057, 0.66, 0.311595) | 270.0 triangles
+PASS roadside_turnout_marker | m (0.48, 1.495, 0.34) | 120.0 triangles
+PASS roadside_snowplow_pole_pair | m (0.842953, 1.025, 0.172984) | 114.0 triangles
+PASS roadside_bus_pullout_pad | m (3.18, 1.305, 1.33) | 108.0 triangles
+PASS roadside_sandbag_endcap | m (1.266608, 0.39, 0.419274) | 297.0 triangles
+PASS roadside_service_bollards | m (1.34, 0.97, 0.34) | 264.0 triangles
+PASS roadside_gate_counterweight | m (1.457293, 1.85553, 0.49) | 228.0 triangles
+PASS roadside_worn_resident_sign | m (1.15, 1.32, 0.197) | 144.0 triangles
+PASS roadside_gravel_turnout_wheelstop | m (2.36, 0.163, 1.48) | 84.0 triangles
+CURB_PORTS PASS straight/cut (4.0, 0.17, 0.34) inner/outer (1.92, 0.17, 1.92) common curb top 0.17000000178814
+GODOT_IMPORT_CHECK 32/32.0

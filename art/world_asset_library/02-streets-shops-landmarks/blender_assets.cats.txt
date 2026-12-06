@@ -1,0 +1,7 @@
+# Neon Foundry Racing asset catalogs
+VERSION 1
+35e418cc-e81e-50ab-bfad-4f0bcf997e89:01 Prairie Colonies:01 Prairie Colonies
+e9a0fd9b-bb55-5c57-a175-81f7a2f6e107:02 Trinity and North Belt:02 Trinity and North Belt
+833c5a2c-b7bb-5053-a937-8ee7600ab586:03 Stockyard Freight:03 Stockyard Freight
+8d9756b7-3ffe-5feb-bbc4-b483b56c4e4a:04 Elm Reservoir:04 Elm Reservoir
+8cb50290-b93d-566f-b540-0566da2a569d:05 Facades and Side Streets:05 Facades and Side Streets

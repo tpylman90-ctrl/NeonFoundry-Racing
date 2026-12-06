@@ -1,0 +1,487 @@
+{
+  "title": "World Edges and Roadside | Batch 03",
+  "asset_count": 32,
+  "axes": "meters, +Y up, +Z front except repeat rails/edges along X",
+  "assets": [
+    {
+      "id": "edge_curb_straight",
+      "name": "Straight Raised Curb",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_curb_straight.glb",
+      "dimensions_m": [
+        4.0,
+        0.17,
+        0.34
+      ],
+      "triangles": 20,
+      "material_surfaces": 1,
+      "sha256": "2f1c4bb62573d0d047cfabefab08f015f99e58df9aaaab125ef4252e8d2a50cf",
+      "placement_notes": "4 m repeat along X; 0.34 m deep. Align X endpoints."
+    },
+    {
+      "id": "edge_curb_convex90",
+      "name": "Rounded Convex Curb",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_curb_convex90.glb",
+      "dimensions_m": [
+        1.92,
+        0.17,
+        1.92
+      ],
+      "triangles": 80,
+      "material_surfaces": 1,
+      "sha256": "ec33acd20dad80d44fa614e30dc4da905880ddb9c7df6f0ef434b6ed292fb43b",
+      "placement_notes": "90-degree corner; centerline radius 1.75 m. Continue with straight curb."
+    },
+    {
+      "id": "edge_curb_concave90",
+      "name": "Rounded Concave Curb",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_curb_concave90.glb",
+      "dimensions_m": [
+        1.92,
+        0.17,
+        1.92
+      ],
+      "triangles": 80,
+      "material_surfaces": 1,
+      "sha256": "d0cb5ddba4a0e6cd9dab539232bda675983d294026b31ed0fbb4263596be8647",
+      "placement_notes": "Reversed wall face for a recess; same centerline radius."
+    },
+    {
+      "id": "edge_driveway_curb_cut",
+      "name": "Driveway Curb Cut",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_driveway_curb_cut.glb",
+      "dimensions_m": [
+        4.0,
+        0.17,
+        0.34
+      ],
+      "triangles": 44,
+      "material_surfaces": 1,
+      "sha256": "d62436c3642a98ce4289b979f252b6b9bf59b5275b375f70e4d8ada1d4a64cf1",
+      "placement_notes": "4 m along X, 3 m clear entry; align with raised curb."
+    },
+    {
+      "id": "edge_driveway_concrete_apron",
+      "name": "Concrete Driveway Apron",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_driveway_concrete_apron.glb",
+      "dimensions_m": [
+        3.99,
+        0.2,
+        2.28
+      ],
+      "triangles": 72,
+      "material_surfaces": 1,
+      "sha256": "44cde44ffad163f2d6611fd6778dfe5554e41d4630119dd0af6f309278c82604",
+      "placement_notes": "4 m mouth, slopes toward front +Z. Standalone visual, no physics."
+    },
+    {
+      "id": "edge_road_gravel_shoulder",
+      "name": "Compacted Gravel Shoulder",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_road_gravel_shoulder.glb",
+      "dimensions_m": [
+        4.0,
+        0.1355,
+        1.35
+      ],
+      "triangles": 741,
+      "material_surfaces": 1,
+      "sha256": "d0afd7da3fe767b4f1720f42a91952529d796ddc611d9f5fe7901abcb297bc14",
+      "placement_notes": "4 m along X by 1.35 m; tapered outside edge."
+    },
+    {
+      "id": "edge_storm_drain_inlet",
+      "name": "Curb Storm-Drain Inlet",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_storm_drain_inlet.glb",
+      "dimensions_m": [
+        1.78,
+        0.195,
+        0.61
+      ],
+      "triangles": 204,
+      "material_surfaces": 1,
+      "sha256": "91def80010368960716d3630e68cfb8edd3f858085cd7fe4290f9d143ea413b7",
+      "placement_notes": "Mount in roadside curb; visual recess only."
+    },
+    {
+      "id": "edge_sidewalk_access_ramp",
+      "name": "Sidewalk Access Ramp",
+      "zone": "01_road_edges",
+      "file": "models/01_road_edges/edge_sidewalk_access_ramp.glb",
+      "dimensions_m": [
+        2.36,
+        0.185,
+        1.72
+      ],
+      "triangles": 696,
+      "material_surfaces": 1,
+      "sha256": "256691fcc2239903729b3626266d8c12c323a16f1e4fc10f50208f9373592313",
+      "placement_notes": "Tactile edge and sloped center. Add own collision if needed."
+    },
+    {
+      "id": "yard_split_rail_straight",
+      "name": "Split-Rail Fence Section",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_split_rail_straight.glb",
+      "dimensions_m": [
+        2.515,
+        1.1,
+        0.15
+      ],
+      "triangles": 48,
+      "material_surfaces": 1,
+      "sha256": "7afadfc7d0dca5b4adff716fd2df84a8c476f74fe027516b546295dfb793542e",
+      "placement_notes": "2.4 m between post centers; repeat along X."
+    },
+    {
+      "id": "yard_split_rail_corner",
+      "name": "Split-Rail Corner Junction",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_split_rail_corner.glb",
+      "dimensions_m": [
+        2.515,
+        1.1,
+        2.55
+      ],
+      "triangles": 84,
+      "material_surfaces": 1,
+      "sha256": "eee33fc04fb2c192be08066b8eb72598293148d0a9ad16334e2981836044aafe",
+      "placement_notes": "2.4 m leg length; one shared corner post."
+    },
+    {
+      "id": "yard_sheet_privacy_staggered",
+      "name": "Staggered Sheet-Metal Privacy Fence",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_sheet_privacy_staggered.glb",
+      "dimensions_m": [
+        2.815,
+        1.68,
+        0.1685
+      ],
+      "triangles": 228,
+      "material_surfaces": 1,
+      "sha256": "0e324970b50abe56933cda00a5374042f1a1b5af4a0ccc60b31c5f92184cbfae",
+      "placement_notes": "Panel with three replacement sheets and patched rails."
+    },
+    {
+      "id": "yard_mesh_double_gate",
+      "name": "Double Yard Gate",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_mesh_double_gate.glb",
+      "dimensions_m": [
+        3.865,
+        1.25,
+        0.2
+      ],
+      "triangles": 372,
+      "material_surfaces": 1,
+      "sha256": "61c2822092a96274849293d392566cfe34187c34b69d47a06c9c1c5ba272e031",
+      "placement_notes": "Low-cost welded-wire grid, gate photographed shut; decorative static mesh."
+    },
+    {
+      "id": "yard_stone_planter_corner",
+      "name": "Stone Garden Corner",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_stone_planter_corner.glb",
+      "dimensions_m": [
+        2.0368,
+        0.5011,
+        2.0253
+      ],
+      "triangles": 693,
+      "material_surfaces": 1,
+      "sha256": "994d7226c457b089ffb87c53da8ff8fc075247c7c6aa4116f6d4796089eae6dc",
+      "placement_notes": "Open corner shape with foliage; no full collision."
+    },
+    {
+      "id": "yard_short_lawn_strip",
+      "name": "Short Mown Verge Patch",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_short_lawn_strip.glb",
+      "dimensions_m": [
+        4.0,
+        0.18,
+        1.35
+      ],
+      "triangles": 117,
+      "material_surfaces": 1,
+      "sha256": "9149fd0b6048bc4955a19d00333d5648a5e04dbafcd30f547623efc879e9f457",
+      "placement_notes": "4 m long; use where elevation is nearly flat."
+    },
+    {
+      "id": "yard_pipe_and_meter",
+      "name": "Residential Water Meter & Marker",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_pipe_and_meter.glb",
+      "dimensions_m": [
+        0.6715,
+        0.54,
+        0.43
+      ],
+      "triangles": 120,
+      "material_surfaces": 1,
+      "sha256": "f7879f4e693357afad86b781e0c4e964370f1390f059c6572073839570b69be5",
+      "placement_notes": "Small yard fixture; keep out of the driveway."
+    },
+    {
+      "id": "yard_low_hedge_run",
+      "name": "Irregular Low Hedge Section",
+      "zone": "02_residential_yards",
+      "file": "models/02_residential_yards/yard_low_hedge_run.glb",
+      "dimensions_m": [
+        2.1343,
+        0.6719,
+        0.5834
+      ],
+      "triangles": 528,
+      "material_surfaces": 1,
+      "sha256": "5d9c9aae2443fa82e714969fb89584188ba5ad6d6544d571b3fcb3b68c7b4cab",
+      "placement_notes": "1.9 m along X, visually different from fence sections."
+    },
+    {
+      "id": "river_riprap_cluster",
+      "name": "Mixed River Riprap",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_riprap_cluster.glb",
+      "dimensions_m": [
+        3.1848,
+        0.5101,
+        1.4826
+      ],
+      "triangles": 594,
+      "material_surfaces": 1,
+      "sha256": "697d159b85cfc3de4669ca2b57112c2c2ca0c8a38adc367b1728968b4cf80869",
+      "placement_notes": "Battered 3 m cluster. Bury bottom slightly at the toe of the bank."
+    },
+    {
+      "id": "river_terraced_bank_wedge",
+      "name": "Terraced Eroded Bank Wedge",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_terraced_bank_wedge.glb",
+      "dimensions_m": [
+        3.2,
+        0.84,
+        1.875
+      ],
+      "triangles": 486,
+      "material_surfaces": 1,
+      "sha256": "6d0674eec4e873070be0e3b2c2a594e139403e93d14e7c7f9fd6720421240bdc",
+      "placement_notes": "3.2 m bank face with grass ledge and exposed soil."
+    },
+    {
+      "id": "river_reed_shelf",
+      "name": "River Reed Shelf",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_reed_shelf.glb",
+      "dimensions_m": [
+        2.1967,
+        0.811,
+        1.1187
+      ],
+      "triangles": 960,
+      "material_surfaces": 1,
+      "sha256": "2e2fa5788c3d46890e37db782eab4645539557a60fff879653bb165276cc0197",
+      "placement_notes": "Cluster of low-poly reeds over a damp bank patch."
+    },
+    {
+      "id": "river_short_gabion_wall",
+      "name": "Wire Gabion Bank Wall",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_short_gabion_wall.glb",
+      "dimensions_m": [
+        2.433,
+        0.74,
+        0.4735
+      ],
+      "triangles": 1497,
+      "material_surfaces": 1,
+      "sha256": "cdd1dbef185db85a79b7774bb32e218d9820f845e90d1b2021ff79e81ec1d23f",
+      "placement_notes": "2.4 m basket with stone fill; place along X."
+    },
+    {
+      "id": "river_precast_headwall_pair",
+      "name": "Precast Twin-Outlet Headwall",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_precast_headwall_pair.glb",
+      "dimensions_m": [
+        2.5,
+        0.915,
+        1.165
+      ],
+      "triangles": 156,
+      "material_surfaces": 1,
+      "sha256": "603eca2299d0139cd0e61158a41457901b30dec3e02fe8c99fbec3ffa3a1c018",
+      "placement_notes": "Concrete with two visual open outlet tubes. No flow simulation."
+    },
+    {
+      "id": "river_box_footbridge_deck",
+      "name": "Timber Footbridge Deck",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_box_footbridge_deck.glb",
+      "dimensions_m": [
+        1.8,
+        1.1545,
+        4.25
+      ],
+      "triangles": 384,
+      "material_surfaces": 1,
+      "sha256": "40f59f4659cfcdd1a9de127cf3c18f1fb216bbd617c1099633677058b8ad171c",
+      "placement_notes": "4.2 m deck along Z; static scenery, custom collision needed to walk."
+    },
+    {
+      "id": "river_flood_hazard_post",
+      "name": "Water Level Reference Gauge",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_flood_hazard_post.glb",
+      "dimensions_m": [
+        0.34,
+        1.94,
+        0.34
+      ],
+      "triangles": 192,
+      "material_surfaces": 1,
+      "sha256": "cd2ca57c7d560e32cbe40ec70ea01b120ebbf476f1b264e458ce7e733179c7fd",
+      "placement_notes": "Decorative graduated gauge, not a safety device."
+    },
+    {
+      "id": "river_silt_fence_battered",
+      "name": "Battered Silt Fence Run",
+      "zone": "03_riverbanks",
+      "file": "models/03_riverbanks/river_silt_fence_battered.glb",
+      "dimensions_m": [
+        3.057,
+        0.66,
+        0.3116
+      ],
+      "triangles": 270,
+      "material_surfaces": 1,
+      "sha256": "67a1952d72bae98942a92537c6a0d1acd23871666afcf3849a133bbb59d00ecc",
+      "placement_notes": "3 m along X, for construction setbacks near a bank."
+    },
+    {
+      "id": "roadside_turnout_marker",
+      "name": "County Turnout Marker",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_turnout_marker.glb",
+      "dimensions_m": [
+        0.48,
+        1.495,
+        0.34
+      ],
+      "triangles": 120,
+      "material_surfaces": 1,
+      "sha256": "fffb45c640bfd65c7d580992d12c514af029deaef660af2a7c8cb4a17752aa0b",
+      "placement_notes": "Reflective-look county marker with visible screw heads."
+    },
+    {
+      "id": "roadside_snowplow_pole_pair",
+      "name": "Twin Ditch Delineators",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_snowplow_pole_pair.glb",
+      "dimensions_m": [
+        0.843,
+        1.025,
+        0.173
+      ],
+      "triangles": 114,
+      "material_surfaces": 1,
+      "sha256": "e713b5be31a3c1a69a556160070ba360af0232ba25d92baffb126739a7f4682a",
+      "placement_notes": "Place by shoulder washout, ditch edge or culvert."
+    },
+    {
+      "id": "roadside_bus_pullout_pad",
+      "name": "Rural Waiting Pad",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_bus_pullout_pad.glb",
+      "dimensions_m": [
+        3.18,
+        1.305,
+        1.33
+      ],
+      "triangles": 108,
+      "material_surfaces": 1,
+      "sha256": "75b1224e13ce0cf20db8e2cefa6a80009fa8479f22c61c60e4e24354de0f478c",
+      "placement_notes": "Concrete pullout with narrow timber bench; decorative only."
+    },
+    {
+      "id": "roadside_sandbag_endcap",
+      "name": "Stacked Sandbag Endcap",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_sandbag_endcap.glb",
+      "dimensions_m": [
+        1.2666,
+        0.39,
+        0.4193
+      ],
+      "triangles": 297,
+      "material_surfaces": 1,
+      "sha256": "9a223c5ab9ada5731e5a41b09abba280cfea5402b3d9d7a492363bdf2b231603",
+      "placement_notes": "Temporary road crew containment, 1.1 m wide."
+    },
+    {
+      "id": "roadside_service_bollards",
+      "name": "Service Bollards with Footings",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_service_bollards.glb",
+      "dimensions_m": [
+        1.34,
+        0.97,
+        0.34
+      ],
+      "triangles": 264,
+      "material_surfaces": 1,
+      "sha256": "2e7f044cd6214b68c0fe8fd5d8b42541b2752ccb64399ab53ed56ed65a618279",
+      "placement_notes": "Two close-set bollards for equipment protection, not on carriageway."
+    },
+    {
+      "id": "roadside_gate_counterweight",
+      "name": "Service Barrier Counterweight",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_gate_counterweight.glb",
+      "dimensions_m": [
+        1.4573,
+        1.8555,
+        0.49
+      ],
+      "triangles": 228,
+      "material_surfaces": 1,
+      "sha256": "f1730cf23e0de9bd79414f7fd1f624c2430d79f1bb9aa5c60bba7c889c83e544",
+      "placement_notes": "Industrial driveway barrier fixed in open position; no motor controls."
+    },
+    {
+      "id": "roadside_worn_resident_sign",
+      "name": "Resident Lane Notice Board",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_worn_resident_sign.glb",
+      "dimensions_m": [
+        1.15,
+        1.32,
+        0.197
+      ],
+      "triangles": 144,
+      "material_surfaces": 1,
+      "sha256": "4cfd3f60afa375cf6e00bd1f681cabf399b3ddf9a5d94de91a0fa3dffe1a34f2",
+      "placement_notes": "Small weathered, blank board; decals can be fitted by the game."
+    },
+    {
+      "id": "roadside_gravel_turnout_wheelstop",
+      "name": "Gravel Pullout Wheel Stops",
+      "zone": "04_roadside",
+      "file": "models/04_roadside/roadside_gravel_turnout_wheelstop.glb",
+      "dimensions_m": [
+        2.36,
+        0.163,
+        1.48
+      ],
+      "triangles": 84,
+      "material_surfaces": 1,
+      "sha256": "af431626a2fe2f668a0d568e24222c85dde1b58de11915e26b588f38f31a6651",
+      "placement_notes": "Pair of low parking stops with graded gravel base."
+    }
+  ]
+}

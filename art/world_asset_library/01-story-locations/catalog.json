@@ -1,0 +1,1849 @@
+{
+  "title": "Neon Foundry Racing – Story Locations Library",
+  "revision": "v1",
+  "authoring": "Original procedural geometry and textures for NFR. No third-party models or textures.",
+  "unit": "meters",
+  "up": "+Y",
+  "front": "+Z",
+  "authoring_pivot": "center XZ; minimum Y = 0",
+  "asset_count": 71,
+  "assets": [
+    {
+      "id": "hc_hose_reel",
+      "name": "Hose Reel & Spigot",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_hose_reel.glb",
+      "triangles": 1952,
+      "vertices": 4006,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.67,
+        0.863,
+        0.579
+      ],
+      "bytes": 386692,
+      "sha256": "504f0e51ca1183c21b648c91757422b87992ddc239f6d89032b66eb334da4252",
+      "usage": "Trailer porch or narrow service yard; +Z points to hose connection.",
+      "palette": [
+        "concrete",
+        "rawmetal",
+        "sage",
+        "teal",
+        "metal",
+        "rubber",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "hc_trailer_skirting_repair",
+      "name": "Trailer Skirting Repair Panel",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_trailer_skirting_repair.glb",
+      "triangles": 2772,
+      "vertices": 6744,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.36,
+        0.681,
+        0.143
+      ],
+      "bytes": 492796,
+      "sha256": "32ffad771057a10b4227616a9f18547983db16e72350b66abb199cbd786c2761",
+      "usage": "2.36 m wall module; hide final trim inside trailer shell.",
+      "palette": [
+        "siding",
+        "cream",
+        "ruststeel",
+        "sage",
+        "aluminum",
+        "grime",
+        "corrugate"
+      ]
+    },
+    {
+      "id": "hc_clothesline",
+      "name": "Weathered Clothesline",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_clothesline.glb",
+      "triangles": 1620,
+      "vertices": 3788,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.748,
+        1.92,
+        0.76
+      ],
+      "bytes": 436772,
+      "sha256": "8baaf98e6ccd1667a810ff0e0a83b7eb1aa491429d12d871f50d3b80dfedcc82",
+      "usage": "Place in an occupied back yard; low-poly permanent cloth dressing.",
+      "palette": [
+        "ruststeel",
+        "rawmetal",
+        "metal",
+        "blue",
+        "acacia",
+        "cream",
+        "burgundy",
+        "sage",
+        "white"
+      ]
+    },
+    {
+      "id": "hc_shared_bulletin",
+      "name": "Shared Notice Board",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_shared_bulletin.glb",
+      "triangles": 790,
+      "vertices": 1822,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.7,
+        2.15,
+        0.47
+      ],
+      "bytes": 335612,
+      "sha256": "a3be095a4e7a029cdf975fbb4dd859fcdfd16ff891cc0ce1922f86c8c45938e8",
+      "usage": "Use at a road turn, lot office, or early story backdrop. No gameplay hook.",
+      "palette": [
+        "wood",
+        "cream",
+        "tar",
+        "bulletin",
+        "orange",
+        "grime",
+        "white",
+        "sage"
+      ]
+    },
+    {
+      "id": "hc_lot_marker_post",
+      "name": "Lot 08 Porch Address",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_lot_marker_post.glb",
+      "triangles": 562,
+      "vertices": 1324,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.795,
+        0.882,
+        0.186
+      ],
+      "bytes": 212492,
+      "sha256": "c0a30f8fc8927f9813058dc8affc1cc3becf0da089cccc4199b02b81289afc88",
+      "usage": "Face road; repeat with a relabeled material for adjacent lots.",
+      "palette": [
+        "wood",
+        "ruststeel",
+        "lot",
+        "aluminum",
+        "rust"
+      ]
+    },
+    {
+      "id": "hc_park_office_kiosk",
+      "name": "Hollow Creek Park Office Kiosk",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_park_office_kiosk.glb",
+      "triangles": 4762,
+      "vertices": 11638,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        3.79,
+        3.01,
+        3.4
+      ],
+      "bytes": 765624,
+      "sha256": "9082dc462fd5664802bc82fa1c30475c2de7402bf141b1a7651ec35ede50f08a",
+      "usage": "Small closed office exterior. Park signage is baked; no interior or collision supplied.",
+      "palette": [
+        "concrete",
+        "sage",
+        "siding",
+        "cream",
+        "wood",
+        "tar",
+        "glass",
+        "office",
+        "dark",
+        "acacia",
+        "burgundy"
+      ]
+    },
+    {
+      "id": "hc_propane_pair",
+      "name": "Propane Bottle Pair",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_propane_pair.glb",
+      "triangles": 806,
+      "vertices": 1676,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.86,
+        0.858,
+        0.46
+      ],
+      "bytes": 309752,
+      "sha256": "3e3b910ffea0bb5e31bae44b246435c966cd8851849d9df38b2b57fe91e74100",
+      "usage": "Exterior of older trailers. Decorative, not interactive.",
+      "palette": [
+        "concrete",
+        "rawmetal",
+        "cream",
+        "aluminum",
+        "yellow",
+        "sage",
+        "rubber"
+      ]
+    },
+    {
+      "id": "hc_rain_barrel",
+      "name": "Ribbed Rain Barrel and Downspout",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_rain_barrel.glb",
+      "triangles": 574,
+      "vertices": 1164,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.867,
+        1.55,
+        0.763
+      ],
+      "bytes": 236892,
+      "sha256": "4bd9bc122f2a31120c5af592b2ab152a81c8d0d8716fa50c2f6b8b60d2c70ac5",
+      "usage": "Position near a trailer gutter; container and hose are one prop.",
+      "palette": [
+        "teal",
+        "dark",
+        "blue",
+        "aluminum",
+        "rubber",
+        "corrugate"
+      ]
+    },
+    {
+      "id": "hc_planter_tire_cluster",
+      "name": "Repurposed Tire Planters",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_planter_tire_cluster.glb",
+      "triangles": 1680,
+      "vertices": 3438,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.231,
+        0.465,
+        0.96
+      ],
+      "bytes": 309388,
+      "sha256": "b938d7927bbb89ff6b09a0da66bf61a909848d78565f8c62d0a32aac2f9eb1d1",
+      "usage": "Near trailer porches, gardens and informal parking.",
+      "palette": [
+        "rubber",
+        "soil",
+        "green",
+        "orange",
+        "yellow"
+      ]
+    },
+    {
+      "id": "hc_lean_to_carport",
+      "name": "Corrugated Drive-Through Carport",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_lean_to_carport.glb",
+      "triangles": 3000,
+      "vertices": 7260,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        4.18,
+        2.77,
+        5.785
+      ],
+      "bytes": 387288,
+      "sha256": "e8799c74f89e83c821e3bc88e54d6879d4d9df4ec5f4625e35d24b18ccae37bd",
+      "usage": "Open vehicle bay. Hand-author collision only for the posts.",
+      "palette": [
+        "ruststeel",
+        "metal",
+        "corrugate",
+        "rawmetal"
+      ]
+    },
+    {
+      "id": "hc_laundry_utility_sink",
+      "name": "Outdoor Laundry Sink",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_laundry_utility_sink.glb",
+      "triangles": 1866,
+      "vertices": 3978,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.23,
+        1.303,
+        0.63
+      ],
+      "bytes": 344552,
+      "sha256": "0ad68040203fe34c8f2cb1682b11dbec88f0186c96ceffbbdca6a6f4703369ac",
+      "usage": "Utility pad, washing room, or backyard; +Z is working side.",
+      "palette": [
+        "ruststeel",
+        "aluminum",
+        "dark",
+        "rawmetal",
+        "metal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "hc_assorted_steps",
+      "name": "Replacement Trailer Steps",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_assorted_steps.glb",
+      "triangles": 1360,
+      "vertices": 3300,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.19,
+        1.27,
+        1.169
+      ],
+      "bytes": 252652,
+      "sha256": "3c0233e6a3a3b9a5b5945ee9279ef519eb14c3deda901bc90372b7f0b007daa4",
+      "usage": "Three timber treads; no collision or walk logic.",
+      "palette": [
+        "wood",
+        "acacia",
+        "ruststeel",
+        "metal"
+      ]
+    },
+    {
+      "id": "hc_patchwork_fence",
+      "name": "Patchwork Privacy Fence",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_patchwork_fence.glb",
+      "triangles": 2592,
+      "vertices": 6336,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.505,
+        1.25,
+        0.124
+      ],
+      "bytes": 350212,
+      "sha256": "9bb3df11c7bcd03388cc4ff67fc7b7ee48026907da290027063b640e8d3b5e2e",
+      "usage": "2.50 m garden segment with aged slats, straighten on paved terrain.",
+      "palette": [
+        "wood",
+        "sage",
+        "cream",
+        "acacia"
+      ]
+    },
+    {
+      "id": "hc_picnic_booth",
+      "name": "Sun-Faded Picnic Table",
+      "zone": "01_hollow_creek",
+      "file": "glb/01_hollow_creek/hc_picnic_booth.glb",
+      "triangles": 1532,
+      "vertices": 3168,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.77,
+        0.79,
+        1.43
+      ],
+      "bytes": 212016,
+      "sha256": "5d036a9f4598f12986b874bb8f77d314b0611d1f634d8bcfd0eec1a6f208b24f",
+      "usage": "Trailer communal yard or roadside diner.",
+      "palette": [
+        "wood",
+        "acacia",
+        "blue"
+      ]
+    },
+    {
+      "id": "county_crossing_marker",
+      "name": "Creek Crossing Marker Pair",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_crossing_marker.glb",
+      "triangles": 516,
+      "vertices": 1228,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.835,
+        1.722,
+        0.2
+      ],
+      "bytes": 178824,
+      "sha256": "9fbb4d75d9e307a518a225dd89fdf9ef6fa449ed5896b8fb27db49be97e75adb",
+      "usage": "Place on far shoulder between guardrail and approach; not a traffic control system.",
+      "palette": [
+        "metal",
+        "concrete",
+        "aluminum",
+        "cross",
+        "flood"
+      ]
+    },
+    {
+      "id": "county_box_culvert",
+      "name": "Twin Cell Box Culvert",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_box_culvert.glb",
+      "triangles": 864,
+      "vertices": 2112,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.999,
+        0.967,
+        1.28
+      ],
+      "bytes": 164456,
+      "sha256": "e6d3681029b745c1e28f7f09af1bb709dafa14cc42ff8d816907fc8a71347dc4",
+      "usage": "Open tunnel geometry. Center under a driveway, no vehicle collision included.",
+      "palette": [
+        "concrete",
+        "grime"
+      ]
+    },
+    {
+      "id": "county_ditch_grate",
+      "name": "Ditch Catch Basin and Iron Grate",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_ditch_grate.glb",
+      "triangles": 2052,
+      "vertices": 5016,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.12,
+        0.229,
+        1.0
+      ],
+      "bytes": 370004,
+      "sha256": "d764411f335610af834a9ab026ce9d4284ea07f0ff1cc521e9f9d508e64e6b5a",
+      "usage": "Drainage stand-in for curb or low shoulder; 1.10 m wide.",
+      "palette": [
+        "concrete",
+        "dark",
+        "rust",
+        "ruststeel",
+        "rawmetal"
+      ]
+    },
+    {
+      "id": "county_farm_gate",
+      "name": "Ranch Entry Tube Gate",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_farm_gate.glb",
+      "triangles": 712,
+      "vertices": 1550,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        4.12,
+        1.52,
+        0.29
+      ],
+      "bytes": 288884,
+      "sha256": "a234f8f41a588242cda3b68af6383e291c8e6633826da02607ab3295cc420f03",
+      "usage": "3.8 m gate with latch, hinges, and mesh-free silhouette.",
+      "palette": [
+        "wood",
+        "concrete",
+        "ruststeel",
+        "rawmetal",
+        "rust",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "county_milepost",
+      "name": "County Route Milepost",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_milepost.glb",
+      "triangles": 258,
+      "vertices": 614,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        0.535,
+        1.528,
+        0.22
+      ],
+      "bytes": 139244,
+      "sha256": "4b862ff255862b1945d0ff2a2b7f1a21e0a035a3657f559239e93eb4e2207ce8",
+      "usage": "Rural shoulder distance reference, +Z faces traffic.",
+      "palette": [
+        "metal",
+        "rawmetal",
+        "mile",
+        "soil"
+      ]
+    },
+    {
+      "id": "county_detour_barrier",
+      "name": "Fold-Out Washout Barricade",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_detour_barrier.glb",
+      "triangles": 670,
+      "vertices": 1588,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.53,
+        1.067,
+        0.626
+      ],
+      "bytes": 220028,
+      "sha256": "324530558e5bda0ff3731eead785f709cacf05aae9428838f28b6d9a59359eec",
+      "usage": "Place at a damaged side road, not across active routes. Static scenery.",
+      "palette": [
+        "rawmetal",
+        "safety",
+        "orange",
+        "roadwork",
+        "amber"
+      ]
+    },
+    {
+      "id": "county_roadside_gravel_heap",
+      "name": "Road Shoulder Gravel Heap",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_roadside_gravel_heap.glb",
+      "triangles": 414,
+      "vertices": 978,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        3.192,
+        0.563,
+        2.194
+      ],
+      "bytes": 170728,
+      "sha256": "b6e058833a6bb8332c6f43a1be99bc618b1c0859be1edd487d9d70f3b93b2d70",
+      "usage": "Scatter by culverts, construction or unpaved shoulders.",
+      "palette": [
+        "soil",
+        "gravel",
+        "concrete"
+      ]
+    },
+    {
+      "id": "county_handrail_bridge_end",
+      "name": "Bridge Parapet End with Reflector",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_handrail_bridge_end.glb",
+      "triangles": 648,
+      "vertices": 1584,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.055,
+        1.085,
+        0.46
+      ],
+      "bytes": 186088,
+      "sha256": "8e8252b64e8547e7b38340551b0f71776da721ed6faea5d6877fcb404a0a322f",
+      "usage": "Curbside concrete end, aligned along its long X axis.",
+      "palette": [
+        "concrete",
+        "safety",
+        "reflect"
+      ]
+    },
+    {
+      "id": "county_silt_roll",
+      "name": "Stake-and-Silt Roll",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_silt_roll.glb",
+      "triangles": 864,
+      "vertices": 1922,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.72,
+        0.493,
+        0.276
+      ],
+      "bytes": 175928,
+      "sha256": "33b775299b4a7ec271dc3600f802908012c5b647e6ac031b17d202a4b262953d",
+      "usage": "Rodent-safe ditch / erosion boundary scenery along the banks.",
+      "palette": [
+        "felt",
+        "acacia",
+        "rust"
+      ]
+    },
+    {
+      "id": "county_flood_staff",
+      "name": "Flood-Stage Staff Gauge",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_flood_staff.glb",
+      "triangles": 1190,
+      "vertices": 2908,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.48,
+        2.595,
+        0.44
+      ],
+      "bytes": 262464,
+      "sha256": "a76f7a6f07b4da26a8fa78ed1063df24fc981544dddd4b3fefa2b23c922ec0ab",
+      "usage": "Concrete footings and printed staff for flood-prone lanes.",
+      "palette": [
+        "concrete",
+        "rawmetal",
+        "cream",
+        "flood",
+        "dark"
+      ]
+    },
+    {
+      "id": "county_substation_box",
+      "name": "Roadside Signal Cabinet",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_substation_box.glb",
+      "triangles": 700,
+      "vertices": 1644,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.15,
+        1.625,
+        0.813
+      ],
+      "bytes": 271804,
+      "sha256": "03b9f22fd5dcd55c73764baed3b069fca0fc335d5f9aab2551a610a7b8ce7e19",
+      "usage": "Place on maintenance pull-offs or rural crossroads. Opaque cabinet.",
+      "palette": [
+        "concrete",
+        "sage",
+        "metal",
+        "rubber",
+        "dark",
+        "corrugate"
+      ]
+    },
+    {
+      "id": "county_recessed_drain_pipe",
+      "name": "Corrugated Drain Outfall",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_recessed_drain_pipe.glb",
+      "triangles": 1976,
+      "vertices": 4048,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.06,
+        0.888,
+        1.36
+      ],
+      "bytes": 263900,
+      "sha256": "ec5dc6015b187ef5dd2edb9e0c258255b6c15494dfb05658f36e0c6d4b306035",
+      "usage": "Embed rear section into bank, ring end points +Z.",
+      "palette": [
+        "corrugate",
+        "ruststeel",
+        "concrete"
+      ]
+    },
+    {
+      "id": "county_delineator_pair",
+      "name": "Gravel Approach Reflector Posts",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_delineator_pair.glb",
+      "triangles": 728,
+      "vertices": 1748,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.238,
+        1.02,
+        0.25
+      ],
+      "bytes": 281740,
+      "sha256": "fc6c9ad2b398b327ff72038c41a62b6dc6b8d055b70f37130226e79c7b9788df",
+      "usage": "Outline paired pull-offs and unmarked rural driveways.",
+      "palette": [
+        "wood",
+        "dark",
+        "reflect",
+        "gravel",
+        "cream",
+        "amber"
+      ]
+    },
+    {
+      "id": "county_wire_rail_end",
+      "name": "Field Fence Corner Brace",
+      "zone": "02_county_and_river",
+      "file": "glb/02_county_and_river/county_wire_rail_end.glb",
+      "triangles": 388,
+      "vertices": 798,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.001,
+        1.31,
+        1.009
+      ],
+      "bytes": 129860,
+      "sha256": "a681c59dbe4b24beb4611b110408bf750c2137acdadb80f5c65ac805369bfd5c",
+      "usage": "One braced junction to terminate fence along road or field.",
+      "palette": [
+        "wood",
+        "acacia",
+        "rawmetal"
+      ]
+    },
+    {
+      "id": "salvage_test_workbench",
+      "name": "Rebuild Workbench with Vise",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_test_workbench.glb",
+      "triangles": 3224,
+      "vertices": 7188,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.34,
+        1.367,
+        0.906
+      ],
+      "bytes": 553660,
+      "sha256": "6e61d63e821a1ea39fdc05c25994408d508eed19368e8fa1e6d47d35a4fd3adf",
+      "usage": "First repair bench or junkyard maintenance bay; +Z is working side.",
+      "palette": [
+        "blue",
+        "acacia",
+        "wood",
+        "aluminum",
+        "ruststeel",
+        "teal",
+        "rawmetal",
+        "orange",
+        "dark"
+      ]
+    },
+    {
+      "id": "salvage_binned_shelf",
+      "name": "Used Parts Shelf",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_binned_shelf.glb",
+      "triangles": 9716,
+      "vertices": 23096,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.86,
+        2.06,
+        0.685
+      ],
+      "bytes": 1100184,
+      "sha256": "a7a4812ed0d29ae05971e03d9692d77f51a16bf4026e7944950266e8ba1372f6",
+      "usage": "Spares assortment and shallow bin labels; one prop for backdrop.",
+      "palette": [
+        "metal",
+        "aluminum",
+        "teal",
+        "cream",
+        "ruststeel",
+        "blue",
+        "dark",
+        "orange",
+        "red"
+      ]
+    },
+    {
+      "id": "salvage_toolwall",
+      "name": "Pegboard Tool Wall",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_toolwall.glb",
+      "triangles": 2300,
+      "vertices": 5240,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.58,
+        1.08,
+        0.183
+      ],
+      "bytes": 410820,
+      "sha256": "7b9054391836cbc817eb71ac1f37f2f13ea31e37f22cb2f30979754cc926304d",
+      "usage": "Wall mount for repairs; printed perforations are represented by low-poly inserts.",
+      "palette": [
+        "wood",
+        "felt",
+        "rawmetal",
+        "metal",
+        "orange",
+        "aluminum",
+        "rubber"
+      ]
+    },
+    {
+      "id": "salvage_hydraulic_shop_press",
+      "name": "Manual Shop Press",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_hydraulic_shop_press.glb",
+      "triangles": 1592,
+      "vertices": 3610,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.526,
+        2.2,
+        0.78
+      ],
+      "bytes": 292752,
+      "sha256": "7ec1cf588051c95736bbc2ff45c5204ebd371dbdfcac142e5e93ed20377b6fd7",
+      "usage": "Static hydraulic press and platen. Decorative mechanism.",
+      "palette": [
+        "burgundy",
+        "rawmetal",
+        "dark",
+        "metal",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "salvage_air_compressor",
+      "name": "Portable Compressor Rig",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_air_compressor.glb",
+      "triangles": 1394,
+      "vertices": 2856,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.253,
+        0.906,
+        0.698
+      ],
+      "bytes": 268224,
+      "sha256": "b2749951e0a6c67529a44a6c60085d046589529d9596d976ee3ee7a515b28cd5",
+      "usage": "Against a wall or next to paint prep; hoses are static.",
+      "palette": [
+        "blue",
+        "rubber",
+        "rawmetal",
+        "metal",
+        "white"
+      ]
+    },
+    {
+      "id": "salvage_oil_drain",
+      "name": "Mobile Drain Catch Cart",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_oil_drain.glb",
+      "triangles": 676,
+      "vertices": 1418,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.011,
+        1.292,
+        0.634
+      ],
+      "bytes": 261768,
+      "sha256": "b80285bd0c7904e93d826a4b504ba15f1122ec5e512df4f7161c90718630637f",
+      "usage": "Park under starter craft with optional external gameplay prompt.",
+      "palette": [
+        "rubber",
+        "metal",
+        "orange",
+        "rawmetal",
+        "dark",
+        "grime"
+      ]
+    },
+    {
+      "id": "salvage_recovery_cart",
+      "name": "Manual Recovery Dolly",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_recovery_cart.glb",
+      "triangles": 2700,
+      "vertices": 6228,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.42,
+        0.448,
+        2.655
+      ],
+      "bytes": 383156,
+      "sha256": "3e9596928f004e1b14a985ab3f99366a31552545786cd7488ad6399d2dffc4af",
+      "usage": "For the broken FORGE 07 recovery scene; supports craft separately.",
+      "palette": [
+        "rubber",
+        "rawmetal",
+        "burgundy",
+        "metal",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "salvage_breaker_station",
+      "name": "Battery Breaker Test Stand",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_breaker_station.glb",
+      "triangles": 2228,
+      "vertices": 4844,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.94,
+        1.375,
+        0.736
+      ],
+      "bytes": 466232,
+      "sha256": "cec4844ad2fe842415207f7dfd091b3eb140d7c73aaa3480d1c90fbdcd9f987e",
+      "usage": "Fictional low-voltage salvage workflow set dressing; circuitry is visual.",
+      "palette": [
+        "ruststeel",
+        "teal",
+        "metal",
+        "dark",
+        "glass",
+        "amber",
+        "red",
+        "rawmetal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "salvage_torque_cart",
+      "name": "Two-Tray Service Cart",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_torque_cart.glb",
+      "triangles": 3436,
+      "vertices": 7750,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.922,
+        0.995,
+        0.557
+      ],
+      "bytes": 492776,
+      "sha256": "8802e889330ac3d7eb22a8c15119308c8bcf78ec0c164deba4871f25eeca5029",
+      "usage": "Small shop-floor silhouette, with shop consumables and case.",
+      "palette": [
+        "rubber",
+        "teal",
+        "metal",
+        "red",
+        "dark",
+        "aluminum",
+        "blue"
+      ]
+    },
+    {
+      "id": "salvage_fan_on_stand",
+      "name": "Belt-Drive Shop Fan",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_fan_on_stand.glb",
+      "triangles": 951,
+      "vertices": 1979,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.91,
+        1.875,
+        0.5
+      ],
+      "bytes": 246088,
+      "sha256": "68c03ca911e3aa9c1403538a99afaeadc7f733c23da8c0bdb9be8c71080b8621",
+      "usage": "Static fan blades and grill; no live particles or animation.",
+      "palette": [
+        "rawmetal",
+        "dark",
+        "metal",
+        "ruststeel",
+        "blue"
+      ]
+    },
+    {
+      "id": "salvage_containment_drums",
+      "name": "Spill Pallet and Three Drums",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_containment_drums.glb",
+      "triangles": 2592,
+      "vertices": 5844,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.31,
+        1.038,
+        1.05
+      ],
+      "bytes": 413352,
+      "sha256": "e79174534c309cffe612dab58fa5952667978be6e90b66b87ec38e8e9a98d0d5",
+      "usage": "Use in salvage, service yards, or factory. Static industrial set dressing.",
+      "palette": [
+        "dark",
+        "rawmetal",
+        "blue",
+        "ruststeel",
+        "orange",
+        "cream"
+      ]
+    },
+    {
+      "id": "salvage_used_parts_counter",
+      "name": "Used-Parts Counter",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_used_parts_counter.glb",
+      "triangles": 1514,
+      "vertices": 3700,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.04,
+        1.205,
+        0.81
+      ],
+      "bytes": 397132,
+      "sha256": "1ca0b957dd38a41a84cd79a2500351dc8d5f1fa8efa7d57fce58f6fa2e006c38",
+      "usage": "Player-facing sign and work surface for salvage sales or dialogue.",
+      "palette": [
+        "blue",
+        "acacia",
+        "metal",
+        "parts",
+        "rawmetal",
+        "dark",
+        "glass",
+        "orange",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "salvage_tow_strap_caddy",
+      "name": "Tow Straps and Hooks",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_tow_strap_caddy.glb",
+      "triangles": 2556,
+      "vertices": 5212,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.763,
+        1.26,
+        0.5
+      ],
+      "bytes": 357504,
+      "sha256": "4a3bdab306cd8e5645a09afe7fa5b1197e5b1e98edb468b92137a0f9a91af12d",
+      "usage": "Recovery prep prop for garage, delivery yard or tow zone.",
+      "palette": [
+        "metal",
+        "rawmetal",
+        "yellow",
+        "aluminum",
+        "orange"
+      ]
+    },
+    {
+      "id": "salvage_burnt_thruster_stack",
+      "name": "Salvaged Lift-Module Stack",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_burnt_thruster_stack.glb",
+      "triangles": 3988,
+      "vertices": 9368,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.455,
+        0.81,
+        1.301
+      ],
+      "bytes": 573556,
+      "sha256": "0542cc27e5bf3d5d72c43b62f12bbaeb09d0c3ffcbe0719ede96714ec31fdd0e",
+      "usage": "Scrapyard prop. Fictional non-operational hover hardware.",
+      "palette": [
+        "wood",
+        "acacia",
+        "ruststeel",
+        "rawmetal",
+        "rust",
+        "metal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "salvage_bay_portal",
+      "name": "Salvage Bay Portal with Sign",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_bay_portal.glb",
+      "triangles": 1946,
+      "vertices": 4756,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        4.74,
+        3.453,
+        0.6
+      ],
+      "bytes": 409636,
+      "sha256": "feb6cfc486f7a45e776089e47dc4216f0a21c84804c798e043c1e7e03f1d8df2",
+      "usage": "Dress a wide workshop opening. Frame is static; place doors separately.",
+      "palette": [
+        "concrete",
+        "burgundy",
+        "safety",
+        "ruststeel",
+        "dark",
+        "garage",
+        "amber"
+      ]
+    },
+    {
+      "id": "salvage_sheltered_parts_cage",
+      "name": "Open Parts Cage",
+      "zone": "03_salvage_garage",
+      "file": "glb/03_salvage_garage/salvage_sheltered_parts_cage.glb",
+      "triangles": 5052,
+      "vertices": 9918,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.45,
+        2.01,
+        1.55
+      ],
+      "bytes": 531340,
+      "sha256": "eb891448bd77ed3be8956223a354b8e402ea30f30975b26b212c211852e3f981",
+      "usage": "Use for overflow outside the salvage garage, optional simple collider.",
+      "palette": [
+        "ruststeel",
+        "metal",
+        "corrugate",
+        "wood",
+        "acacia"
+      ]
+    },
+    {
+      "id": "forge_checkpoint_booth",
+      "name": "FORGE Proving Grounds Checkpoint",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_checkpoint_booth.glb",
+      "triangles": 1730,
+      "vertices": 4228,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.39,
+        2.56,
+        1.99
+      ],
+      "bytes": 480072,
+      "sha256": "59cb3911ab80c7c2ba466aa632b6e6e18a2e55e15a1aa48d3a076706987bae02",
+      "usage": "Opaque guard office and sign; standalone, allows right/left placement.",
+      "palette": [
+        "concrete",
+        "metal",
+        "dark",
+        "aluminum",
+        "glass",
+        "forge",
+        "safety",
+        "amber",
+        "red",
+        "teal"
+      ]
+    },
+    {
+      "id": "forge_checkpoint_arm",
+      "name": "Test Site Entry Gate Arm",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_checkpoint_arm.glb",
+      "triangles": 1028,
+      "vertices": 2490,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        3.75,
+        1.224,
+        0.54
+      ],
+      "bytes": 326348,
+      "sha256": "6c906562d05b3c0a450515786ef206f398452f0da83fb5a8c7893b58b4c59b15",
+      "usage": "Static entrance boom with caution strip. Does not block players by itself.",
+      "palette": [
+        "concrete",
+        "yellow",
+        "rawmetal",
+        "safety",
+        "reflect",
+        "amber"
+      ]
+    },
+    {
+      "id": "forge_loading_dock_07",
+      "name": "FORGE Dock 07 Fascia",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_loading_dock_07.glb",
+      "triangles": 3458,
+      "vertices": 8452,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        4.57,
+        3.572,
+        0.725
+      ],
+      "bytes": 551988,
+      "sha256": "0c20409e541bd0070e00e0468ffd115da11b20d9c15c6419ecf71139108b5c60",
+      "usage": "Match frame to wall or reuse detached as yard mockup.",
+      "palette": [
+        "concrete",
+        "dark",
+        "metal",
+        "corrugate",
+        "ruststeel",
+        "rubber",
+        "loading",
+        "amber"
+      ]
+    },
+    {
+      "id": "forge_telemetry_pylon",
+      "name": "Telemetry Pylon",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_telemetry_pylon.glb",
+      "triangles": 1584,
+      "vertices": 3844,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.87,
+        3.945,
+        0.85
+      ],
+      "bytes": 455988,
+      "sha256": "f850d25646012a48a82e21d05f0641c80083e3ad76d07ad91c8067b05a590c25",
+      "usage": "Set back from track; status lights are color only, no dynamic lighting.",
+      "palette": [
+        "concrete",
+        "metal",
+        "safety",
+        "dark",
+        "teal",
+        "rawmetal",
+        "amber",
+        "glass",
+        "red"
+      ]
+    },
+    {
+      "id": "forge_finish_sensor_gantry",
+      "name": "Timing Sensor Gantry",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_finish_sensor_gantry.glb",
+      "triangles": 2658,
+      "vertices": 6472,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        6.73,
+        4.327,
+        0.79
+      ],
+      "bytes": 460728,
+      "sha256": "e5e71b50c5cdbf4ddde8cbec7230ea61fc26ed7a8ebcfef3f3c023f4fba09bf0",
+      "usage": "6 m race-lane timing portal. No sensor scripts or collision.",
+      "palette": [
+        "concrete",
+        "metal",
+        "safety",
+        "rawmetal",
+        "dark",
+        "lane",
+        "teal"
+      ]
+    },
+    {
+      "id": "forge_quarantine_stand",
+      "name": "Tagged Inspection Stand",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_quarantine_stand.glb",
+      "triangles": 2118,
+      "vertices": 5152,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.23,
+        0.43,
+        1.197
+      ],
+      "bytes": 353000,
+      "sha256": "aa31613cf908e48eb93e645456f7ad68bec244a4002adc73e701ec72898dcade",
+      "usage": "Use near the abandoned starter or in the factory inspection lane.",
+      "palette": [
+        "rawmetal",
+        "orange",
+        "aluminum",
+        "metal",
+        "dark",
+        "quarantine"
+      ]
+    },
+    {
+      "id": "forge_inert_rail_fixture",
+      "name": "Tooling Rail with Clamp Blocks",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_inert_rail_fixture.glb",
+      "triangles": 1596,
+      "vertices": 3828,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.29,
+        0.589,
+        0.72
+      ],
+      "bytes": 365780,
+      "sha256": "5a4c54bd965f061b30858fadadd5025235ced566981d177c74a064e306143994",
+      "usage": "Factory alignment stand for hover assemblies. Decorative only.",
+      "palette": [
+        "concrete",
+        "metal",
+        "rawmetal",
+        "yellow",
+        "dark",
+        "safety"
+      ]
+    },
+    {
+      "id": "forge_covered_rack",
+      "name": "Covered Prototype Storage Rack",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_covered_rack.glb",
+      "triangles": 7462,
+      "vertices": 14542,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        3.02,
+        2.26,
+        1.53
+      ],
+      "bytes": 745464,
+      "sha256": "448e562a61d6b1385565ac894a6f72619c05138ae70eafa3d56023a0f4bf9dcd",
+      "usage": "Industrial backdrop with three sample component crates and shade cover.",
+      "palette": [
+        "metal",
+        "corrugate",
+        "rawmetal",
+        "wood",
+        "acacia",
+        "sage",
+        "dark",
+        "access"
+      ]
+    },
+    {
+      "id": "forge_runoff_barrier",
+      "name": "Modular Runoff Barrier",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_runoff_barrier.glb",
+      "triangles": 1092,
+      "vertices": 2328,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.54,
+        0.678,
+        0.891
+      ],
+      "bytes": 236672,
+      "sha256": "247830a36b24848082d61eeb10c96d061cc7139ac95579237098c0a839df37c1",
+      "usage": "2.4 m tyre-backed separator for exterior track corners.",
+      "palette": [
+        "concrete",
+        "rubber",
+        "safety",
+        "rawmetal"
+      ]
+    },
+    {
+      "id": "forge_power_service_pedestal",
+      "name": "FORGE Power Service Pedestal",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_power_service_pedestal.glb",
+      "triangles": 1084,
+      "vertices": 2602,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.225,
+        1.714,
+        0.755
+      ],
+      "bytes": 404332,
+      "sha256": "bfc61f457e81f0e001278e9820cf6cacd7e21a7597c51c6a0f865693c342c252",
+      "usage": "Decorative charge station with cables, designed to sit off the driving lane.",
+      "palette": [
+        "concrete",
+        "metal",
+        "orange",
+        "dark",
+        "glass",
+        "amber",
+        "red",
+        "teal",
+        "fuel",
+        "rubber"
+      ]
+    },
+    {
+      "id": "forge_portable_floodlight",
+      "name": "Transportable Floodlight Stand",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_portable_floodlight.glb",
+      "triangles": 1988,
+      "vertices": 4268,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.38,
+        2.855,
+        0.67
+      ],
+      "bytes": 391460,
+      "sha256": "aa1685b4c5f994e5cdc84d4ba65c32814c3c311d5af9758d44a7c2b46d3d60d3",
+      "usage": "Visual light lenses; use a separate budgeted light if needed.",
+      "palette": [
+        "ruststeel",
+        "yellow",
+        "rawmetal",
+        "metal",
+        "dark",
+        "reflect",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "forge_recovery_framed_sign",
+      "name": "FORGE Recovery Holding Sign",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_recovery_framed_sign.glb",
+      "triangles": 798,
+      "vertices": 1852,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.79,
+        1.905,
+        0.39
+      ],
+      "bytes": 236340,
+      "sha256": "7a07992a42565959e2e2111d6b5322d41f3f138c3cd9248840307e68a9efcf98",
+      "usage": "Freestanding sign for the discarded prototype rest area.",
+      "palette": [
+        "concrete",
+        "ruststeel",
+        "metal",
+        "recovery",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "forge_diagnostic_case_pair",
+      "name": "Trackside Diagnostic Cases",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_diagnostic_case_pair.glb",
+      "triangles": 3822,
+      "vertices": 9324,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.47,
+        0.59,
+        1.077
+      ],
+      "bytes": 684124,
+      "sha256": "579dc61136c10e82f3d4f975a988c5116591316b2528abceaafd6d2353de7ae2",
+      "usage": "Consumable parts and hardware for factory or event staging.",
+      "palette": [
+        "wood",
+        "acacia",
+        "ruststeel",
+        "dark",
+        "aluminum",
+        "orange",
+        "glass",
+        "amber",
+        "red",
+        "teal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "forge_observation_deck",
+      "name": "Track Observer Platform",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_observation_deck.glb",
+      "triangles": 5624,
+      "vertices": 13044,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        2.72,
+        1.913,
+        3.027
+      ],
+      "bytes": 591252,
+      "sha256": "2bf87dacba87963fda2a9d4a40db30bdd6e7591a4a5d33a85c91648d86b2bedf",
+      "usage": "Short static trackside deck and stepped access; use custom collision if walkable.",
+      "palette": [
+        "ruststeel",
+        "rawmetal",
+        "aluminum",
+        "yellow"
+      ]
+    },
+    {
+      "id": "forge_yard_stretcher",
+      "name": "Open Prototype Transport Skid",
+      "zone": "04_forge_proving",
+      "file": "glb/04_forge_proving/forge_yard_stretcher.glb",
+      "triangles": 1400,
+      "vertices": 3296,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.89,
+        0.496,
+        2.77
+      ],
+      "bytes": 252736,
+      "sha256": "9985a09b33f6c6ed4a921c4bdaa759f27763a5c06fc3255f64ed25eb4123c219",
+      "usage": "Transport skid accepts visual load; no craft model or collider is included.",
+      "palette": [
+        "metal",
+        "safety",
+        "rawmetal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "prairie_market_produce_stand",
+      "name": "Prairie Market Produce Stall",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/prairie_market_produce_stand.glb",
+      "triangles": 5686,
+      "vertices": 11308,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        2.41,
+        2.268,
+        1.767
+      ],
+      "bytes": 578892,
+      "sha256": "b98b8abba1a2430937694b58e0c90f6468e8efc2a541b8c0888c8c785582d50c",
+      "usage": "Standalone front-of-shop stall with shaded bins.",
+      "palette": [
+        "wood",
+        "acacia",
+        "green",
+        "market",
+        "red",
+        "orange"
+      ]
+    },
+    {
+      "id": "town_transit_post",
+      "name": "County Transit Stop Pole",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_transit_post.glb",
+      "triangles": 354,
+      "vertices": 808,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.535,
+        2.57,
+        0.26
+      ],
+      "bytes": 224840,
+      "sha256": "5139bf2fe0220fc91d09f86ad3810609dc7dc8fa9fcab944c9efc21a3e4afc54",
+      "usage": "Use beside bus stops, schools, or neighborhood sidewalks.",
+      "palette": [
+        "concrete",
+        "metal",
+        "rawmetal",
+        "bus",
+        "cream",
+        "teal"
+      ]
+    },
+    {
+      "id": "town_parcel_dropbox",
+      "name": "Street Parcel Drop Box",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_parcel_dropbox.glb",
+      "triangles": 580,
+      "vertices": 1404,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.7,
+        1.485,
+        0.64
+      ],
+      "bytes": 267556,
+      "sha256": "0233130d785ced3c92ea4ee141c7716cf05f451f34accd472f3b6396d699ccb6",
+      "usage": "Residential or business frontage at curb; opaque.",
+      "palette": [
+        "concrete",
+        "blue",
+        "dark",
+        "aluminum",
+        "metal",
+        "orange"
+      ]
+    },
+    {
+      "id": "town_bike_hoop_cluster",
+      "name": "Three Bicycle Parking Hoops",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_bike_hoop_cluster.glb",
+      "triangles": 612,
+      "vertices": 1236,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.266,
+        0.988,
+        0.806
+      ],
+      "bytes": 111556,
+      "sha256": "03db35523c11981e47bbd8e0ef7d779fd3803b872bda7f739200bec6e85a3c9c",
+      "usage": "Mount on shop or school paving; no physics setup.",
+      "palette": [
+        "rawmetal",
+        "aluminum"
+      ]
+    },
+    {
+      "id": "town_dual_bin_station",
+      "name": "Public Waste and Recycling Station",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_dual_bin_station.glb",
+      "triangles": 1188,
+      "vertices": 2904,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.22,
+        1.179,
+        0.69
+      ],
+      "bytes": 316504,
+      "sha256": "3ca110970615eb936598c20e7a67e3a0c70793fe719da7f3fab6628c88be4fd2",
+      "usage": "Streetscape corner or park. Two distinct receptacles, one asset.",
+      "palette": [
+        "concrete",
+        "green",
+        "dark",
+        "rawmetal",
+        "cream",
+        "blue"
+      ]
+    },
+    {
+      "id": "town_bridge_lookout_bench",
+      "name": "River Lookout Bench",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_bridge_lookout_bench.glb",
+      "triangles": 948,
+      "vertices": 2244,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.7,
+        0.99,
+        0.628
+      ],
+      "bytes": 207040,
+      "sha256": "1b28829c86a343311cbff7d5945552ef84ac3ef07877072f80e808e2f28acf52",
+      "usage": "Public park or Elm Reservoir lookout. Metal frame and timber slats.",
+      "palette": [
+        "metal",
+        "rawmetal",
+        "acacia",
+        "wood"
+      ]
+    },
+    {
+      "id": "town_tavern_sandwich_board",
+      "name": "Shop Walk-In Sandwich Board",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_tavern_sandwich_board.glb",
+      "triangles": 410,
+      "vertices": 928,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        0.694,
+        1.115,
+        0.513
+      ],
+      "bytes": 110556,
+      "sha256": "70e566c580d29754729505df8369c7088a1687fd8fe633457ce651052823f6c4",
+      "usage": "On sidewalk outside small shops; use signage to direct players.",
+      "palette": [
+        "wood",
+        "shop",
+        "rawmetal"
+      ]
+    },
+    {
+      "id": "town_back_alley_service_meter",
+      "name": "Back-Alley Wall Service Meter",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_back_alley_service_meter.glb",
+      "triangles": 586,
+      "vertices": 1318,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.75,
+        1.845,
+        0.299
+      ],
+      "bytes": 298304,
+      "sha256": "0437aa6efd9ca40bbad1403d5b36e6fc29f509ba83750f23c4f7b64b449d87fd",
+      "usage": "Opaque building utility prop; place against existing exterior wall.",
+      "palette": [
+        "concrete",
+        "metal",
+        "ruststeel",
+        "aluminum",
+        "glass",
+        "rawmetal",
+        "rubber"
+      ]
+    },
+    {
+      "id": "town_fire_hydrant_set",
+      "name": "Fire Hydrant & Curb Marker",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_fire_hydrant_set.glb",
+      "triangles": 602,
+      "vertices": 1316,
+      "surfaces": 1,
+      "atlas_resolution": 256,
+      "dimensions_m": [
+        1.053,
+        1.192,
+        0.415
+      ],
+      "bytes": 148256,
+      "sha256": "4e26eebf7fc734aef832fc6c5483293038e00f3cafc161dd22d5070ff36ef479",
+      "usage": "Street corner or loading yard. One visual unit.",
+      "palette": [
+        "rawmetal",
+        "red",
+        "dark",
+        "hydrant"
+      ]
+    },
+    {
+      "id": "town_cafe_planter",
+      "name": "Corner Café Trough Planter",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_cafe_planter.glb",
+      "triangles": 718,
+      "vertices": 1794,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.52,
+        0.78,
+        0.65
+      ],
+      "bytes": 260472,
+      "sha256": "7ff3566b471fc6d99b843d1bc69fd5284b2b1f7d05c6eddb17f64bccd33db78b",
+      "usage": "Street frontage with low-poly foliage and durable concrete lip.",
+      "palette": [
+        "concrete",
+        "soil",
+        "green",
+        "sage",
+        "teal"
+      ]
+    },
+    {
+      "id": "town_backdoor_awning",
+      "name": "Backdoor Awning and Landing",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_backdoor_awning.glb",
+      "triangles": 928,
+      "vertices": 2244,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        1.49,
+        2.392,
+        1.05
+      ],
+      "bytes": 303520,
+      "sha256": "f733c254d3c727cdf18543e9fa119fbb2d8cb01ed9513faf395502408543b87d",
+      "usage": "Fits into an exterior brick wall; no door trigger.",
+      "palette": [
+        "concrete",
+        "ruststeel",
+        "blue",
+        "rawmetal",
+        "metal",
+        "siding"
+      ]
+    },
+    {
+      "id": "town_pop_up_race_sign",
+      "name": "NFR Street Meet Notice",
+      "zone": "05_town_and_service",
+      "file": "glb/05_town_and_service/town_pop_up_race_sign.glb",
+      "triangles": 938,
+      "vertices": 2264,
+      "surfaces": 1,
+      "atlas_resolution": 512,
+      "dimensions_m": [
+        0.865,
+        1.408,
+        0.56
+      ],
+      "bytes": 272620,
+      "sha256": "9b23d46ec90226b5f3203920b7b3791625f75e3423b6855216875c520f87f228",
+      "usage": "Optional underground event scenery. It is not a race trigger.",
+      "palette": [
+        "concrete",
+        "metal",
+        "dark",
+        "nfr",
+        "teal",
+        "amber"
+      ]
+    }
+  ]
+}

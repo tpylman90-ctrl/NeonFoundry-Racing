@@ -1,0 +1,345 @@
+{
+  "notes": "Relative placement only. Godot Y-up; use a parent transform for the level anchor. Studio slabs, pavement, water and paint shown in Blender are not included. No collisions or gameplay hooks.",
+  "layouts": [
+    {
+      "name": "Elm Shore Landing",
+      "props": [
+        {
+          "id": "street_elm_boathouse",
+          "position_m": [
+            5.51,
+            0.0,
+            -1.73
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_stilt_bait_shop",
+          "position_m": [
+            -3.51,
+            0.0,
+            -2.67
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_trail_pavilion",
+          "position_m": [
+            -11.93,
+            0.0,
+            -0.71
+          ],
+          "yaw_rad": 0.13,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_lake_cabin",
+          "position_m": [
+            14.28,
+            0.0,
+            -3.3
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_ramp_landing",
+          "position_m": [
+            4.25,
+            0.0,
+            5.57
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_trail_map_portal",
+          "position_m": [
+            -9.4,
+            0.0,
+            2.32
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_dock_bollards",
+          "position_m": [
+            8.06,
+            0.0,
+            6.59
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_elm_bank_terraces",
+          "position_m": [
+            -3.17,
+            0.0,
+            6.86
+          ],
+          "yaw_rad": -0.04,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "name": "Prairie Main Street",
+      "props": [
+        {
+          "id": "street_prairie_mercantile",
+          "position_m": [
+            -7.65,
+            0.0,
+            -1.43
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_blue_mile_diner",
+          "position_m": [
+            4.74,
+            0.0,
+            -1.4
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_courier_cottage_post",
+          "position_m": [
+            -15.9,
+            0.0,
+            -1.1
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_prairie_pump_coop",
+          "position_m": [
+            15.6,
+            0.0,
+            -2.61
+          ],
+          "yaw_rad": 0.12,
+          "scale": 1
+        },
+        {
+          "id": "street_elevated_farm_tank",
+          "position_m": [
+            -12.45,
+            0.0,
+            -5.68
+          ],
+          "yaw_rad": -0.11,
+          "scale": 1
+        },
+        {
+          "id": "street_country_gravel_apron",
+          "position_m": [
+            4.8,
+            0.0,
+            3.55
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_wash_line_fence_gate",
+          "position_m": [
+            -12.66,
+            0.0,
+            3.26
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_dockside_town_handrails",
+          "position_m": [
+            -3.3,
+            0.0,
+            3.45
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "name": "Stockyard Loading Lane",
+      "props": [
+        {
+          "id": "street_sawtooth_machine_works",
+          "position_m": [
+            -8.21,
+            0.0,
+            -1.64
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_stockyard_three_dock",
+          "position_m": [
+            8.7,
+            0.0,
+            -2.51
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_bulk_loading_silos",
+          "position_m": [
+            -16.33,
+            0.0,
+            -4.57
+          ],
+          "yaw_rad": 0.12,
+          "scale": 1
+        },
+        {
+          "id": "street_stockyard_dispatch_cabin",
+          "position_m": [
+            13.17,
+            0.0,
+            5.29
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_freight_bulk_bin_cluster",
+          "position_m": [
+            -9.89,
+            0.0,
+            5.2
+          ],
+          "yaw_rad": -0.14,
+          "scale": 1
+        },
+        {
+          "id": "street_freight_forklift_charger",
+          "position_m": [
+            2.04,
+            0.0,
+            3.44
+          ],
+          "yaw_rad": 0.12,
+          "scale": 1
+        },
+        {
+          "id": "street_freight_maintenance_arch",
+          "position_m": [
+            -0.2,
+            0.0,
+            6.36
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_industrial_barrier_with_steps",
+          "position_m": [
+            7.01,
+            0.0,
+            5.62
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "name": "Trinity Evening Walk",
+      "props": [
+        {
+          "id": "street_trinity_river_pharmacy",
+          "position_m": [
+            -9.15,
+            0.0,
+            -1.4
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_trinity_slow_current",
+          "position_m": [
+            -1.55,
+            0.0,
+            -1.56
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_trinity_picture_house",
+          "position_m": [
+            8.64,
+            0.0,
+            -1.57
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_paper_river_books",
+          "position_m": [
+            -17.62,
+            0.0,
+            -1.21
+          ],
+          "yaw_rad": 0.04,
+          "scale": 1
+        },
+        {
+          "id": "street_pedestrian_plaza_kiosk",
+          "position_m": [
+            -11.02,
+            0.0,
+            4.2
+          ],
+          "yaw_rad": 0.09,
+          "scale": 1
+        },
+        {
+          "id": "street_dockside_town_handrails",
+          "position_m": [
+            -3.49,
+            0.0,
+            4.36
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_civic_transit_shelter",
+          "position_m": [
+            13.71,
+            0.0,
+            4.33
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        },
+        {
+          "id": "street_dry_utility_trench",
+          "position_m": [
+            4.8,
+            0.0,
+            4.61
+          ],
+          "yaw_rad": 0.0,
+          "scale": 1
+        }
+      ]
+    }
+  ]
+}
