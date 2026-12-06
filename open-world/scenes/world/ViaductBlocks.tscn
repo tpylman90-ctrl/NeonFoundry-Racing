@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/district.gd" id="1"]
+
+[node name="ViaductBlocks" type="Node3D"]
+script = ExtResource("1")
+first_z = 174
+end_z = 359
+seed_value = 92
+palette = Color(0.31, 0.35, 0.42, 1)

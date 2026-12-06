@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Foundry_Portal",
+    "district": "Foundry",
+    "family": "Portal",
+    "triangles": 528,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Storefront",
+    "district": "Foundry",
+    "family": "Storefront",
+    "triangles": 756,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Shelter",
+    "district": "Foundry",
+    "family": "Shelter",
+    "triangles": 240,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Mast",
+    "district": "Foundry",
+    "family": "Mast",
+    "triangles": 168,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Blade",
+    "district": "Foundry",
+    "family": "Blade",
+    "triangles": 204,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Utility",
+    "district": "Foundry",
+    "family": "Utility",
+    "triangles": 248,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Bench",
+    "district": "Foundry",
+    "family": "Bench",
+    "triangles": 324,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Planter",
+    "district": "Foundry",
+    "family": "Planter",
+    "triangles": 276,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Guard",
+    "district": "Foundry",
+    "family": "Guard",
+    "triangles": 360,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Kiosk",
+    "district": "Foundry",
+    "family": "Kiosk",
+    "triangles": 300,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Vent",
+    "district": "Foundry",
+    "family": "Vent",
+    "triangles": 212,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Foundry_Bin",
+    "district": "Foundry",
+    "family": "Bin",
+    "triangles": 232,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Portal",
+    "district": "Meridian",
+    "family": "Portal",
+    "triangles": 420,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Storefront",
+    "district": "Meridian",
+    "family": "Storefront",
+    "triangles": 528,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Shelter",
+    "district": "Meridian",
+    "family": "Shelter",
+    "triangles": 252,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Mast",
+    "district": "Meridian",
+    "family": "Mast",
+    "triangles": 240,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Blade",
+    "district": "Meridian",
+    "family": "Blade",
+    "triangles": 228,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Utility",
+    "district": "Meridian",
+    "family": "Utility",
+    "triangles": 260,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Bench",
+    "district": "Meridian",
+    "family": "Bench",
+    "triangles": 408,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Planter",
+    "district": "Meridian",
+    "family": "Planter",
+    "triangles": 324,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Guard",
+    "district": "Meridian",
+    "family": "Guard",
+    "triangles": 456,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Kiosk",
+    "district": "Meridian",
+    "family": "Kiosk",
+    "triangles": 312,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Vent",
+    "district": "Meridian",
+    "family": "Vent",
+    "triangles": 316,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Meridian_Bin",
+    "district": "Meridian",
+    "family": "Bin",
+    "triangles": 244,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Portal",
+    "district": "Exchange",
+    "family": "Portal",
+    "triangles": 432,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Storefront",
+    "district": "Exchange",
+    "family": "Storefront",
+    "triangles": 528,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Shelter",
+    "district": "Exchange",
+    "family": "Shelter",
+    "triangles": 264,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Mast",
+    "district": "Exchange",
+    "family": "Mast",
+    "triangles": 312,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Blade",
+    "district": "Exchange",
+    "family": "Blade",
+    "triangles": 228,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Utility",
+    "district": "Exchange",
+    "family": "Utility",
+    "triangles": 272,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Bench",
+    "district": "Exchange",
+    "family": "Bench",
+    "triangles": 324,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Planter",
+    "district": "Exchange",
+    "family": "Planter",
+    "triangles": 372,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Guard",
+    "district": "Exchange",
+    "family": "Guard",
+    "triangles": 552,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Kiosk",
+    "district": "Exchange",
+    "family": "Kiosk",
+    "triangles": 324,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Vent",
+    "district": "Exchange",
+    "family": "Vent",
+    "triangles": 420,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Exchange_Bin",
+    "district": "Exchange",
+    "family": "Bin",
+    "triangles": 232,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Portal",
+    "district": "Canal",
+    "family": "Portal",
+    "triangles": 564,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Storefront",
+    "district": "Canal",
+    "family": "Storefront",
+    "triangles": 792,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Shelter",
+    "district": "Canal",
+    "family": "Shelter",
+    "triangles": 276,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Mast",
+    "district": "Canal",
+    "family": "Mast",
+    "triangles": 168,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Blade",
+    "district": "Canal",
+    "family": "Blade",
+    "triangles": 204,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Utility",
+    "district": "Canal",
+    "family": "Utility",
+    "triangles": 284,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Bench",
+    "district": "Canal",
+    "family": "Bench",
+    "triangles": 396,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Planter",
+    "district": "Canal",
+    "family": "Planter",
+    "triangles": 276,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Guard",
+    "district": "Canal",
+    "family": "Guard",
+    "triangles": 360,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Kiosk",
+    "district": "Canal",
+    "family": "Kiosk",
+    "triangles": 300,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Vent",
+    "district": "Canal",
+    "family": "Vent",
+    "triangles": 248,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Canal_Bin",
+    "district": "Canal",
+    "family": "Bin",
+    "triangles": 244,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Portal",
+    "district": "Skyline",
+    "family": "Portal",
+    "triangles": 456,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Storefront",
+    "district": "Skyline",
+    "family": "Storefront",
+    "triangles": 480,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Shelter",
+    "district": "Skyline",
+    "family": "Shelter",
+    "triangles": 288,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Mast",
+    "district": "Skyline",
+    "family": "Mast",
+    "triangles": 240,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Blade",
+    "district": "Skyline",
+    "family": "Blade",
+    "triangles": 228,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Utility",
+    "district": "Skyline",
+    "family": "Utility",
+    "triangles": 296,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Bench",
+    "district": "Skyline",
+    "family": "Bench",
+    "triangles": 336,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Planter",
+    "district": "Skyline",
+    "family": "Planter",
+    "triangles": 324,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Guard",
+    "district": "Skyline",
+    "family": "Guard",
+    "triangles": 456,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Kiosk",
+    "district": "Skyline",
+    "family": "Kiosk",
+    "triangles": 312,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Vent",
+    "district": "Skyline",
+    "family": "Vent",
+    "triangles": 352,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  },
+  {
+    "name": "Skyline_Bin",
+    "district": "Skyline",
+    "family": "Bin",
+    "triangles": 232,
+    "origin": "Original Neon Foundry mesh",
+    "meter_units": true
+  }
+]

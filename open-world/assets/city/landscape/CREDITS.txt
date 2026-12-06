@@ -1,0 +1,10 @@
+Neon Foundry landscape pass.
+Ground scans: ambientCG CC0 (https://ambientcg.com/) Ground 053 (woodland), Ground 054 (sand), Ground 079 S (scree).
+Cliff Side and Pine Bark: Poly Haven, CC0 (https://polyhaven.com/a/cliff_side, https://polyhaven.com/a/pine_bark).
+Albedo scans resized and graded for this game. Relief taken from the CC0 cliff scan.
+Vegetation meshes, sprig textures, rock forms, terrain composition and two panoramas: original to Neon Foundry Racing.
+Photographic sky detail: Kloppenheim 05 (Pure Sky) and Qwantani Dusk 2 (Pure Sky).
+Photography: Greg Zaal. Sky-only processing: Jarod Guest. Poly Haven CC0.
+https://polyhaven.com/a/kloppenheim_05_puresky
+https://polyhaven.com/a/qwantani_dusk_2_puresky
+Both photographs were graded and blended with original panoramas, including the authored horizon and dusk tint.

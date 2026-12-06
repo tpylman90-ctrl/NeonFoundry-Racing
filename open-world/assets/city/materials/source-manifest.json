@@ -1,0 +1,252 @@
+{
+  "license": "CC0-1.0",
+  "source": "https://polyhaven.com/",
+  "encoding": "RGBA: centered linear luminance, GL normal X, GL normal Y, linear roughness. 512 square, no sRGB decode.",
+  "materials": {
+    "asphalt": {
+      "asset": "clean_asphalt",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_diff_1k.jpg",
+          "sha256": "ddf9224e9cfa3eb2998d9097e4cd34bd3630c85e0e6798e5a0a000415a684083"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_nor_gl_1k.jpg",
+          "sha256": "99cdf6b6f0b8a319d206e1d561bf2a5d9933d8d33e1d685f8e25388101d21310"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_rough_1k.jpg",
+          "sha256": "2280be133c104eb04370b625ebcc7f6709d2173b43ae2cd15a0074c26f492bf9"
+        }
+      },
+      "packed_sha256": "48aa7316d8e978e7a624287b1dc05b3c66ffa960915dced4e3db62be73349891",
+      "source_channel_means": {
+        "color": [
+          68.7,
+          70.0,
+          70.2
+        ],
+        "normal": [
+          127.5,
+          127.4,
+          250.8
+        ],
+        "rough": [
+          168.4,
+          168.4,
+          168.4
+        ]
+      }
+    },
+    "concrete": {
+      "asset": "concrete_wall_009",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_diff_1k.jpg",
+          "sha256": "59811fad71658323462287b072eef22ebb857c13bba63eeff34842a4d4dba8fe"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_nor_gl_1k.jpg",
+          "sha256": "0caa2f8681b5c81de775d32deb6ad0644e9f943015faf42e1e7cccfbd6c5c04f"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_rough_1k.jpg",
+          "sha256": "109424f91c6c385b7c2b5791e2d9f8c9d082d9d5665dae42c35df96410ea05d1"
+        }
+      },
+      "packed_sha256": "dcb2a2bb26cfedf5baa732f18841c081dcb2eb615fd59687356feb80ca20b82d",
+      "source_channel_means": {
+        "color": [
+          160.8,
+          152.8,
+          139.7
+        ],
+        "normal": [
+          128.1,
+          127.8,
+          254.1
+        ],
+        "rough": [
+          203.6,
+          203.6,
+          203.6
+        ]
+      }
+    },
+    "pavers": {
+      "asset": "concrete_pavement",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg",
+          "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
+          "sha256": "a5009e409ff0f7b2d19e1316fe5e2b2b4f28e4a6b79990a664be69d4e8a0e690"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_rough_1k.jpg",
+          "sha256": "99f81099af07b009134b6a81bf0f95ab16da09c57156cc2ed534975664a68533"
+        }
+      },
+      "packed_sha256": "f9a69c421daec6e106a125d46d3698e8aa6cde4a0133bd879940dc62b333da0c",
+      "source_channel_means": {
+        "color": [
+          127.4,
+          116.4,
+          102.5
+        ],
+        "normal": [
+          127.4,
+          127.4,
+          243.7
+        ],
+        "rough": [
+          219.9,
+          219.9,
+          219.9
+        ]
+      }
+    },
+    "metal": {
+      "asset": "factory_wall",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_wall/factory_wall_diff_1k.jpg",
+          "sha256": "6a8d2d4decc7754e56b5c4a3371d98ac5c521ebc732f255ddaa3b1bdd2f1a564"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_wall/factory_wall_nor_gl_1k.jpg",
+          "sha256": "0500e643299efb2e716673ded425d27d8a71c04047e3143a0aee84aa067cabe3"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_wall/factory_wall_rough_1k.jpg",
+          "sha256": "e53fef4bb77a942915b74a169d1406d2d0269100bcae99ac7ca81594fb7e8789"
+        }
+      },
+      "packed_sha256": "92f4ce954a4bb5a9b1672c492fa50f73d595df431c763dfd37665666057cdbb4",
+      "source_channel_means": {
+        "color": [
+          97.5,
+          118.2,
+          74.7
+        ],
+        "normal": [
+          158.1,
+          163.8,
+          242.3
+        ],
+        "rough": [
+          242.2,
+          242.2,
+          242.2
+        ]
+      }
+    },
+    "masonry": {
+      "asset": "concrete_brick_wall_001",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_brick_wall_001/concrete_brick_wall_001_diffuse_1k.jpg",
+          "sha256": "088c6d45b9a485f850639578299b15e2e0060f21cfa19c18161f2931f220157b"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_brick_wall_001/concrete_brick_wall_001_nor_gl_1k.jpg",
+          "sha256": "2e7d260d14f8e1055b6575da9811be7d4dc036da9651452a21d9131d1be270a1"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_brick_wall_001/concrete_brick_wall_001_rough_1k.jpg",
+          "sha256": "01abf076a05cce26331c5ac46524f63d362da7bff040dcbb28a71b7aaca6847a"
+        }
+      },
+      "packed_sha256": "3d5912ff3de6cfe4673036eaa7b9b910a8a02cbc208b1f92e06c69f3cde17429",
+      "source_channel_means": {
+        "color": [
+          151.5,
+          138.0,
+          120.8
+        ],
+        "normal": [
+          126.6,
+          127.9,
+          239.9
+        ],
+        "rough": [
+          194.4,
+          194.4,
+          194.4
+        ]
+      }
+    },
+    "gravel": {
+      "asset": "asphalt_01",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_diff_1k.jpg",
+          "sha256": "99b6f6bdfbd09279f3f550ac9593336df541aa2319537566eeb3e737d8512010"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_nor_gl_1k.jpg",
+          "sha256": "b745fd20cfb775ae907786ff0ffe200cedf73f3a6ef4e60c637b85b08e0a4f9a"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_rough_1k.jpg",
+          "sha256": "147891957807bb03cc565c9daa8a16a4af7713449a0f475c638f78f833ad0646"
+        }
+      },
+      "packed_sha256": "0e49d562cae58aa9bd40f92a2919ba362a2c85497be2acfd438d9f4c2df85775",
+      "source_channel_means": {
+        "color": [
+          89.1,
+          79.8,
+          70.3
+        ],
+        "normal": [
+          128.0,
+          126.9,
+          245.2
+        ],
+        "rough": [
+          196.5,
+          196.5,
+          196.5
+        ]
+      }
+    },
+    "grass": {
+      "asset": "sparse_grass",
+      "maps": {
+        "base": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg",
+          "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617"
+        },
+        "normal_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_nor_gl_1k.jpg",
+          "sha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b"
+        },
+        "roughness": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_rough_1k.jpg",
+          "sha256": "9ebe6d03a9551c17d1802835c92c1442acb8f5d38d4874ee8c37770f11c4bed1"
+        }
+      },
+      "packed_sha256": "29500545c560cfeaac930b63d03c6043b9edf54d1dcd204c4d35aa7cc00a47a4",
+      "source_channel_means": {
+        "color": [
+          79.4,
+          61.4,
+          21.2
+        ],
+        "normal": [
+          126.0,
+          132.1,
+          229.7
+        ],
+        "rough": [
+          240.5,
+          240.5,
+          240.5
+        ]
+      }
+    }
+  }
+}

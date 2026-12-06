@@ -1,0 +1,7 @@
+# Foundry City / photo-based surface pass
+
+- Roads, shared intersections, bridge decks, skyway, and garage apron use repeating asphalt mapped continuously in world units. Existing lane markings and the dusk light field are retained. A lower-frequency wear mask breaks up repetition without stretching the scan.
+- Canal banks, edge walls, and high-rise structure use formwork concrete. Pressed-metal siding is found in Foundry industrial blocks; masonry is used around Meridian and Bay & Beam. Horizontal areas near the ground use photographed pavers. Exposed ground and planted park lots have separate aggregate and grass surfaces.
+- The four walk-in rooms retain their different floor finishes, lighting, and seven props. Their walls now use separate concrete, metal, smooth painted, or masonry treatments.
+
+Photo-based texture sources are [Poly Haven CC0 assets](https://polyhaven.com/license). `assets/city/materials/source-manifest.json` records original URLs and checksums for all 21 inputs; no preview artwork is used. Packed 512-square maps contain recentered diffuse luminance, GL normal XY, and linear roughness. District-specific color remains in the instance data. The shader uses world-scale projection and adds no displacement or collision changes. Atlas data is linear, not sRGB; the six exterior viewport reviews and the regular garage, city network, and market tests run in GitHub Actions. Physical Android timing remains unmeasured.

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "live-oak",
+    "volume": 2,
+    "sha256": "119998919eeb2a91f7728fe95f98a2e748fa8583aad6918e06f84574978ac457",
+    "triangles": 1040,
+    "lod": "lighter"
+  },
+  {
+    "id": "post-oak",
+    "volume": 2,
+    "sha256": "76d1dd0876378bdffbe40132d3b8edff9579bb5c74cd01ee42ba091078f9272c",
+    "triangles": 1040,
+    "lod": "lighter"
+  },
+  {
+    "id": "little-bluestem",
+    "volume": 2,
+    "sha256": "43921e73c9f8cf970660c30736d43f2529181949f76804ed8675bef63459ceff",
+    "triangles": 48,
+    "lod": "lighter"
+  },
+  {
+    "id": "black-eyed-susans",
+    "volume": 2,
+    "sha256": "11ada2e5c7806a2a6c799c11d4b06f1d00a285345c9320ba2db3a54883388074",
+    "triangles": 258,
+    "lod": "lighter"
+  },
+  {
+    "id": "prairie-sumac",
+    "volume": 2,
+    "sha256": "53d187fa2d04e8d89f8c7b9debba673a3f18dd1036da950ba1c151ff33b9a94e",
+    "triangles": 230,
+    "lod": "lighter"
+  },
+  {
+    "id": "prairie-limestone-boulder",
+    "volume": 2,
+    "sha256": "d23b1a0caf7ab82c0ecada5b899dadef0a8546166dd1bd2616a6723a488fe9e9",
+    "triangles": 56,
+    "lod": "lighter"
+  },
+  {
+    "id": "weeping-willow",
+    "volume": 2,
+    "sha256": "2dacad8d56e035058c7ddfaa0c6219962c005b2212928b5abc36d069e359232b",
+    "triangles": 1040,
+    "lod": "lighter"
+  },
+  {
+    "id": "river-birch",
+    "volume": 2,
+    "sha256": "db900a6a92f1ae192ae5043789e6e5391449ec537cddd2ae68b7171ccf7118b4",
+    "triangles": 1040,
+    "lod": "lighter"
+  },
+  {
+    "id": "cattail-stand",
+    "volume": 2,
+    "sha256": "7141fd402f9940330ab89378f57a86f1a8b66adc5d9b9500372e826e715072eb",
+    "triangles": 220,
+    "lod": "lighter"
+  },
+  {
+    "id": "shore-sedge",
+    "volume": 2,
+    "sha256": "75e7613b84c46970cb43ec843afa1f6e26fdc2c31b3ca51381c89872a531711e",
+    "triangles": 48,
+    "lod": "lighter"
+  },
+  {
+    "id": "soft-rush",
+    "volume": 2,
+    "sha256": "814e64a29abe238101533045d94e5e69399cf7960d920b4770b6d29e965fd0ab",
+    "triangles": 228,
+    "lod": "lighter"
+  },
+  {
+    "id": "limestone-creek-shelves",
+    "volume": 2,
+    "sha256": "1c8ac4535e4c7ccf668b513e648dc3d60a9ffffd43c0961b5aae61853094c6d6",
+    "triangles": 168,
+    "lod": "lighter"
+  },
+  {
+    "id": "ponderosa-pine",
+    "volume": 2,
+    "sha256": "f63b5f1da65eda304f2adf2875b7acdb7add2c66b5153819039921ee47f1fffb",
+    "triangles": 1264,
+    "lod": "lighter"
+  },
+  {
+    "id": "blue-spruce",
+    "volume": 2,
+    "sha256": "622c49ff5266255c8bd6851a5586cca54541adade309671c34f757a2d6be8b70",
+    "triangles": 1264,
+    "lod": "lighter"
+  },
+  {
+    "id": "bracken-fern",
+    "volume": 2,
+    "sha256": "38122edc5d671d8aa9da191b7d2deaf8b2a629b14e04610115191635a25ddb29",
+    "triangles": 460,
+    "lod": "lighter"
+  },
+  {
+    "id": "alpine-bunchgrass",
+    "volume": 2,
+    "sha256": "db3238ecb24cee746d358b25bb9d1f869621dede962499a46973b8f601297213",
+    "triangles": 48,
+    "lod": "lighter"
+  },
+  {
+    "id": "alpine-granite",
+    "volume": 2,
+    "sha256": "ada6b605579ab1b7d6396bd1a75f4365b7841723b5412407b81ff5b34fadcb2a",
+    "triangles": 56,
+    "lod": "lighter"
+  },
+  {
+    "id": "shale-scree-run",
+    "volume": 2,
+    "sha256": "5f1f44953a5c3253e84c906f7134888ec6523d3768ee54919de3378ba34c0cd1",
+    "triangles": 504,
+    "lod": "lighter"
+  },
+  {
+    "id": "honey-mesquite",
+    "volume": 2,
+    "sha256": "4fa8144633106ba933fa1945b1dd67e31262a6435dd671302823be8f4e5cbcef",
+    "triangles": 912,
+    "lod": "lighter"
+  },
+  {
+    "id": "joshua-tree",
+    "volume": 2,
+    "sha256": "c0ccd9f7686a5d261625562af4bf4791080d4ac96c130596eaa7f07d4db882c8",
+    "triangles": 988,
+    "lod": "lighter"
+  },
+  {
+    "id": "desert-yucca",
+    "volume": 2,
+    "sha256": "bda20a875485e20cd19fa21c04955e15e24302ed3866ec2b4b12335192adbd1a",
+    "triangles": 80,
+    "lod": "lighter"
+  },
+  {
+    "id": "prickly-pear",
+    "volume": 2,
+    "sha256": "d05af8702afe8a330657d0e7bc97c9ff6d7dce92c47d35ded9b4db2099dd87b3",
+    "triangles": 240,
+    "lod": "lighter"
+  },
+  {
+    "id": "sideoats-grama",
+    "volume": 2,
+    "sha256": "767fed2ddaa14ccc3e055ff1cbce06f134185bea2d66147b302fdd57035d37c9",
+    "triangles": 228,
+    "lod": "lighter"
+  },
+  {
+    "id": "stratified-sandstone",
+    "volume": 2,
+    "sha256": "9f67e64c2dd50cc3f1c17b7ebe33f37a12bbf15f41f90c7397e7f1a5c7a77a0a",
+    "triangles": 168,
+    "lod": "lighter"
+  },
+  {
+    "id": "wind-etched-slab",
+    "volume": 2,
+    "sha256": "f3956c36abb3c82549413dcef3f3233c2f5f5d1e147492ecdcde23827c5d647e",
+    "triangles": 56,
+    "lod": "lighter"
+  },
+  {
+    "id": "pump-house",
+    "volume": 1,
+    "sha256": "d981a5fd343f0c2bf6672f2c467f2bb4db906bd43de24fc17eaf0db96eee6786",
+    "triangles": 1986,
+    "lod": "main"
+  },
+  {
+    "id": "split-rail-section",
+    "volume": 1,
+    "sha256": "9322070f5edbe8a56220e619394d2cc2ed5642a0615fd61998bc3c790139ffc2",
+    "triangles": 84,
+    "lod": "main"
+  },
+  {
+    "id": "trail-kiosk",
+    "volume": 1,
+    "sha256": "c45562ee828c819d409bc2c492edb914b26bad1f4393f6043687afcb2d315761",
+    "triangles": 156,
+    "lod": "main"
+  }
+]

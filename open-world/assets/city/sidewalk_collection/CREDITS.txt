@@ -1,0 +1,11 @@
+Street Props Pack (Game Ready) by MadeByYeshe (CrazyDrPants)
+Creator download: https://crazydrpants.itch.io/street-props-pack
+Sketchfab listing: https://sketchfab.com/3d-models/pbr-street-props-pack-game-ready-8013d8e6af4645d1a7c3d5b24054bfc8
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Neon Foundry Racing uses selected meshes and texture maps only. Blender changes:
+split from source pack, regrouped some parts, applied transforms, new centered
+ground pivots, new filenames, re-encoded texture maps and reduced to at most 512 px.
+Source file Street Props Pack.glb SHA-256:
+30b97656624cb6596495b7aa343f87c42c01124717cdb0975fdde0fcf7edf332

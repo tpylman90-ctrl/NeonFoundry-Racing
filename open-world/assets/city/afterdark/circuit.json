@@ -1,0 +1,9 @@
+{
+  "corridors": [
+    {"district":0,"center":[-20,127],"facing":90,"title":"PRESS ROW","subtitle":"FOUNDRY  /  SHIFT 03","tone":"#ffd095","spill":[1.0,0.49,0.14],"wet":0.68},
+    {"district":1,"center":[-335,264],"facing":-90,"title":"MERIDIAN TERRACE","subtitle":"GARDENS  /  WEST BELT","tone":"#f0ebaa","spill":[0.68,0.87,0.28],"wet":0.25},
+    {"district":2,"center":[-21,413],"facing":90,"title":"SIGNAL ARCADE","subtitle":"NEON EXCHANGE  /  OPEN LATE","tone":"#ffc3fc","spill":[0.82,0.27,0.92],"wet":0.93},
+    {"district":3,"center":[302,558],"facing":180,"title":"QUAY 03","subtitle":"CANALWORKS  /  FREIGHT","tone":"#b1fcea","spill":[0.13,0.75,1.0],"wet":0.86},
+    {"district":4,"center":[23,998],"facing":-90,"title":"RIDGE TERMINAL","subtitle":"SKYLINE  /  NORTH LOOP","tone":"#cbdeff","spill":[0.33,0.52,1.0],"wet":0.40}
+  ]
+}

@@ -1,0 +1,23 @@
+Neon Foundry Racing: Urban Library city pass
+Building geometry: Modular Buildings 2.1 by Kenney, CC0 1.0
+https://kenney-assets.itch.io/modular-buildings
+Adapted: color palettes, UVs, scale, composition and triangle batching.
+
+PBR tiles: Bricks059, Concrete034 and Metal035 by ambientCG (CC0 1.0)
+https://ambientcg.com/view?id=Bricks059
+https://ambientcg.com/view?id=Concrete034
+https://ambientcg.com/view?id=Metal035
+Adapted to 512 px and used on the city builds.
+
+Close-up props from Poly Haven (CC0 1.0):
+- Industrial Plastic Container by Galo Benivegna
+  https://polyhaven.com/a/industrial_pastic_container
+- Industrial Wall Sconce by Ulan Cabanilla
+  https://polyhaven.com/a/industrial_wall_sconce
+- Modular Industrial Pipes 01 by Jorge Camacho
+  https://polyhaven.com/a/modular_industrial_pipes_01
+- Plastic Crate 02 by Fabi_G
+  https://polyhaven.com/a/plastic_crate_02
+Adapted: decimated, repivoted, grouped per model, resized to 512 px and
+changed crate transparency from blend to cutout.
+https://creativecommons.org/publicdomain/zero/1.0/

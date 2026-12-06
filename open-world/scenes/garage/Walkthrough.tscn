@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/garage/Foundry01_Cradle_Landed.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/garage/walkthrough.gd" id="2"]
+
+[ext_resource type="Script" path="res://scripts/garage/touch_controls.gd" id="3"]
+
+[ext_resource type="Script" path="res://scripts/world/drive_session.gd" id="4"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.15, 0.19, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.82, 0.92, 1)
+ambient_light_energy = 0.77
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.32
+height = 1.72
+
+[node name="Walkthrough" type="Node3D"]
+script = ExtResource("4")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-43, -27, 0)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="Garage" parent="." instance=ExtResource("1")]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.88, 5.1)
+script = ExtResource("2")
+
+[node name="Capsule" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Capsule")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 0.68, 0)
+current = true
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 18
+offset_top = 14
+text = "WASD or arrows · Mouse to look · Esc releases mouse"
+
+[node name="InteriorLight0" type="OmniLight3D" parent="."]
+position = Vector3(-2.2, 3.98, -5.25)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight1" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 3.98, -5.25)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight2" type="OmniLight3D" parent="."]
+position = Vector3(-2.2, 3.98, -1.75)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight3" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 3.98, -1.75)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight4" type="OmniLight3D" parent="."]
+position = Vector3(-2.2, 3.98, 1.75)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight5" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 3.98, 1.75)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight6" type="OmniLight3D" parent="."]
+position = Vector3(-2.2, 3.98, 5.25)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="InteriorLight7" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 3.98, 5.25)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 0.65
+light_specular = 0.32
+omni_range = 5.5
+
+[node name="WorkbenchLight" type="OmniLight3D" parent="."]
+position = Vector3(2.7, 2.45, 5.1)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 0.75
+light_specular = 0.35
+omni_range = 3.8
+
+[node name="LoungeLight" type="OmniLight3D" parent="."]
+position = Vector3(-2.3, 2.65, -5.7)
+light_color = Color(1, 0.91, 0.76, 1)
+light_energy = 0.66
+light_specular = 0.25
+omni_range = 4.2
+
+[node name="TouchControls" type="Node2D" parent="."]
+script = ExtResource("3")

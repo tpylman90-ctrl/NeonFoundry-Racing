@@ -1,0 +1,6 @@
+Neon Foundry Racing hovercraft art, created with Meshy 6 Lite and revised in Blender for Neon Foundry Racing.
+License recorded by the project: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Repository pack: https://github.com/tpylman90-ctrl/NeonFoundry-Racing/tree/99c0041085728c9bf5514fc473c7f1a7b5b271dd/art/vehicle_studies/starter_pack
+The other four current craft are from the Neon Foundry Racing Hovercraft GLB Library v2.
+The integrated files retain their original authoring meshes, textures and liveries. Runtime transforms only.

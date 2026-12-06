@@ -1,0 +1,348 @@
+[
+  {
+    "id": "Venue00",
+    "district": 0,
+    "used": [
+      "Building Block",
+      "Building Door",
+      "Building Window Balcony",
+      "Building Window Right Sill",
+      "Building Windows Sills Round",
+      "Detail Ac A",
+      "Door Brown",
+      "Roof Flat Awning A",
+      "Roof Flat Border Straight",
+      "Roof Gable Corner",
+      "Window Brown",
+      "Window Brown Wide",
+      "Window White Tall"
+    ],
+    "tris": 930,
+    "label": "Diecast Dispatch",
+    "span": [
+      13.059999999999999,
+      9.950000000000001
+    ],
+    "sign_y": 4.21,
+    "sign_back": 4.8500000000000005
+  },
+  {
+    "id": "Venue01",
+    "district": 0,
+    "used": [
+      "Building Corner",
+      "Building Door Window",
+      "Building Window Door Window",
+      "Building Window Sill",
+      "Detail Ac B",
+      "Door Brown Glass",
+      "Roof Flat Awning B",
+      "Roof Flat Center",
+      "Roof Gable End",
+      "Window Brown Detailed",
+      "Window White",
+      "Window White Wide"
+    ],
+    "tris": 758,
+    "label": "Pressworkers Hall",
+    "span": [
+      13.059999999999999,
+      11.3
+    ],
+    "sign_y": 4.21,
+    "sign_back": 5.525
+  },
+  {
+    "id": "Venue02",
+    "district": 1,
+    "used": [
+      "Building Corner Bottom",
+      "Building Door Window Narrow",
+      "Building Window Door Window Round",
+      "Building Window Wide",
+      "Door Brown Window",
+      "Roof Flat Awning C",
+      "Roof Flat Corner",
+      "Roof Slanted",
+      "Window Brown Large",
+      "Window White Detailed"
+    ],
+    "tris": 698,
+    "label": "Glasshouse Arcade",
+    "span": [
+      14.059999999999999,
+      9.950000000000001
+    ],
+    "sign_y": 3.4699999999999998,
+    "sign_back": 4.8500000000000005
+  },
+  {
+    "id": "Venue03",
+    "district": 1,
+    "used": [
+      "Building Corner Top",
+      "Building Edges Door",
+      "Building Window Large",
+      "Building Window Wide Sill",
+      "Door White",
+      "Roof Flat Border Center",
+      "Roof Flat Corner High",
+      "Roof Slanted Corner A",
+      "Window Brown Narrow",
+      "Window White Large"
+    ],
+    "tris": 654,
+    "label": "Parkside Steps",
+    "span": [
+      14.059999999999999,
+      11.3
+    ],
+    "sign_y": 3.4699999999999998,
+    "sign_back": 5.525
+  },
+  {
+    "id": "Venue04",
+    "district": 2,
+    "used": [
+      "Building Corner Window",
+      "Building Steps Narrow",
+      "Building Window Large Left",
+      "Building Windows",
+      "Door White Glass",
+      "Roof Flat Border Center Corner",
+      "Roof Flat Detail A",
+      "Roof Slanted Corner B",
+      "Window Brown Round Low",
+      "Window White Narrow"
+    ],
+    "tris": 722,
+    "label": "Last Light Records",
+    "span": [
+      13.36,
+      9.950000000000001
+    ],
+    "sign_y": 4.39,
+    "sign_back": 4.8500000000000005
+  },
+  {
+    "id": "Venue05",
+    "district": 2,
+    "used": [
+      "Building Corner Window Middle",
+      "Building Steps Narrow Windows",
+      "Building Window Large Middle",
+      "Building Windows High Middle",
+      "Door White Window",
+      "Roof Flat Border Corner",
+      "Roof Flat Detail B",
+      "Roof Slanted Corner C",
+      "Window Brown Round Middle",
+      "Window White Round Low"
+    ],
+    "tris": 718,
+    "label": "Overpass Threadworks",
+    "span": [
+      13.36,
+      11.3
+    ],
+    "sign_y": 4.39,
+    "sign_back": 5.525
+  },
+  {
+    "id": "Venue06",
+    "district": 3,
+    "used": [
+      "Building Corner Window Narrow",
+      "Building Steps Narrow Windows Round",
+      "Building Window Large Right",
+      "Building Windows High Top Round",
+      "Roof Flat Border Corner Slanted",
+      "Roof Flat Detail C",
+      "Roof Slanted Corner Inner",
+      "Window Brown Round Narrow",
+      "Window White Round Middle"
+    ],
+    "tris": 718,
+    "label": "Quay Bonded Stores",
+    "span": [
+      14.46,
+      9.950000000000001
+    ],
+    "sign_y": 4.47,
+    "sign_back": 4.8500000000000005
+  },
+  {
+    "id": "Venue07",
+    "district": 3,
+    "used": [
+      "Building Corner Window Sill",
+      "Building Steps Wide",
+      "Building Window Left",
+      "Building Windows High Top Square",
+      "Roof Flat Border Corner Slanted Passage",
+      "Roof Flat Detail D",
+      "Roof Slanted Detail",
+      "Window Brown Round Top",
+      "Window White Round Narrow"
+    ],
+    "tris": 764,
+    "label": "Tidegate Terminal",
+    "span": [
+      14.46,
+      11.3
+    ],
+    "sign_y": 4.47,
+    "sign_back": 5.525
+  },
+  {
+    "id": "Venue08",
+    "district": 4,
+    "used": [
+      "Building Corner Window Top Round",
+      "Building Window",
+      "Building Window Left Sill",
+      "Building Windows Round",
+      "Roof Flat Border End",
+      "Roof Flat Top",
+      "Roof Slanted Flat",
+      "Window Brown Round Wide",
+      "Window White Round Top"
+    ],
+    "tris": 656,
+    "label": "Cloudline Cafe",
+    "span": [
+      13.559999999999999,
+      9.950000000000001
+    ],
+    "sign_y": 3.8200000000000003,
+    "sign_back": 4.8500000000000005
+  },
+  {
+    "id": "Venue09",
+    "district": 4,
+    "used": [
+      "Building Corner Window Top Square",
+      "Building Window Awnings",
+      "Building Window Right",
+      "Building Windows Sills",
+      "Roof Flat Border Side",
+      "Roof Gable",
+      "Roof Slanted Window",
+      "Window Brown Tall",
+      "Window White Round Wide"
+    ],
+    "tris": 800,
+    "label": "Night Signal Gallery",
+    "span": [
+      13.559999999999999,
+      11.3
+    ],
+    "sign_y": 3.8200000000000003,
+    "sign_back": 5.525
+  },
+  {
+    "id": "Anchor00",
+    "district": 0,
+    "used": [
+      "Building Sample House A"
+    ],
+    "tris": 408,
+    "label": "Press Row Block Houses",
+    "span": [
+      14,
+      10.8
+    ],
+    "sign_y": 2.22,
+    "sign_back": 5.21
+  },
+  {
+    "id": "Anchor01",
+    "district": 1,
+    "used": [
+      "Building Sample House B"
+    ],
+    "tris": 470,
+    "label": "Meridian Court Townhomes",
+    "span": [
+      14.7,
+      13.1
+    ],
+    "sign_y": 2.22,
+    "sign_back": 6.359999999999999
+  },
+  {
+    "id": "Anchor02",
+    "district": 1,
+    "used": [
+      "Building Sample House C"
+    ],
+    "tris": 418,
+    "label": "Garden Electric Row",
+    "span": [
+      15.5,
+      13
+    ],
+    "sign_y": 2.22,
+    "sign_back": 6.31
+  },
+  {
+    "id": "Anchor03",
+    "district": 2,
+    "used": [
+      "Building Sample Tower A"
+    ],
+    "tris": 494,
+    "label": "Exchange Lucent Tower",
+    "span": [
+      15,
+      14.4
+    ],
+    "sign_y": 2.22,
+    "sign_back": 7.01
+  },
+  {
+    "id": "Anchor04",
+    "district": 3,
+    "used": [
+      "Building Sample Tower B"
+    ],
+    "tris": 422,
+    "label": "Canal Signal Offices",
+    "span": [
+      14.5,
+      13.5
+    ],
+    "sign_y": 2.22,
+    "sign_back": 6.56
+  },
+  {
+    "id": "Anchor05",
+    "district": 4,
+    "used": [
+      "Building Sample Tower C"
+    ],
+    "tris": 480,
+    "label": "Skyline East Rise",
+    "span": [
+      15.8,
+      15
+    ],
+    "sign_y": 2.22,
+    "sign_back": 7.31
+  },
+  {
+    "id": "Anchor06",
+    "district": 4,
+    "used": [
+      "Building Sample Tower D"
+    ],
+    "tris": 620,
+    "label": "North Loop Parcel Tower",
+    "span": [
+      15.7,
+      14
+    ],
+    "sign_y": 2.22,
+    "sign_back": 6.81
+  }
+]

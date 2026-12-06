@@ -1,0 +1,295 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/garage/Foundry01_Cradle_Landed.glb" id="1"]
+
+
+[ext_resource type="PackedScene" path="res://assets/garage/Foundry_FrontWorkshop.glb" id="Workshop"]
+
+[ext_resource type="PackedScene" path="res://assets/garage/Foundry_RearLounge.glb" id="Lounge"]
+
+[sub_resource type="BoxShape3D" id="B0"]
+size = Vector3(9.962000, 0.36, 14.4)
+
+[sub_resource type="BoxShape3D" id="B1"]
+size = Vector3(9.820000, 0.28, 3.5)
+
+[sub_resource type="BoxShape3D" id="B2"]
+size = Vector3(10.057500, 0.24, 14.65)
+
+[sub_resource type="BoxShape3D" id="B3"]
+size = Vector3(9.320000, 4.44, 0.28)
+
+[sub_resource type="BoxShape3D" id="B4"]
+size = Vector3(0.300000, 4.6, 14)
+
+[sub_resource type="BoxShape3D" id="B5"]
+size = Vector3(0.3, 4.6, 14)
+
+[sub_resource type="BoxShape3D" id="B6"]
+size = Vector3(9.445000, 1.02, 0.32)
+
+[sub_resource type="BoxShape3D" id="B7"]
+size = Vector3(7.910000, 0.62, 0.23)
+
+[sub_resource type="BoxShape3D" id="B8"]
+size = Vector3(0.750000, 3.84, 0.45)
+
+[sub_resource type="BoxShape3D" id="B9"]
+size = Vector3(0.75, 3.84, 0.45)
+
+[sub_resource type="BoxShape3D" id="LiftR2_8"]
+size = Vector3(0.29, 0.62, 0.43)
+
+[sub_resource type="BoxShape3D" id="LiftR2_7"]
+size = Vector3(0.21, 0.21, 1.43)
+
+[sub_resource type="BoxShape3D" id="LiftR2_6"]
+size = Vector3(0.21, 0.21, 1.43)
+
+[sub_resource type="BoxShape3D" id="LiftR2_5"]
+size = Vector3(0.57, 0.076, 0.58)
+
+[sub_resource type="BoxShape3D" id="LiftR2_4"]
+size = Vector3(0.3, 3.24, 0.36)
+
+[sub_resource type="BoxShape3D" id="LiftR2_3"]
+size = Vector3(0.21, 0.21, 1.43)
+
+[sub_resource type="BoxShape3D" id="LiftR2_2"]
+size = Vector3(0.21, 0.21, 1.43)
+
+[sub_resource type="BoxShape3D" id="LiftR2_1"]
+size = Vector3(0.57, 0.076, 0.58)
+
+[sub_resource type="BoxShape3D" id="LiftR2_0"]
+size = Vector3(0.3, 3.24, 0.36)
+
+[sub_resource type="BoxShape3D" id="Cradle_8"]
+size = Vector3(0.21, 0.28, 2.41)
+
+[sub_resource type="BoxShape3D" id="Cradle_7"]
+size = Vector3(0.198, 0.024, 0.34)
+
+[sub_resource type="BoxShape3D" id="Cradle_6"]
+size = Vector3(0.198, 0.024, 0.34)
+
+[sub_resource type="BoxShape3D" id="Cradle_5"]
+size = Vector3(0.232, 0.079, 2.95)
+
+[sub_resource type="BoxShape3D" id="Cradle_4"]
+size = Vector3(0.21, 0.28, 2.41)
+
+[sub_resource type="BoxShape3D" id="Cradle_3"]
+size = Vector3(0.198, 0.024, 0.34)
+
+[sub_resource type="BoxShape3D" id="Cradle_2"]
+size = Vector3(0.198, 0.024, 0.34)
+
+[sub_resource type="BoxShape3D" id="Cradle_1"]
+size = Vector3(0.232, 0.079, 2.95)
+
+[sub_resource type="BoxShape3D" id="Cradle_0"]
+size = Vector3(1.73, 0.04, 3.08)
+
+[sub_resource type="BoxShape3D" id="Workshop_0"]
+size = Vector3(0.81, 1.04, 2.16)
+
+[sub_resource type="BoxShape3D" id="Workshop_1"]
+size = Vector3(0.33, 1.4, 0.66)
+
+[sub_resource type="BoxShape3D" id="Workshop_2"]
+size = Vector3(0.64, 0.76, 0.55)
+
+[sub_resource type="BoxShape3D" id="Lounge_0"]
+size = Vector3(2.42, 1.02, 1.08)
+
+[sub_resource type="BoxShape3D" id="Lounge_1"]
+size = Vector3(1.26, 0.7, 0.49)
+
+[sub_resource type="BoxShape3D" id="Lounge_2"]
+size = Vector3(0.56, 1.08, 0.62)
+
+[sub_resource type="BoxShape3D" id="Lounge_3"]
+size = Vector3(1.24, 1.9, 0.49)
+
+[sub_resource type="BoxShape3D" id="Lounge_4"]
+size = Vector3(0.47, 0.46, 0.5)
+
+[sub_resource type="BoxShape3D" id="Lounge_5"]
+size = Vector3(0.45, 0.56, 0.55)
+
+[node name="FoundryGarage" type="Node3D"]
+
+[node name="ArchitectureAndLift" parent="." instance=ExtResource("1")]
+
+[node name="ShellCollision" type="StaticBody3D" parent="."]
+
+[node name="WalkInSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 9)
+
+[node name="Slab_0" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.539000, -0.18, 0)
+shape = SubResource("B0")
+
+[node name="Apron_1" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.610000, -0.14, 8.95)
+shape = SubResource("B1")
+
+[node name="Roof_2" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.491250, 4.61, 0)
+shape = SubResource("B2")
+
+[node name="Rear_3" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.610000, 2.22, -7)
+shape = SubResource("B3")
+
+[node name="Left_4" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-5.270000, 2.3, 0)
+shape = SubResource("B4")
+
+[node name="Right_5" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(4.05, 2.3, 0)
+shape = SubResource("B5")
+
+[node name="Lintel_6" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.547500, 4.11, 7.02)
+shape = SubResource("B6")
+
+[node name="Overhead open shutter_7" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.610000, 3.51, 7.12)
+shape = SubResource("B7")
+
+[node name="Pier_8" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-4.920000, 1.92, 7.08)
+shape = SubResource("B8")
+
+[node name="Pier_9" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(3.7, 1.92, 7.08)
+shape = SubResource("B9")
+
+[node name="Column_0" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-2.67, 1.64, -0.65)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("LiftR2_0")
+
+[node name="Base plate_1" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-2.67, 0.038, -0.65)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("LiftR2_1")
+
+[node name="Swing arm_2" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-2.0055, 0.227, -0.15471)
+rotation_degrees = Vector3(0, 55.196, 0)
+shape = SubResource("LiftR2_2")
+
+[node name="Swing arm_3" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-2.0055, 0.227, -1.1453)
+rotation_degrees = Vector3(0, 124.8, 0)
+shape = SubResource("LiftR2_3")
+
+[node name="Column_4" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(2.67, 1.64, -0.65)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("LiftR2_4")
+
+[node name="Base plate_5" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(2.67, 0.038, -0.65)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("LiftR2_5")
+
+[node name="Swing arm_6" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(2.0055, 0.227, -0.15471)
+rotation_degrees = Vector3(0, -55.196, 0)
+shape = SubResource("LiftR2_6")
+
+[node name="Swing arm_7" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(2.0055, 0.227, -1.1453)
+rotation_degrees = Vector3(0, -124.8, 0)
+shape = SubResource("LiftR2_7")
+
+[node name="Pump housing_8" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(2.93, 1.21, -0.67)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("LiftR2_8")
+
+[node name="Cradle base_0" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0, 0.02, -0.46)
+shape = SubResource("Cradle_0")
+
+[node name="Support rail_1" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.63, 0.305, -0.46)
+shape = SubResource("Cradle_1")
+
+[node name="Belly contact pad_2" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.63, 0.348, -1.33)
+shape = SubResource("Cradle_2")
+
+[node name="Belly contact pad_3" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.63, 0.348, 0.41)
+shape = SubResource("Cradle_3")
+
+[node name="Scissor linkage envelope_4" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.63, 0.14, -0.46)
+shape = SubResource("Cradle_4")
+
+[node name="Support rail_5" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0.63, 0.305, -0.46)
+shape = SubResource("Cradle_5")
+
+[node name="Belly contact pad_6" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0.63, 0.348, -1.33)
+shape = SubResource("Cradle_6")
+
+[node name="Belly contact pad_7" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0.63, 0.348, 0.41)
+shape = SubResource("Cradle_7")
+
+[node name="Scissor linkage envelope_8" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0.63, 0.14, -0.46)
+shape = SubResource("Cradle_8")
+
+[node name="FrontWorkshop" parent="." instance=ExtResource("Workshop")]
+
+[node name="Workbench" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(3.48, 0.52, 5.1)
+shape = SubResource("Workshop_0")
+
+[node name="Cylinder pair" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(3.65, 0.7, 3.65)
+shape = SubResource("Workshop_1")
+
+[node name="Welder cart" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(3.52, 0.38, 2.88)
+shape = SubResource("Workshop_2")
+
+[node name="RearLounge" parent="." instance=ExtResource("Lounge")]
+
+[node name="Sofa" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-2.94, 0.51, -6.18)
+rotation_degrees = Vector3(0, 10.313, 0)
+shape = SubResource("Lounge_0")
+
+[node name="Media cabinet" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-0.45, 0.35, -6.35)
+rotation_degrees = Vector3(0, -28.075, 0)
+shape = SubResource("Lounge_1")
+
+[node name="Mini fridge" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(0.69, 0.54, -6.44)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Lounge_2")
+
+[node name="Parts shelving" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(1.96, 0.95, -6.45)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Lounge_3")
+
+[node name="Side table" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-1.43, 0.23, -5.7)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Lounge_4")
+
+[node name="Left wall salvage bins" type="CollisionShape3D" parent="ShellCollision"]
+position = Vector3(-4.86, 0.28, -3.3)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Lounge_5")

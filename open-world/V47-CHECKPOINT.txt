@@ -1,0 +1,5 @@
+Neon Foundry Racing / Exotic Drive v47
+
+Complete Godot 4.7.2 project source. Open project.godot and let Godot import the assets first. This ZIP does not contain an Android signing key. The Android APK is delivered separately.
+
+Includes the v46 Glasswater world and the v47 two-button menu and in-memory Exotic Free Drive.

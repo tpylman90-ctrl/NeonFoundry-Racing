@@ -1,0 +1,5 @@
+Neon Foundry Full Fleet GLB Library, handed off by Tim Pylman.
+First-pass Blender craft and Codex Helix: supplied by the Neon Foundry Racing project.
+Prior Meshy 6 Lite-derived craft were revised in Blender and supplied under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Source meshes retained byte-for-byte; fitted and tuned in the game scene.

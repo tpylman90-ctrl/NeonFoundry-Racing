@@ -1,0 +1,16 @@
+.godot/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+assets/**
+!assets/**/
+!assets/**/*.gd
+!assets/**/*.gdshader
+!assets/**/*.gdshaderinc
+!assets/**/*.uid
+!assets/**/*.import
+!assets/**/*.txt
+!assets/**/*.json
+!assets/**/*.md

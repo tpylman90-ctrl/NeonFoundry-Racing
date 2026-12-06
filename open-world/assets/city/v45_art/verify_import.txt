@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ART_SET PASS metro_roadside 3 meshes
+ART_SET PASS country_roadside 1 meshes
+ART_SET PASS front_bay 1 meshes
+ART_SET PASS front_prism 1 meshes
+ART_SURFACE PASS road (512.0, 512.0) normal (-0.019996, 0.9998, 0.000016)
+ART_SURFACE PASS sidewalk (512.0, 512.0) normal (-0.019996, 0.9998, 0.000016)
+V45_ART_PASS

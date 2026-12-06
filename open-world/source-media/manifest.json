@@ -1,0 +1,76 @@
+{
+  "parts": [
+    {
+      "name": "assets.part-01.bin",
+      "size": 9000000,
+      "sha256": "6bae5eb2f5497db8baf5671dadf16fac7a4a763cdb07a1fb7a3d777e4206a6cd"
+    },
+    {
+      "name": "assets.part-02.bin",
+      "size": 9000000,
+      "sha256": "80438fbbe287048e127726ecde77b050b1cf267d4af680cc5812c96768b92435"
+    },
+    {
+      "name": "assets.part-03.bin",
+      "size": 9000000,
+      "sha256": "ac336d27265762cbefaf9f68e5eb94fd7cedd012a160d5d84084476859c639b6"
+    },
+    {
+      "name": "assets.part-04.bin",
+      "size": 9000000,
+      "sha256": "6f6a1e227d144d964b08af23f8341e066e8d547ca13bc90db6cbe95944a8362e"
+    },
+    {
+      "name": "assets.part-05.bin",
+      "size": 9000000,
+      "sha256": "285da78ad99d80fcb3c7cbea6da740890e90f9ee318b9a57a043f8a8f3c5150f"
+    },
+    {
+      "name": "assets.part-06.bin",
+      "size": 9000000,
+      "sha256": "7aaba1de26d603a54c2b323c734520843e0795d9b7152a07af3930028f1cec55"
+    },
+    {
+      "name": "assets.part-07.bin",
+      "size": 9000000,
+      "sha256": "5c22a525222cba9984ccbea7bbf67a90ca9f0712a5a5b4ca926b8d01ef9c0ea7"
+    },
+    {
+      "name": "assets.part-08.bin",
+      "size": 9000000,
+      "sha256": "34e341e7ebe4a225cc04293c6e354cbf7242105383fc4ffef46484923dae35ed"
+    },
+    {
+      "name": "assets.part-09.bin",
+      "size": 9000000,
+      "sha256": "75ef387f12a75983e36493d8ab7a2a005aa422987d8720631fd3547a5d25b4ba"
+    },
+    {
+      "name": "assets.part-10.bin",
+      "size": 9000000,
+      "sha256": "5adf1fd6be0e4ba89fc47220c845208b34dd8122f0dda03640ea3a5e5d5cadf1"
+    },
+    {
+      "name": "assets.part-11.bin",
+      "size": 9000000,
+      "sha256": "bd39d426179d33ec09c6aeb54b692e7cc8b3d1593dd6087d65ac8c3630a45422"
+    },
+    {
+      "name": "assets.part-12.bin",
+      "size": 9000000,
+      "sha256": "b73f0fdcbf3f40417d02a6437c02e0d6bc14daf4329fdf537de25dea4026090f"
+    },
+    {
+      "name": "assets.part-13.bin",
+      "size": 9000000,
+      "sha256": "979a712913638585032aa96b9ff70bcab82e75317eef2a099c013f6e0167de56"
+    },
+    {
+      "name": "assets.part-14.bin",
+      "size": 4396615,
+      "sha256": "f123108dfc07b920572b8d8b55ed186a6edcc0c6c3e2d3085db3ea621bc75a5a"
+    }
+  ],
+  "zip_sha256": "f52a282f48722e05e61bc9de7c4df79422ed27daa2c71fba4347ab78a746b90f",
+  "files": 373
+}
