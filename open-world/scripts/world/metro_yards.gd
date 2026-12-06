@@ -29,7 +29,7 @@ static func part(parts:Array,a:Vector3,b:Vector3,h:float,w:float,color:Color)->v
     var side:=Vector3.UP.cross(along).normalized()
     B.add(parts,(a+b)*.5,Vector3(w,h,length+.025),color,Basis(side,along.cross(side),along))
 
-static func build(metro:Node3D,host:Node3D,bounds:Rect2,homes:Array,paths:Array,blocked:Array)->Array:
+static func build(metro:Node3D,host:Node3D,bounds:Rect2,homes:Array,paths:Array,blocked:Array,pacer:Node=null)->Array:
     var geo:=[PackedVector3Array(),PackedVector3Array(),PackedInt32Array(),PackedColorArray()]
     var parts:Array=[]
     var yards:Array=[]
@@ -53,6 +53,7 @@ static func build(metro:Node3D,host:Node3D,bounds:Rect2,homes:Array,paths:Array,
         var div:=Vector2i(ceili(lot.size.x/4.),ceili(lot.size.y/4.))
         var size:=lot.size/Vector2(div)
         for iz in div.y:
+            if pacer != null and pacer.due(): await pacer.next_slice
             for ix in div.x:
                 var p:=origin+Vector2(ix,iz)*size
                 if shell.encloses(Rect2(p,size)): continue
@@ -75,6 +76,7 @@ static func build(metro:Node3D,host:Node3D,bounds:Rect2,homes:Array,paths:Array,
             var e:Vector2=corners[(side+1)%4]
             var count:=ceili(q.distance_to(e)/4.25)
             for j in count:
+                if pacer != null and pacer.due(): await pacer.next_slice
                 var a:=q.lerp(e,float(j)/count)
                 var b:=q.lerp(e,float(j+1)/count)
                 var mid:=(a+b)*.5

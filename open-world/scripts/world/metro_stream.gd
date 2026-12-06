@@ -33,6 +33,16 @@ const DEPOT_BOUNDARY := 3328.0
 const DEPOT_X := 1050.0
 const DEPOT_PREFETCH := 115.0
 const DEPOT_STAGES := 7
+const DEPOT_SLICE_US := 3500
+const DEPOT_SLICED_PREFETCH := 155.0
+
+class BuildPacer extends Node:
+	signal next_slice
+	var start_us := 0
+	var done := false
+
+	func due() -> bool:
+		return Time.get_ticks_usec() - start_us >= DEPOT_SLICE_US
 # This experiment changes visibility of decorative layers only, never residency.
 const DETAIL_RANGES := {
 	"Metro planted verges and fixtures": Vector2(305., 24.),
@@ -99,6 +109,8 @@ var last_lead: = Vector2i(10000, 10000)
 var next_keys: Array[Vector2i] = []
 
 var depot_staged := false
+var depot_sliced := false
+var depot_pacer: BuildPacer
 var depot_prepared: Dictionary = {}
 var depot_pending: Dictionary = {}
 var depot_direction := 0
@@ -108,10 +120,11 @@ var depot_stage_max_us := 0
 var depot_attach_max_us := 0
 var depot_phase_peak: Dictionary = {}
 
-func set_depot_staged(enabled: bool) -> void:
-	if depot_staged == enabled: return
+func set_depot_staged(enabled: bool, sliced := false) -> void:
+	if depot_staged == enabled and depot_sliced == (enabled and sliced): return
 	_clear_depot_stage()
 	depot_staged = enabled
+	depot_sliced = enabled and sliced
 	depot_hits = 0
 	depot_stage_count = 0
 	depot_stage_max_us = 0
@@ -119,6 +132,9 @@ func set_depot_staged(enabled: bool) -> void:
 	depot_phase_peak.clear()
 
 func _clear_depot_stage() -> void:
+	if is_instance_valid(depot_pacer):
+		depot_pacer.free()
+		depot_pacer = null
 	if not depot_pending.is_empty():
 		depot_pending.host.free()
 		depot_pending.clear()
@@ -138,7 +154,7 @@ func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
 	if (DEPOT_BOUNDARY - at.y) * direction <= 0.0:
 		if absf(at.y - DEPOT_BOUNDARY) > 10.0 and depot_direction != 0: _clear_depot_stage()
 		return
-	if absf(at.y - DEPOT_BOUNDARY) > DEPOT_PREFETCH: return
+	if absf(at.y - DEPOT_BOUNDARY) > (DEPOT_SLICED_PREFETCH if depot_sliced else DEPOT_PREFETCH): return
 	depot_direction = direction
 	if depot_pending.is_empty():
 		var new_center := _key(Vector2(DEPOT_X, DEPOT_BOUNDARY + direction))
@@ -152,16 +168,35 @@ func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
 			break
 	if depot_pending.is_empty(): return
 	var start := Time.get_ticks_usec()
-	_build_part(depot_pending.host, depot_pending.id, depot_pending, depot_pending.phase)
+	var phase: int = depot_pending.phase
+	if depot_sliced:
+		if depot_pacer == null:
+			depot_pacer = BuildPacer.new()
+			depot_pacer.start_us = start
+			_build_sliced(depot_pending.host, depot_pending.id, depot_pending, depot_pacer)
+		else:
+			depot_pacer.start_us = start
+			depot_pacer.next_slice.emit()
+	else:
+		await _build_part(depot_pending.host, depot_pending.id, depot_pending, phase)
+		depot_pending.phase += 1
 	var elapsed := Time.get_ticks_usec() - start
 	depot_stage_max_us = maxi(depot_stage_max_us, elapsed)
-	var phase: int = depot_pending.phase
 	depot_phase_peak[phase] = maxi(depot_phase_peak.get(phase, 0), elapsed)
 	depot_stage_count += 1
-	depot_pending.phase += 1
-	if depot_pending.phase == DEPOT_STAGES:
+	if (depot_pacer != null and depot_pacer.done) or (not depot_sliced and depot_pending.phase == DEPOT_STAGES):
 		depot_prepared[depot_pending.id] = depot_pending.host
 		depot_pending = {}
+		if depot_pacer != null:
+			depot_pacer.free()
+			depot_pacer = null
+
+func _build_sliced(host: Node3D, k: Vector2i, state: Dictionary, pacer: BuildPacer) -> void:
+	for i in DEPOT_STAGES:
+		state.phase = i
+		if pacer.due(): await pacer.next_slice
+		await _build_part(host, k, state, i, pacer)
+	pacer.done = true
 
 func _key(p: Vector2) -> Vector2i:
 	return Vector2i((p / P.TILE).floor())
@@ -378,9 +413,9 @@ func _land_exists(k: Vector2i) -> bool:
 func _build(host: Node3D, k: Vector2i) -> void:
 	var state := {"plants":{"oak_full":[]},"lanes":[],"fixtures":[]}
 	for step in DEPOT_STAGES:
-		_build_part(host, k, state, step)
+		await _build_part(host, k, state, step)
 
-func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int) -> void:
+func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer: BuildPacer = null) -> void:
 	var bounds := Rect2(Vector2(k) * P.TILE, Vector2.ONE * P.TILE)
 	var plants: Dictionary = state.plants
 	var lanes: Array = state.lanes
@@ -394,12 +429,12 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int) -> voi
 			FORGE_SITES.build(host, bounds, self)
 		1:
 			if P.in_metro(bounds.get_center()):
-				lanes = _plots(host, k, bounds, plants, fixtures)
+				lanes = await _plots(host, k, bounds, plants, fixtures, pacer)
 			state.lanes = lanes
 		2:
 			if parcels.has(k):
-				_roads(host, parcels[k], plants, lanes + destination_lanes + home_approaches, fixtures)
-			ACCESS.mount(host, lanes + arrival_cells.get(k, []), land_source.drive_ground, visual_ground.bind(bounds))
+				await _roads(host, parcels[k], plants, lanes + destination_lanes + home_approaches, fixtures, pacer)
+			await ACCESS.mount_sliced(host, lanes + arrival_cells.get(k, []), land_source.drive_ground, visual_ground.bind(bounds), pacer)
 		3:
 			PARKS.build(host, park_cells.get(k, []), self)
 			LIB_NATURE.park_kit(host, self, bounds)
@@ -651,7 +686,7 @@ func _road_section(host:Node3D,rows:Array,curated:bool)->void:
 			if road != null:
 				road.create_trimesh_collision()
 
-func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: Array) -> void :
+func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: Array, pacer: BuildPacer = null) -> void :
 	_road_mesh(host, rows)
 	var tile: Vector2i = _key(rows[0][0].lerp(rows[0][1], .5))
 	var intersections: Array[Vector2] = []
@@ -661,6 +696,7 @@ func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: 
 			intersections.append(point)
 	var paint: Array = []; var hardware: Array = []
 	for row in rows:
+		if pacer != null and pacer.due(): await pacer.next_slice
 		var a: Vector2 = row[0]
 		var b: Vector2 = row[1]
 		var width: float = row[2]
@@ -691,7 +727,7 @@ func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: 
 					var q: = m + left * width * lane
 					var marking: float = drive_height(q, land_source.ground_y(q)) + 0.12
 					B.add(paint, Vector3(q.x, marking, q.y), Vector3(0.15, 0.015, minf(5.6, length * 0.69)), MARK, basis)
-	var street: = VERGE.add(self, rows, paint, plants, lanes, spots)
+	var street: Array = await VERGE.add(self, rows, paint, plants, lanes, spots, pacer)
 	var geo: Array = street[0]
 	_mesh(host, "Metro sidewalks and shoulders", geo[0], geo[1], geo[2], geo[3], VERGE.surface(), true)
 	var fittings:Array=street[1].filter(func(row:Array)->bool:
@@ -726,7 +762,7 @@ func _safe(p: Vector2, span: Vector2) -> bool:
 			if clearance(q) < frontage or SHORE.distance(q) < 11.0: return false
 	return true
 
-func _roadfront(host:Node3D,k:Vector2i,bounds:Rect2,plants:Dictionary,spots:Array)->Array:
+func _roadfront(host:Node3D,k:Vector2i,bounds:Rect2,plants:Dictionary,spots:Array,pacer:BuildPacer=null)->Array:
 	var protected:Array=[]
 	for id:String in HOME.HOMES:
 		protected.append(HOME.bounds(id))
@@ -744,16 +780,16 @@ func _roadfront(host:Node3D,k:Vector2i,bounds:Rect2,plants:Dictionary,spots:Arra
 	host.set_meta("rural_footprints",footprints)
 	if not homes.is_empty():
 		var all_lanes:=lanes+destination_lanes+home_approaches
-		var yard:=YARDS.build(self,host,bounds,homes,all_lanes,footprints+protected)
+		var yard:Array=await YARDS.build(self,host,bounds,homes,all_lanes,footprints+protected,pacer)
 		_mesh(host,"Neighborhood lawns",yard[0],yard[1],yard[2],yard[3],YARDS.material())
 		host.set_meta("served_homes",homes)
 		PROPS.frontage(spots,homes,footprints,bounds,land_source.drive_ground,clearance,lanes,false,false)
 	return lanes
 
-func _plots(host: Node3D, k: Vector2i, bounds: Rect2, trees: Dictionary, spots: Array = []) -> Array:
+func _plots(host: Node3D, k: Vector2i, bounds: Rect2, trees: Dictionary, spots: Array = [], pacer: BuildPacer = null) -> Array:
 	var district_type:=P.district(bounds.get_center())
 	if district_type not in ["TRINITY CENTER","STOCKYARD FREIGHT","AVIATION COMMONS"]:
-		return _roadfront(host,k,bounds,trees,spots)
+		return await _roadfront(host,k,bounds,trees,spots,pacer)
 	var rng: = RandomNumberGenerator.new()
 	rng.seed = 67231 + k.x * 2347 + k.y * 16597
 	var facades: Array = []; var glass: Array = []; var trim: Array = []; var furniture: Array = []
@@ -770,6 +806,7 @@ func _plots(host: Node3D, k: Vector2i, bounds: Rect2, trees: Dictionary, spots: 
 	var count: = 6 if not downtown else 5
 	for j in count:
 		for i in count:
+			if pacer != null and pacer.due(): await pacer.next_slice
 			var loc: = bounds.position + (Vector2(i + 0.5, j + 0.5) + Vector2(rng.randf_range( - 0.16, 0.16), rng.randf_range( - 0.16, 0.16))) * P.TILE / float(count)
 			var distance: = clearance(loc)
 			if distance > 28.0 and not downtown and rng.randf() > (0.52 if parcels.has(k) else 0.18): continue
@@ -807,6 +844,7 @@ func _plots(host: Node3D, k: Vector2i, bounds: Rect2, trees: Dictionary, spots: 
 	var retained: Array = []
 	footprints = []
 	for index in staged.size():
+		if pacer != null and pacer.due(): await pacer.next_slice
 		var item: Array = staged[index]
 		var loc: Vector2 = item[6]
 
@@ -872,7 +910,7 @@ func _plots(host: Node3D, k: Vector2i, bounds: Rect2, trees: Dictionary, spots: 
 	PROPS.frontage(spots, retained, footprints, bounds, land_source.drive_ground, clearance, lanes, freight, downtown)
 	if residential and not retained.is_empty():
 		var all_paths: = lanes + destination_lanes + home_approaches
-		var yard: = YARDS.build(self, host, bounds, retained, all_paths, reserved)
+		var yard: Array = await YARDS.build(self, host, bounds, retained, all_paths, reserved, pacer)
 		_mesh(host, "Neighborhood lawns", yard[0], yard[1], yard[2], yard[3], YARDS.material())
 		host.set_meta("served_homes", retained)
 	if not lanes.is_empty():

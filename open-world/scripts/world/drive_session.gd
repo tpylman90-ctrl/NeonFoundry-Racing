@@ -80,6 +80,8 @@ var look_button: Button
 var sidewalk_button: Button
 var visibility_button: Button
 var stream_button: Button
+var shadow_button: Button
+var near_shadow_range := false
 var depot_button: Button
 var depot_next_direction := 1
 var depot_last_frame := -1
@@ -273,10 +275,12 @@ func _ready() -> void :
 			spawn = Vector2(metro.DEPOT_X, metro.DEPOT_BOUNDARY - sign_ * 111.0)
 			yaw = PI if sign_ == 1 else 0.0
 			depot_next_direction = -sign_
-			metro.set_depot_staged(lab.staged)
+			metro.set_depot_staged(lab.staged,lab.sliced)
+			near_shadow_range = lab.near_shadow
+			_apply_shadow_range()
 			metro.set_adaptive_detail(lab.adaptive, 0.0, false)
 			if lab.adaptive: visibility_button.text = "Detail: Adaptive"
-			stream_button.text = "Stream: Staged" if lab.staged else "Stream: Stock"
+			_update_depot_stream_button()
 			depot_button.text = "Depot: Face North" if depot_next_direction == 1 else "Depot: Face South"
 		craft.position = Vector3(spawn.x, 0.65 + world.elevation(Vector3(spawn.x, 0, spawn.y)), spawn.y)
 		craft.rotation.y = yaw
@@ -405,7 +409,7 @@ func _set_look(on: bool) -> void :
 	$Sun.rotation_degrees = Vector3(-18, -51, 0) if on else Vector3(-26, -62, 0)
 	$Sun.light_color = Color("#b6c7f8") if on else Color("#ffe2c0")
 	$Sun.light_energy = 0.53 if on else 1.1
-	$Sun.directional_shadow_max_distance = 68.0 if on or daylight_study else 77.0
+	_apply_shadow_range()
 	world.set_realism(daylight_study and not on)
 	if daylight_study and not on:
 		$Sun.rotation_degrees = Vector3(-39, -23, 0)
@@ -438,17 +442,39 @@ func _toggle_detail_ranges() -> void:
 	visibility_button.text = "Detail: Adaptive" if metro.adaptive_detail else "Detail: Stock"
 	_restart_frame_diagnostics()
 
+func _apply_shadow_range() -> void:
+	# Off-camera casters can still shadow something visible. Let the renderer
+	# select them, but limit its distant shadow coverage in this comparison.
+	$Sun.directional_shadow_max_distance = 42.0 if near_shadow_range else (68.0 if dusk_on or daylight_study else 77.0)
+	shadow_button.text = "Shadows: Near" if near_shadow_range else "Shadows: Stock"
+
+func _toggle_shadow_range() -> void:
+	if not exotic_free_drive or not driving: return
+	near_shadow_range = not near_shadow_range
+	_apply_shadow_range()
+	_restart_frame_diagnostics()
+
+func _update_depot_stream_button() -> void:
+	var metro = world.region.metro
+	stream_button.text = "Stream: Sliced" if metro.depot_sliced else ("Stream: Staged" if metro.depot_staged else "Stream: Stock")
+
 func _toggle_depot_stream() -> void:
 	if not exotic_free_drive or not driving: return
 	var metro = world.region.metro
-	metro.set_depot_staged(not metro.depot_staged)
-	stream_button.text = "Stream: Staged" if metro.depot_staged else "Stream: Stock"
+	if metro.depot_sliced:
+		metro.set_depot_staged(false)
+	elif metro.depot_staged:
+		metro.set_depot_staged(true,true)
+	else:
+		metro.set_depot_staged(true)
+	_update_depot_stream_button()
 	_restart_frame_diagnostics()
 
 func _restart_at_depot() -> void:
 	if not exotic_free_drive or not driving: return
 	get_tree().set_meta("nfr_graphics_test", "free_drive_exotic")
-	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged,"adaptive":world.region.metro.adaptive_detail})
+	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged,"adaptive":world.region.metro.adaptive_detail,
+		"sliced":world.region.metro.depot_sliced,"near_shadow":near_shadow_range})
 	get_tree().reload_current_scene()
 
 func _make_craft() -> void :
@@ -547,6 +573,15 @@ func _make_display() -> void :
 	return_button.pressed.connect(_return_to_garage)
 	look_button = _button("Look: Dusk", Vector2(0, 84), Vector2(172, 42))
 	look_button.pressed.connect(_toggle_look)
+	shadow_button = _button("Shadows: Stock", Vector2(0, 121), Vector2(175, 42))
+	shadow_button.offset_left += 182
+	shadow_button.offset_right += 182
+	shadow_button.pressed.connect(_toggle_shadow_range)
+	if exotic_free_drive:
+		look_button.offset_top = 121
+		look_button.offset_bottom = 163
+		message.position.y = 172
+		flight_status.position.y = 200
 	sidewalk_button = _button("City Kit: On", Vector2(2, 301), Vector2(190, 42))
 	sidewalk_button.pressed.connect(_toggle_sidewalk)
 	visibility_button = _button("Detail: Stock", Vector2(2, 301), Vector2(190, 42))
@@ -562,7 +597,7 @@ func _make_display() -> void :
 	depot_button.offset_right -= 600
 	depot_button.pressed.connect(_restart_at_depot)
 	market_status = Label.new()
-	market_status.position = Vector2(24, 131)
+	market_status.position = Vector2(24, 228 if exotic_free_drive else 131)
 	market_status.add_theme_font_size_override("font_size", 17)
 	market_status.add_theme_color_override("font_color", Color("#f4ce9a"))
 	display.add_child(market_status)
@@ -594,6 +629,7 @@ func _make_display() -> void :
 		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		look_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		shadow_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sidewalk_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		visibility_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stream_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -666,6 +702,8 @@ func _input(event: InputEvent) -> void :
 			_toggle_depot_stream()
 		if event.physical_keycode == KEY_K:
 			_restart_at_depot()
+		if event.physical_keycode == KEY_Y:
+			_toggle_shadow_range()
 		if event.physical_keycode == KEY_M and driving:
 			minimap.toggle_region()
 		if event.physical_keycode == KEY_R and driving:
@@ -682,6 +720,8 @@ func _input(event: InputEvent) -> void :
 				_return_to_garage()
 			elif driving and look_button.visible and look_button.get_global_rect().has_point(event.position):
 				_toggle_look()
+			elif shadow_button.visible and shadow_button.get_global_rect().has_point(event.position):
+				_toggle_shadow_range()
 			elif driving and sidewalk_button.visible and sidewalk_button.get_global_rect().has_point(event.position):
 				_toggle_sidewalk()
 			elif visibility_button.visible and visibility_button.get_global_rect().has_point(event.position):
@@ -1135,6 +1175,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	look_button.visible = enabled
 	sidewalk_button.visible = enabled
 	visibility_button.visible = enabled and exotic_free_drive
+	shadow_button.visible = enabled and exotic_free_drive
 	stream_button.visible = enabled and exotic_free_drive
 	depot_button.visible = enabled and exotic_free_drive
 	if not enabled:

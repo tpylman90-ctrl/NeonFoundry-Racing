@@ -105,6 +105,9 @@ static func visual_floor(p:Vector2,area:Rect2,dims:Vector2,ground:Callable)->flo
     return d+(b-d)*(1.-uv.y)+(c-d)*(1.-uv.x)-.105
 
 static func mount(host:Node3D, paths:Array, surface:Callable,terrain:Callable) -> void:
+    mount_sliced(host,paths,surface,terrain)
+
+static func mount_sliced(host:Node3D, paths:Array, surface:Callable,terrain:Callable,pacer:Node=null) -> void:
     if paths.is_empty(): return
     if dirt_material==null:
         dirt_material=StandardMaterial3D.new()
@@ -123,6 +126,7 @@ static func mount(host:Node3D, paths:Array, surface:Callable,terrain:Callable) -
         var line:PackedVector2Array=lane.line
         var base:=v.size()
         for j in line.size():
+            if pacer != null and pacer.due(): await pacer.next_slice
             var heading:=line[maxi(0,j-1)].direction_to(line[mini(j+1,line.size()-1)])
             var side:=Vector2(-heading.y,heading.x)
             for u in WIDTH.size():

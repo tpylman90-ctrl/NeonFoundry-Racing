@@ -57,11 +57,12 @@ static func district_style(district:String,fast:bool)->int:
     if district in ["STOCKYARD FREIGHT","AVIATION COMMONS"]: return 2
     return 3 # natural corridor, gravel only
 
-static func add(metro:Node3D,rows:Array,markings:Array,plants:Dictionary,lanes:Array=[],spots:Array=[])->Array:
+static func add(metro:Node3D,rows:Array,markings:Array,plants:Dictionary,lanes:Array=[],spots:Array=[],pacer:Node=null)->Array:
     var geo:=[PackedVector3Array(),PackedVector3Array(),PackedInt32Array(),PackedColorArray()]
     var items:Array=[]
     var metrics:={"frontage":0,"shoulder":0,"trees":0,"fixtures":0,"crosswalks":0}
     for row in rows:
+        if pacer != null and pacer.due(): await pacer.next_slice
         if row.size()>7 and row[7]=="park": continue
         var a:Vector2=row[0]; var b:Vector2=row[1]; var width:float=row[2]
         var m:=(a+b)*.5
