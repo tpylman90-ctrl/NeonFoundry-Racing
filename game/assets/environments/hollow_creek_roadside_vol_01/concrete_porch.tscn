@@ -1,0 +1,141 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="./concrete_porch.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Step1"]
+size = Vector3(1.04, 0.51, 0.375)
+
+[sub_resource type="BoxShape3D" id="Box_Step2"]
+size = Vector3(1.04, 0.34, 0.375)
+
+[sub_resource type="BoxShape3D" id="Box_Step3"]
+size = Vector3(1.04, 0.17, 0.375)
+
+[sub_resource type="BoxShape3D" id="Box_Landing"]
+size = Vector3(1.84, 0.68, 1.14)
+
+[sub_resource type="BoxShape3D" id="Box_LeftPost0"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_LeftPost1"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_LeftPost2"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_LeftPost3"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_LeftRail0"]
+size = Vector3(0.055, 0.055, 0.841724)
+
+[sub_resource type="BoxShape3D" id="Box_LeftRail1"]
+size = Vector3(0.055, 0.055, 0.481041)
+
+[sub_resource type="BoxShape3D" id="Box_LeftRail2"]
+size = Vector3(0.055, 0.055, 0.7)
+
+[sub_resource type="BoxShape3D" id="Box_RightPost0"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_RightPost1"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_RightPost2"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_RightPost3"]
+size = Vector3(0.06, 0.87, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_RightRail0"]
+size = Vector3(0.055, 0.055, 0.841724)
+
+[sub_resource type="BoxShape3D" id="Box_RightRail1"]
+size = Vector3(0.055, 0.055, 0.481041)
+
+[sub_resource type="BoxShape3D" id="Box_RightRail2"]
+size = Vector3(0.055, 0.055, 0.7)
+
+[node name="concrete_porch" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Step1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.255, 1.3275)
+shape = SubResource("Box_Step1")
+
+[node name="Step2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.17, 1.7025)
+shape = SubResource("Box_Step2")
+
+[node name="Step3" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.085, 2.0775)
+shape = SubResource("Box_Step3")
+
+[node name="Landing" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.34, 0.57)
+shape = SubResource("Box_Landing")
+
+[node name="LeftPost0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 0.605, 2.13)
+shape = SubResource("Box_LeftPost0")
+
+[node name="LeftPost1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 0.945, 1.36)
+shape = SubResource("Box_LeftPost1")
+
+[node name="LeftPost2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 1.115, 0.91)
+shape = SubResource("Box_LeftPost2")
+
+[node name="LeftPost3" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 1.115, 0.21)
+shape = SubResource("Box_LeftPost3")
+
+[node name="LeftRail0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 1.22, 1.745)
+rotation = Vector3(0.415812, 0, 0)
+shape = SubResource("Box_LeftRail0")
+
+[node name="LeftRail1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 1.475, 1.135)
+rotation = Vector3(0.361204, 0, 0)
+shape = SubResource("Box_LeftRail1")
+
+[node name="LeftRail2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.497, 1.56, 0.56)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Box_LeftRail2")
+
+[node name="RightPost0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 0.605, 2.13)
+shape = SubResource("Box_RightPost0")
+
+[node name="RightPost1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 0.945, 1.36)
+shape = SubResource("Box_RightPost1")
+
+[node name="RightPost2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 1.115, 0.91)
+shape = SubResource("Box_RightPost2")
+
+[node name="RightPost3" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 1.115, 0.21)
+shape = SubResource("Box_RightPost3")
+
+[node name="RightRail0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 1.22, 1.745)
+rotation = Vector3(0.415812, 0, 0)
+shape = SubResource("Box_RightRail0")
+
+[node name="RightRail1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 1.475, 1.135)
+rotation = Vector3(0.361204, 0, 0)
+shape = SubResource("Box_RightRail1")
+
+[node name="RightRail2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.497, 1.56, 0.56)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Box_RightRail2")

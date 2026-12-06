@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="./forge_timing_gantry.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_FootingL"]
+size = Vector3(0.8, 0.284, 1.14)
+
+[sub_resource type="BoxShape3D" id="Box_PierL"]
+size = Vector3(0.31, 5.287, 0.855)
+
+[sub_resource type="BoxShape3D" id="Box_FootingR"]
+size = Vector3(0.8, 0.284, 1.14)
+
+[sub_resource type="BoxShape3D" id="Box_PierR"]
+size = Vector3(0.31, 5.287, 0.855)
+
+[sub_resource type="BoxShape3D" id="Box_TimingPodL"]
+size = Vector3(1.13, 0.36, 0.45)
+
+[sub_resource type="BoxShape3D" id="Box_TimingPodR"]
+size = Vector3(1.13, 0.36, 0.45)
+
+[sub_resource type="BoxShape3D" id="Box_Truss"]
+size = Vector3(10.4, 0.99, 0.937)
+
+[node name="forge_timing_gantry" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="FootingL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-4.9, 0.142, 0)
+shape = SubResource("Box_FootingL")
+
+[node name="PierL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-4.9, 2.927, 0)
+shape = SubResource("Box_PierL")
+
+[node name="FootingR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(4.9, 0.142, 0)
+shape = SubResource("Box_FootingR")
+
+[node name="PierR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(4.9, 2.927, 0)
+shape = SubResource("Box_PierR")
+
+[node name="TimingPodL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.875, 5.44, 0.24)
+shape = SubResource("Box_TimingPodL")
+
+[node name="TimingPodR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.875, 5.44, 0.24)
+shape = SubResource("Box_TimingPodR")
+
+[node name="Truss" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 6.124, 0)
+shape = SubResource("Box_Truss")
+
+[node name="PlacementPoints" type="Node3D" parent="."]
+
+[node name="left_pier" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(-4.9, 0, 0)
+
+[node name="right_pier" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(4.9, 0, 0)
+
+[node name="span" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(0, 5.633, 0)
+
+[node name="road_center" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(0, 0, 0)

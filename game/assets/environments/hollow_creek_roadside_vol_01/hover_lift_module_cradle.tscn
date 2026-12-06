@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="./hover_lift_module_cradle.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Frame"]
+size = Vector3(1.7, 0.39, 1.2)
+
+[sub_resource type="BoxShape3D" id="Box_Module"]
+size = Vector3(1.43, 0.58, 0.78)
+
+[node name="hover_lift_module_cradle" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Frame" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.196, 0)
+shape = SubResource("Box_Frame")
+
+[node name="Module" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.669, 0)
+shape = SubResource("Box_Module")

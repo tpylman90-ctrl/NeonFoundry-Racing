@@ -1,0 +1,653 @@
+{
+  "title": "Hollow Creek Roadside Vol. 01",
+  "version": "1.0",
+  "families": 12,
+  "glbs": 13,
+  "axes": "Godot/glTF: +Y up, +Z front, +X across. Dimensions are X width, Y height, Z depth.",
+  "materials": "One opaque PBR atlas per GLB. Shared procedural finish library; embedded base color, normal and packed occlusion/roughness/metallic.",
+  "license": "CC0-1.0",
+  "blender_version": "4.3.2",
+  "assets": [
+    {
+      "filename": "mailbox_cluster.glb",
+      "scene": "mailbox_cluster.tscn",
+      "label": "Weathered mailbox cluster",
+      "group": "Hollow Creek Trailer Park",
+      "dimensions_m_x_y_z": [
+        1.94,
+        1.2016,
+        0.569
+      ],
+      "bounds_min_m": [
+        -0.97,
+        0,
+        -0.276
+      ],
+      "bounds_max_m": [
+        0.97,
+        1.20159,
+        0.293
+      ],
+      "triangles": 1600,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "Four Rural Mailboxes"
+      ],
+      "collision_shapes": 3,
+      "surface_finishes": [
+        "cream",
+        "darksteel",
+        "galv",
+        "lot_1",
+        "lot_2",
+        "lot_3",
+        "lot_4",
+        "red",
+        "sage",
+        "steel",
+        "teal",
+        "wood",
+        "woodgray"
+      ],
+      "placement": "Ground origin under the rack. Face +Z toward the mail route. The 01\u201304 doors are baked and fixed.",
+      "road_width_or_opening": null,
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "utility_pedestal.glb",
+      "scene": "utility_pedestal.tscn",
+      "label": "Utility service pedestal",
+      "group": "Hollow Creek Trailer Park",
+      "dimensions_m_x_y_z": [
+        0.52,
+        0.9525,
+        0.44
+      ],
+      "bounds_min_m": [
+        -0.26,
+        0,
+        -0.22
+      ],
+      "bounds_max_m": [
+        0.26,
+        0.9525,
+        0.22
+      ],
+      "triangles": 780,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "Weathered Service Pedestal"
+      ],
+      "collision_shapes": 1,
+      "surface_finishes": [
+        "black",
+        "concrete",
+        "cream",
+        "darksteel",
+        "galv",
+        "grime",
+        "rust",
+        "sage",
+        "utility"
+      ],
+      "placement": "Ground origin at the concrete pad. Face +Z out from the lot. Closed 120/240 V service enclosure.",
+      "road_width_or_opening": null,
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "concrete_porch.glb",
+      "scene": "concrete_porch.tscn",
+      "label": "Concrete porch and steps",
+      "group": "Hollow Creek Trailer Park",
+      "dimensions_m_x_y_z": [
+        1.854,
+        1.5819,
+        2.2815
+      ],
+      "bounds_min_m": [
+        -0.927,
+        0,
+        -0.003
+      ],
+      "bounds_max_m": [
+        0.927,
+        1.58187,
+        2.2785
+      ],
+      "triangles": 2704,
+      "material_slots": 1,
+      "atlas_px": [
+        256,
+        256
+      ],
+      "meshes": [
+        "Cast Steps and Galvanized Handrails"
+      ],
+      "collision_shapes": 18,
+      "surface_finishes": [
+        "concrete",
+        "darksteel",
+        "galv",
+        "grime"
+      ],
+      "placement": "Ground origin at the midpoint of the rear edge. Front projects 2.28 m in +Z. Landing surface is 0.68 m above grade.",
+      "road_width_or_opening": "Stairs 1.04 m wide. Landing 1.84 m wide \u00d7 1.14 m deep. Four 0.17 m rises.",
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "park_entrance_sign.glb",
+      "scene": "park_entrance_sign.tscn",
+      "label": "Hollow Creek entrance sign",
+      "group": "Hollow Creek Trailer Park",
+      "dimensions_m_x_y_z": [
+        3.02,
+        2.229,
+        0.3157
+      ],
+      "bounds_min_m": [
+        -1.51,
+        0,
+        -0.175
+      ],
+      "bounds_max_m": [
+        1.51,
+        2.229,
+        0.14067
+      ],
+      "triangles": 736,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        256
+      ],
+      "meshes": [
+        "Timber Posts and Painted Entrance Board"
+      ],
+      "collision_shapes": 3,
+      "surface_finishes": [
+        "concrete",
+        "darksteel",
+        "galv",
+        "park_sign",
+        "rust",
+        "sage",
+        "wood",
+        "woodgray"
+      ],
+      "placement": "Ground origin centered between posts. Face +Z toward arriving traffic. Set on the verge beside the 11.5 m Hollow Creek Lane.",
+      "road_width_or_opening": "Freestanding roadside sign. 2.48 m between post centers. No road-spanning opening.",
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "culvert_headwall.glb",
+      "scene": "culvert_headwall.tscn",
+      "label": "Culvert headwall",
+      "group": "Country Roads",
+      "dimensions_m_x_y_z": [
+        3.02,
+        1.471,
+        1.9
+      ],
+      "bounds_min_m": [
+        -1.51,
+        0,
+        -1.31
+      ],
+      "bounds_max_m": [
+        1.51,
+        1.471,
+        0.59
+      ],
+      "triangles": 3640,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        256
+      ],
+      "meshes": [
+        "Precast Headwall and Corrugated Bore"
+      ],
+      "collision_shapes": 10,
+      "surface_finishes": [
+        "concrete",
+        "culvert",
+        "darksteel",
+        "galv",
+        "grime",
+        "rust",
+        "steel"
+      ],
+      "placement": "Ground origin at the headwall face. Inlet points +Z, ditch lies forward, pipe extends behind into the bank.",
+      "road_width_or_opening": "1.11 m clear corrugated bore. 1.66 m headwall width between wing roots. Face height 1.47 m.",
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "guardrail_terminal.glb",
+      "scene": "guardrail_terminal.tscn",
+      "label": "Rural guardrail terminal",
+      "group": "Country Roads",
+      "dimensions_m_x_y_z": [
+        2.8145,
+        0.845,
+        0.602
+      ],
+      "bounds_min_m": [
+        -2.8145,
+        0,
+        -0.512
+      ],
+      "bounds_max_m": [
+        0,
+        0.845,
+        0.09
+      ],
+      "triangles": 1276,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        256
+      ],
+      "meshes": [
+        "Flared W-Beam and Energy Absorbing Terminal"
+      ],
+      "collision_shapes": 5,
+      "surface_finishes": [
+        "darksteel",
+        "galv",
+        "gold",
+        "hazard",
+        "rubber",
+        "steel",
+        "white",
+        "woodgray"
+      ],
+      "placement": "Bolt/join origin at the rail seam. Terminal extends toward \u2212X. The repeatable section starts at this same origin and continues toward +X. Traffic side +Z.",
+      "road_width_or_opening": "Verge hardware for a 7.5 m example two-lane road bed. Place face at least 0.6 m back from the paved edge. Seam at X=0, Y=0, Z=0.",
+      "placement_points_m": {
+        "rail_seam": [
+          0,
+          0,
+          0
+        ]
+      },
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "guardrail_section.glb",
+      "scene": "guardrail_section.tscn",
+      "label": "Repeatable W-beam guardrail",
+      "group": "Country Roads",
+      "dimensions_m_x_y_z": [
+        3.81,
+        0.84,
+        0.332
+      ],
+      "bounds_min_m": [
+        0,
+        0,
+        -0.23
+      ],
+      "bounds_max_m": [
+        3.81,
+        0.84,
+        0.102
+      ],
+      "triangles": 1012,
+      "material_slots": 1,
+      "atlas_px": [
+        256,
+        256
+      ],
+      "meshes": [
+        "W-Beam Guardrail and Offset Blocks"
+      ],
+      "collision_shapes": 3,
+      "surface_finishes": [
+        "amber",
+        "darksteel",
+        "galv",
+        "woodgray"
+      ],
+      "placement": "Ground origin at the start seam. Copy in +X at 3.81 m intervals. Traffic side +Z. Rotate whole runs on curves, adjusting joins to match.",
+      "road_width_or_opening": "3.81 m module length. W-beam face spans 0.51\u20130.84 m above installed grade. Near-side offset follows the terminal.",
+      "placement_points_m": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          3.81,
+          0,
+          0
+        ]
+      },
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "driveway_marker_pair.glb",
+      "scene": "driveway_marker_pair.tscn",
+      "label": "Gravel driveway marker pair",
+      "group": "Country Roads",
+      "dimensions_m_x_y_z": [
+        3.767,
+        0.937,
+        0.104
+      ],
+      "bounds_min_m": [
+        -1.8835,
+        0,
+        -0.052
+      ],
+      "bounds_max_m": [
+        1.8835,
+        0.937,
+        0.052
+      ],
+      "triangles": 1000,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        256
+      ],
+      "meshes": [
+        "Left Marker",
+        "Right Marker"
+      ],
+      "collision_shapes": 2,
+      "surface_finishes": [
+        "amber",
+        "darksteel",
+        "galv",
+        "grime",
+        "white",
+        "woodgray"
+      ],
+      "placement": "Center pivot on the driveway centerline at grade. Reflectors face approaching traffic (+Z) and departures. Marker nodes can be repositioned individually.",
+      "road_width_or_opening": "3.60 m clear between post faces. Centers \u00b11.836 m from the driveway centerline.",
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "salvage_parts_pallet.glb",
+      "scene": "salvage_parts_pallet.tscn",
+      "label": "Salvage parts pallet",
+      "group": "Starter Salvage Garage",
+      "dimensions_m_x_y_z": [
+        1.22,
+        0.6801,
+        1.0345
+      ],
+      "bounds_min_m": [
+        -0.61,
+        0,
+        -0.5195
+      ],
+      "bounds_max_m": [
+        0.61,
+        0.68014,
+        0.515
+      ],
+      "triangles": 3464,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "Fork Pallet and Strapped Return Cores"
+      ],
+      "collision_shapes": 3,
+      "surface_finishes": [
+        "darksteel",
+        "galv",
+        "gold",
+        "rust",
+        "salvage",
+        "steel",
+        "teal",
+        "wood",
+        "woodgray"
+      ],
+      "placement": "Centered ground pivot. Long fork openings face +Z and \u2212Z. Fits a 1.22 \u00d7 1.03 m staging footprint.",
+      "road_width_or_opening": null,
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "rolling_tool_chest.glb",
+      "scene": "rolling_tool_chest.tscn",
+      "label": "Rolling tool chest",
+      "group": "Starter Salvage Garage",
+      "dimensions_m_x_y_z": [
+        1.22,
+        0.979,
+        0.6145
+      ],
+      "bounds_min_m": [
+        -0.536,
+        0,
+        -0.277
+      ],
+      "bounds_max_m": [
+        0.684,
+        0.979,
+        0.3375
+      ],
+      "triangles": 3068,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        256
+      ],
+      "meshes": [
+        "Worn Mechanics Chest with Castors"
+      ],
+      "collision_shapes": 2,
+      "surface_finishes": [
+        "black",
+        "darksteel",
+        "drawer",
+        "galv",
+        "red",
+        "rubber",
+        "steel"
+      ],
+      "placement": "Ground pivot between caster pairs. Drawers and push handle face +Z and +X respectively. Use as a closed prop.",
+      "road_width_or_opening": null,
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "hover_lift_module_cradle.glb",
+      "scene": "hover_lift_module_cradle.tscn",
+      "label": "Drained lift-module cradle",
+      "group": "Starter Salvage Garage",
+      "dimensions_m_x_y_z": [
+        1.7805,
+        0.9821,
+        1.208
+      ],
+      "bounds_min_m": [
+        -0.879,
+        0,
+        -0.6005
+      ],
+      "bounds_max_m": [
+        0.9015,
+        0.98207,
+        0.6075
+      ],
+      "triangles": 3992,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "Cradle Frame",
+        "LiftModule"
+      ],
+      "collision_shapes": 2,
+      "surface_finishes": [
+        "black",
+        "cream",
+        "darksteel",
+        "drained",
+        "galv",
+        "gold",
+        "grime",
+        "hazard",
+        "rubber",
+        "rust",
+        "steel"
+      ],
+      "placement": "Ground pivot centered under the service stand. Supports one removed FORGE 07 lift unit. Remove the LiftModule node to dress an empty cradle.",
+      "road_width_or_opening": "Cradle clear seating span approx. 1.23 \u00d7 0.76 m. This is a bench stand for a removed module.",
+      "placement_points_m": {},
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "forge_loading_dock_shelter.glb",
+      "scene": "forge_loading_dock_shelter.tscn",
+      "label": "FORGE loading-dock shelter",
+      "group": "FORGE Factory and Proving Grounds",
+      "dimensions_m_x_y_z": [
+        4.667,
+        4.6495,
+        1.9996
+      ],
+      "bounds_min_m": [
+        -2.3335,
+        0,
+        -0.12
+      ],
+      "bounds_max_m": [
+        2.3335,
+        4.6495,
+        1.87965
+      ],
+      "triangles": 3776,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "Dock Canopy, Curtain and Steel Portal"
+      ],
+      "collision_shapes": 6,
+      "surface_finishes": [
+        "black",
+        "concrete",
+        "darksteel",
+        "dock_sign",
+        "galv",
+        "gold",
+        "hazard",
+        "light",
+        "rubber",
+        "steel",
+        "teal"
+      ],
+      "placement": "Ground origin at the center of the rear mounting line. Set the rear frame against the warehouse face. Trucks approach from +Z.",
+      "road_width_or_opening": "3.13 m minimum clear at dock bumpers \u00d7 3.72 m below the curtain. Lowest under-canopy light at 4.09 m.",
+      "placement_points_m": {
+        "wall": [
+          0,
+          0,
+          0
+        ]
+      },
+      "license": "CC0-1.0"
+    },
+    {
+      "filename": "forge_timing_gantry.glb",
+      "scene": "forge_timing_gantry.tscn",
+      "label": "FORGE two-lane timing gantry",
+      "group": "FORGE Factory and Proving Grounds",
+      "dimensions_m_x_y_z": [
+        10.6,
+        6.628,
+        1.166
+      ],
+      "bounds_min_m": [
+        -5.3,
+        0,
+        -0.57
+      ],
+      "bounds_max_m": [
+        5.3,
+        6.628,
+        0.596
+      ],
+      "triangles": 7292,
+      "material_slots": 1,
+      "atlas_px": [
+        512,
+        512
+      ],
+      "meshes": [
+        "LeftPier",
+        "RightPier",
+        "TimingSpan"
+      ],
+      "collision_shapes": 7,
+      "surface_finishes": [
+        "amber",
+        "black",
+        "concrete",
+        "darksteel",
+        "display",
+        "galv",
+        "gold",
+        "hazard",
+        "optic",
+        "rust",
+        "sage",
+        "steel",
+        "teal",
+        "timing_control",
+        "timing_sign"
+      ],
+      "placement": "Origin on road centerline directly under the truss. Drivers approach from +Z. The span and each pier are separate meshes with their own assembly pivots.",
+      "road_width_or_opening": "7.50 m two-lane road (2 \u00d7 3.75 m); 9.00 m minimum clear between footing edges; 5.25 m minimum under suspended lane equipment.",
+      "placement_points_m": {
+        "left_pier": [
+          -4.9,
+          0,
+          0
+        ],
+        "right_pier": [
+          4.9,
+          0,
+          0
+        ],
+        "span": [
+          0,
+          5.633,
+          0
+        ],
+        "road_center": [
+          0,
+          0,
+          0
+        ]
+      },
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="./forge_loading_dock_shelter.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_PortalL"]
+size = Vector3(0.46, 4.174, 0.4)
+
+[sub_resource type="BoxShape3D" id="Box_CurtainL"]
+size = Vector3(0.32, 3.62, 0.28)
+
+[sub_resource type="BoxShape3D" id="Box_PortalR"]
+size = Vector3(0.46, 4.174, 0.4)
+
+[sub_resource type="BoxShape3D" id="Box_CurtainR"]
+size = Vector3(0.32, 3.62, 0.28)
+
+[sub_resource type="BoxShape3D" id="Box_TopCurtain"]
+size = Vector3(3.79, 0.44, 0.47)
+
+[sub_resource type="BoxShape3D" id="Box_Canopy"]
+size = Vector3(4.65, 0.22, 1.85)
+
+[node name="forge_loading_dock_shelter" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="PortalL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.96, 2.087, 0.1)
+shape = SubResource("Box_PortalL")
+
+[node name="CurtainL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.727, 1.99, 0.407)
+shape = SubResource("Box_CurtainL")
+
+[node name="PortalR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.96, 2.087, 0.1)
+shape = SubResource("Box_PortalR")
+
+[node name="CurtainR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.727, 1.99, 0.407)
+shape = SubResource("Box_CurtainR")
+
+[node name="TopCurtain" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 3.94, 0.36)
+shape = SubResource("Box_TopCurtain")
+
+[node name="Canopy" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 4.401, 0.91)
+shape = SubResource("Box_Canopy")
+
+[node name="PlacementPoints" type="Node3D" parent="."]
+
+[node name="wall" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(0, 0, 0)

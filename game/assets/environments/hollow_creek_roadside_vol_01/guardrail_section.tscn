@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="./guardrail_section.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Beam0"]
+size = Vector3(3.81, 0.345, 0.15)
+
+[sub_resource type="BoxShape3D" id="Box_Post0"]
+size = Vector3(0.17, 0.82, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_Post1"]
+size = Vector3(0.17, 0.82, 0.19)
+
+[node name="guardrail_section" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Beam0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.905, 0.669, 0.043)
+rotation = Vector3(0, 0, 0)
+shape = SubResource("Box_Beam0")
+
+[node name="Post0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.9525, 0.41, -0.145)
+shape = SubResource("Box_Post0")
+
+[node name="Post1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.8575, 0.41, -0.145)
+shape = SubResource("Box_Post1")
+
+[node name="PlacementPoints" type="Node3D" parent="."]
+
+[node name="start" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(0, 0, 0)
+
+[node name="end" type="Marker3D" parent="PlacementPoints"]
+position = Vector3(3.81, 0, 0)

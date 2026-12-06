@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="./culvert_headwall.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_JambL"]
+size = Vector3(0.23, 1.35, 0.39)
+
+[sub_resource type="BoxShape3D" id="Box_JambR"]
+size = Vector3(0.23, 1.35, 0.39)
+
+[sub_resource type="BoxShape3D" id="Box_Lintel"]
+size = Vector3(1.65, 0.186, 0.37)
+
+[sub_resource type="BoxShape3D" id="Box_Apron"]
+size = Vector3(1.72, 0.082, 0.36)
+
+[sub_resource type="BoxShape3D" id="Box_WingL_0"]
+size = Vector3(0.32, 1.04, 0.265)
+
+[sub_resource type="BoxShape3D" id="Box_WingL_1"]
+size = Vector3(0.32, 0.75, 0.265)
+
+[sub_resource type="BoxShape3D" id="Box_WingL_2"]
+size = Vector3(0.32, 0.46, 0.265)
+
+[sub_resource type="BoxShape3D" id="Box_WingR_0"]
+size = Vector3(0.32, 1.04, 0.265)
+
+[sub_resource type="BoxShape3D" id="Box_WingR_1"]
+size = Vector3(0.32, 0.75, 0.265)
+
+[sub_resource type="BoxShape3D" id="Box_WingR_2"]
+size = Vector3(0.32, 0.46, 0.265)
+
+[node name="culvert_headwall" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="JambL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.72, 0.675, -0.174)
+shape = SubResource("Box_JambL")
+
+[node name="JambR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.72, 0.675, -0.174)
+shape = SubResource("Box_JambR")
+
+[node name="Lintel" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.373, -0.18)
+shape = SubResource("Box_Lintel")
+
+[node name="Apron" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.041, 0.16)
+shape = SubResource("Box_Apron")
+
+[node name="WingL_0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.9, 0.52, -0.095)
+shape = SubResource("Box_WingL_0")
+
+[node name="WingL_1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.085, 0.375, 0.15)
+shape = SubResource("Box_WingL_1")
+
+[node name="WingL_2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.27, 0.23, 0.395)
+shape = SubResource("Box_WingL_2")
+
+[node name="WingR_0" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.9, 0.52, -0.095)
+shape = SubResource("Box_WingR_0")
+
+[node name="WingR_1" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.085, 0.375, 0.15)
+shape = SubResource("Box_WingR_1")
+
+[node name="WingR_2" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.27, 0.23, 0.395)
+shape = SubResource("Box_WingR_2")

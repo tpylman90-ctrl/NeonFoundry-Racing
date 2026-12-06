@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="./driveway_marker_pair.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_LeftMarker"]
+size = Vector3(0.088, 0.934, 0.078)
+
+[sub_resource type="BoxShape3D" id="Box_RightMarker"]
+size = Vector3(0.088, 0.934, 0.078)
+
+[node name="driveway_marker_pair" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="LeftMarker" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.836, 0.467, 0)
+shape = SubResource("Box_LeftMarker")
+
+[node name="RightMarker" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.836, 0.467, 0)
+shape = SubResource("Box_RightMarker")

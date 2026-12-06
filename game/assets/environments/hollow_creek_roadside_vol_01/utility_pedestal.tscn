@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="./utility_pedestal.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Pedestal"]
+size = Vector3(0.33, 0.938, 0.29)
+
+[node name="utility_pedestal" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Pedestal" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.469, 0)
+shape = SubResource("Box_Pedestal")
