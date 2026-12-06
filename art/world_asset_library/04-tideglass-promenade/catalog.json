@@ -1,0 +1,978 @@
+{
+  "title": "Tideglass Promenade | Batch 04",
+  "designs": 28,
+  "asset_count": 38,
+  "distance_count": 10,
+  "assets": [
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_tideglass_hotel",
+      "name": "Tideglass Hotel",
+      "role": "hero exterior",
+      "usage": "Rounded bookend hotel and roof beacon. Face the front avenue; no interior.",
+      "file": "models/deco_tideglass_hotel.glb",
+      "triangles": 4778,
+      "vertices": 9106,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        16.0862,
+        11.9805,
+        12.4342
+      ],
+      "center_shift_m": [
+        0.0,
+        5.9902,
+        0.0
+      ],
+      "sha256": "aec2c53d56042c09ab2353424bec34427e253c2fd58dc2a2dc8ef87834619dfa",
+      "bytes": 321824
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_halcyon_picture_palace",
+      "name": "Halcyon Picture Palace",
+      "role": "hero exterior",
+      "usage": "Art Deco cinema marquee and opaque poster bays. Street-facing front.",
+      "file": "models/deco_halcyon_picture_palace.glb",
+      "triangles": 2584,
+      "vertices": 5030,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        13.65,
+        7.6555,
+        11.42
+      ],
+      "center_shift_m": [
+        0.0,
+        3.8278,
+        0.0
+      ],
+      "sha256": "bb6454dfb48f6ffab76e80ba28d4d6c40cde08fbe71ada1eb976c6ab1870f7ca",
+      "bytes": 178236
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_marisol_residences",
+      "name": "Marisol Residences",
+      "role": "hero exterior",
+      "usage": "Setback apartment massing, sunshade balconies and roof deck.",
+      "file": "models/deco_marisol_residences.glb",
+      "triangles": 5898,
+      "vertices": 11012,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        14.5862,
+        12.8105,
+        11.53
+      ],
+      "center_shift_m": [
+        0.0,
+        6.4053,
+        0.0
+      ],
+      "sha256": "03fcdaeac1639cc2f2f50f7f1171a4c991b7b279d4c5df0a79b72109f6fe6b7e",
+      "bytes": 389408
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_south_landing_exchange",
+      "name": "South Landing Ferry Exchange",
+      "role": "hero exterior",
+      "usage": "Civic landmark with central clock and two low arcade wings.",
+      "file": "models/deco_south_landing_exchange.glb",
+      "triangles": 3038,
+      "vertices": 5818,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        17.05,
+        6.9405,
+        9.479
+      ],
+      "center_shift_m": [
+        0.0,
+        3.4703,
+        0.0
+      ],
+      "sha256": "18c8942163513323ecb923a3d478f274abd6ab1627f738a64c852abd23a907e3",
+      "bytes": 206180
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_seafoam_baths",
+      "name": "Seafoam Public Baths",
+      "role": "building exterior",
+      "usage": "Tile-front community pool gatehouse. Enclosed doors and opaque clerestory.",
+      "file": "models/deco_seafoam_baths.glb",
+      "triangles": 1674,
+      "vertices": 2866,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        11.6,
+        4.4905,
+        8.1885
+      ],
+      "center_shift_m": [
+        0.0,
+        2.2452,
+        -0.0
+      ],
+      "sha256": "09f0a08cb5be5734f314c67e9ca4761fdb816ee7162acc205f87b16f60527e29",
+      "bytes": 103516
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_promenade_parking_arcade",
+      "name": "Promenade Parking Arcade",
+      "role": "building exterior",
+      "usage": "Two levels with open-looking shadow bands. No parking interior or collision.",
+      "file": "models/deco_promenade_parking_arcade.glb",
+      "triangles": 4246,
+      "vertices": 7154,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        14.4,
+        5.52,
+        10.697
+      ],
+      "center_shift_m": [
+        0.0,
+        2.76,
+        -0.0
+      ],
+      "sha256": "5cf1039349202c56469130700a8b930dec97377980655e9aa59b2e42052e914d",
+      "bytes": 256180
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_palm_corner_charge",
+      "name": "Palm Corner Charging Station",
+      "role": "building exterior",
+      "usage": "Distinct streamlined forecourt canopy. Fictional charge fixtures, not gameplay.",
+      "file": "models/deco_palm_corner_charge.glb",
+      "triangles": 2554,
+      "vertices": 4654,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        10.68,
+        4.3125,
+        8.32
+      ],
+      "center_shift_m": [
+        0.0,
+        2.1562,
+        0.0
+      ],
+      "sha256": "ec48e221768403cc763dd309d3e21f99b3e4fd7cc4f435de7c935fe768527981",
+      "bytes": 166012
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_corner_outboard_customs",
+      "name": "Outboard Customs Garage",
+      "role": "building exterior",
+      "usage": "Fictional hover customization facade and roof vents, not connected to shop logic.",
+      "file": "models/deco_corner_outboard_customs.glb",
+      "triangles": 2464,
+      "vertices": 4834,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        12.1,
+        4.75,
+        7.128
+      ],
+      "center_shift_m": [
+        0.0,
+        2.375,
+        0.0
+      ],
+      "sha256": "9f05299548f633fb3fbfa4c19f65709660f5f64ec075abf0589b63d7c195a52e",
+      "bytes": 171232
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_low_resolve_records",
+      "name": "Low Resolve Coffee & Records",
+      "role": "building exterior",
+      "usage": "Warm one-story walk-up next to larger hotels.",
+      "file": "models/deco_low_resolve_records.glb",
+      "triangles": 1642,
+      "vertices": 3218,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.8081,
+        4.5905,
+        7.148
+      ],
+      "center_shift_m": [
+        -0.0,
+        2.2953,
+        -0.0
+      ],
+      "sha256": "6baaae8500788298f111b5cb8d72c944efe281deb943505618229e755c057ad9",
+      "bytes": 114600
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_vesper_arcade",
+      "name": "Vesper Arcade",
+      "role": "building exterior",
+      "usage": "Inset dark glazing, coral fins, and distinct night sign. No interior.",
+      "file": "models/deco_vesper_arcade.glb",
+      "triangles": 1874,
+      "vertices": 3362,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        8.89,
+        5.1405,
+        7.8865
+      ],
+      "center_shift_m": [
+        0.0,
+        2.5703,
+        0.0
+      ],
+      "sha256": "fdfce2754818e4f60bc61fe82c499383c002be6c1bb3d4519a341f9d7f084368",
+      "bytes": 120580
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_palm_walk_visitors",
+      "name": "Palm Walk Visitor Center",
+      "role": "building exterior",
+      "usage": "Lighter civic storefront with shaded side deck.",
+      "file": "models/deco_palm_walk_visitors.glb",
+      "triangles": 2706,
+      "vertices": 4700,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        8.705,
+        4.0005,
+        6.7765
+      ],
+      "center_shift_m": [
+        0.0,
+        2.0003,
+        0.0
+      ],
+      "sha256": "af28750c70aaca1da682bfe2655a7a4ffa97d708e0f25ecb9b3ff2f29427d42f",
+      "bytes": 168408
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_corner_balcony_module",
+      "name": "Corner Balcony & Ribbon Window",
+      "role": "facade insert",
+      "usage": "Opaque glazing, corner radius and sun band. Mount on a matching shell.",
+      "file": "models/deco_corner_balcony_module.glb",
+      "triangles": 724,
+      "vertices": 1238,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        4.61,
+        2.98,
+        1.4975
+      ],
+      "center_shift_m": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "sha256": "cf022a76d0459d8f26e1e116ea18e63f0e7fc29abd5267e8f79f1c1398b224ee",
+      "bytes": 45736
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_promenade_double_shop_bay",
+      "name": "Split-Reveal Shop Bay",
+      "role": "facade insert",
+      "usage": "Independent inset doors and display windows; place in a plain shell.",
+      "file": "models/deco_promenade_double_shop_bay.glb",
+      "triangles": 814,
+      "vertices": 1470,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.05,
+        3.44,
+        1.3685
+      ],
+      "center_shift_m": [
+        0.0,
+        1.72,
+        0.0
+      ],
+      "sha256": "e1d7c3af20e30123eac9eabadd0b8ead5e1499081c947cd434fa953fbd0f1896",
+      "bytes": 53696
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_tideglass_market_canopy",
+      "name": "Tideglass Night Market Canopy",
+      "role": "structure",
+      "usage": "Open-air counter bays. Off-road placement with clear walking aisles.",
+      "file": "models/deco_tideglass_market_canopy.glb",
+      "triangles": 3312,
+      "vertices": 5274,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.66,
+        3.3675,
+        4.2317
+      ],
+      "center_shift_m": [
+        0.0,
+        1.6838,
+        0.0
+      ],
+      "sha256": "f3369ffa7ed096641f10d82f3205ee6c8fb619c0d530aaa72926d94f15cb52fe",
+      "bytes": 190424
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_quay_lifeguard_kiosk",
+      "name": "Quay Lifeguard Kiosk",
+      "role": "structure",
+      "usage": "Small elevated shore kiosk and viewing deck.",
+      "file": "models/deco_quay_lifeguard_kiosk.glb",
+      "triangles": 2026,
+      "vertices": 3192,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        4.38,
+        3.425,
+        4.5075
+      ],
+      "center_shift_m": [
+        0.0,
+        1.7125,
+        0.0
+      ],
+      "sha256": "6a1d9a2329a1d6d0421376d4634e61372fcaafa704b2ef4e3bc34199f22bc85b",
+      "bytes": 116068
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_promenade_laundry_court",
+      "name": "Palmsider Service Court",
+      "role": "building exterior",
+      "usage": "Service frontage with vent and overhead doors, read from alley.",
+      "file": "models/deco_promenade_laundry_court.glb",
+      "triangles": 1500,
+      "vertices": 3026,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.27,
+        4.21,
+        5.4745
+      ],
+      "center_shift_m": [
+        0.0,
+        2.105,
+        -0.0
+      ],
+      "sha256": "92630b169c213bd22741da4889dde7fa87df50448c3075ffab016c6738369985",
+      "bytes": 107604
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_street_palm_double",
+      "name": "Paired Leaning Palms",
+      "role": "prop",
+      "usage": "Two individually shaped palms in a shared planter. One opaque surface.",
+      "file": "models/deco_street_palm_double.glb",
+      "triangles": 1334,
+      "vertices": 2466,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        6.3562,
+        7.1868,
+        5.4905
+      ],
+      "center_shift_m": [
+        0.0,
+        3.5934,
+        0.0
+      ],
+      "sha256": "663eee162d5e2d93af5f2b82a9c13e3822a3b9f379ce4009c85ad140ae3e9cc9",
+      "bytes": 88544
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_street_palm_single",
+      "name": "Tall Street Palm",
+      "role": "prop",
+      "usage": "Single uneven crown, ground-level origin for sidewalk or park.",
+      "file": "models/deco_street_palm_single.glb",
+      "triangles": 608,
+      "vertices": 1142,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        5.8453,
+        7.3624,
+        5.5042
+      ],
+      "center_shift_m": [
+        0.0,
+        3.6812,
+        0.0
+      ],
+      "sha256": "ccb63efd5813896758109408f778a9faa5ac84235383b3d9395328915336ec99",
+      "bytes": 41820
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_neon_street_pylon",
+      "name": "Two-Sided Promenade Pylon",
+      "role": "prop",
+      "usage": "Static glow mask only. No real-time lamp.",
+      "file": "models/deco_neon_street_pylon.glb",
+      "triangles": 590,
+      "vertices": 964,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        1.32,
+        3.51,
+        0.8
+      ],
+      "center_shift_m": [
+        0.0,
+        1.755,
+        0.0
+      ],
+      "sha256": "2de72e3bfc99823ab6ef08186373a6a898b035087404a154c7a0620bd9791d9c",
+      "bytes": 36152
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_arc_lamp_pair",
+      "name": "Twin Art Deco Street Lamp",
+      "role": "prop",
+      "usage": "Warm lenses are emissive texture only; no actual light nodes.",
+      "file": "models/deco_arc_lamp_pair.glb",
+      "triangles": 464,
+      "vertices": 942,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        2.8465,
+        3.8091,
+        0.54
+      ],
+      "center_shift_m": [
+        0.0,
+        1.9045,
+        0.0
+      ],
+      "sha256": "0d2cd945ff965a900682aada5e851f3a82ef9810ba34e4831b74a456c8684840",
+      "bytes": 34692
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_paver_corner_and_tree_grate",
+      "name": "Promenade Corner Paver & Tree Grate",
+      "role": "prop",
+      "usage": "Raised-radius corner plate: place only where street width supports it.",
+      "file": "models/deco_paver_corner_and_tree_grate.glb",
+      "triangles": 540,
+      "vertices": 972,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        4.22,
+        0.236,
+        4.22
+      ],
+      "center_shift_m": [
+        0.0,
+        0.118,
+        0.0
+      ],
+      "sha256": "47bf054e56013b3f6a182982576442666171f42cd1c67a63cbf61dd880e0a075",
+      "bytes": 35992
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_low_bench_planter",
+      "name": "Terrazzo Bench Planter",
+      "role": "prop",
+      "usage": "Low plaza planter with recessed earth and planting.",
+      "file": "models/deco_low_bench_planter.glb",
+      "triangles": 420,
+      "vertices": 748,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        2.68,
+        1.0687,
+        1.1528
+      ],
+      "center_shift_m": [
+        0.0,
+        0.5344,
+        0.0
+      ],
+      "sha256": "fa8b86c51cd85cd4efc7cff622173932fe6d6660b7fcd15ee36eb4421074192c",
+      "bytes": 28080
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_bollard_triplet",
+      "name": "Promenade Bollard Row",
+      "role": "prop",
+      "usage": "Low-visibility glows are texture only. Place off the driving lane.",
+      "file": "models/deco_bollard_triplet.glb",
+      "triangles": 564,
+      "vertices": 1152,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        2.1569,
+        0.88,
+        0.2939
+      ],
+      "center_shift_m": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "sha256": "eb7d723c44b6de8ffe8066e36cd94fe5e231602a9b37458771b8406635b3c9a8",
+      "bytes": 42012
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_curved_promenade_guard",
+      "name": "Decco Promenade Guardrail",
+      "role": "prop",
+      "usage": "3.8 m along X; curved end returns away from the pavement.",
+      "file": "models/deco_curved_promenade_guard.glb",
+      "triangles": 1848,
+      "vertices": 2886,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        4.13,
+        0.87,
+        0.84
+      ],
+      "center_shift_m": [
+        0.0,
+        0.435,
+        0.0
+      ],
+      "sha256": "7ae537f3af5dd386b5241d89edeeae333f93cd9a706b47ea049832a886de6e2d",
+      "bytes": 105084
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_evening_edition_stand",
+      "name": "Evening Edition News Stand",
+      "role": "prop",
+      "usage": "Walk-up street vendor with folded papers and closed display.",
+      "file": "models/deco_evening_edition_stand.glb",
+      "triangles": 464,
+      "vertices": 766,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        1.26,
+        1.538,
+        0.8596
+      ],
+      "center_shift_m": [
+        0.0,
+        0.769,
+        0.0
+      ],
+      "sha256": "cfcad6d92448d62cc804ccd95d8bea7b93e150300a5a9a56107d2e6c39024705",
+      "bytes": 28932
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_public_bus_canopy",
+      "name": "Streamline Bus Shelter",
+      "role": "prop",
+      "usage": "Opaque rear panels and continuous curved canopy; no timetable logic.",
+      "file": "models/deco_public_bus_canopy.glb",
+      "triangles": 1944,
+      "vertices": 3024,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        4.61,
+        2.645,
+        1.73
+      ],
+      "center_shift_m": [
+        0.0,
+        1.3225,
+        0.0
+      ],
+      "sha256": "ae55149b4f8c6d059be5a32c5a10b497dd36653d21170d7b9487fa4241d8cdb6",
+      "bytes": 110200
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_shore_stair_with_landing",
+      "name": "Shore Stair and Landing",
+      "role": "prop",
+      "usage": "Visual sidewalk-to-boardwalk transition; placement kit leaves water behavior alone.",
+      "file": "models/deco_shore_stair_with_landing.glb",
+      "triangles": 458,
+      "vertices": 878,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        3.03,
+        1.879,
+        3.819
+      ],
+      "center_shift_m": [
+        0.0,
+        0.9395,
+        0.0
+      ],
+      "sha256": "441ebb09fbb04077e082852635302917d15bba860dd086df0eb9d9260847e6b6",
+      "bytes": 32480
+    },
+    {
+      "zone": "03_prom_vis_street_furniture",
+      "id": "deco_promenade_round_lookout",
+      "name": "Round Promenade Overlook",
+      "role": "structure",
+      "usage": "Rounded visual platform; add custom ground support before placing a player over water.",
+      "file": "models/deco_promenade_round_lookout.glb",
+      "triangles": 1214,
+      "vertices": 2458,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": false,
+      "dimensions_m": [
+        4.48,
+        1.452,
+        4.48
+      ],
+      "center_shift_m": [
+        0.0,
+        0.726,
+        0.0
+      ],
+      "sha256": "67a0285dd363260df38a736ec97f3514c612c8348b6d1877f3ad2611c6c131c3",
+      "bytes": 87576
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_halcyon_picture_palace_lod1",
+      "name": "Halcyon Picture Palace (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_halcyon_picture_palace using the same placement transform.",
+      "variant_of": "deco_halcyon_picture_palace",
+      "triangle_reduction_pct": 39.0,
+      "file": "models/deco_halcyon_picture_palace_lod1.glb",
+      "triangles": 1576,
+      "vertices": 2918,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        13.65,
+        7.6555,
+        11.42
+      ],
+      "center_shift_m": [
+        0.0,
+        3.8278,
+        0.0
+      ],
+      "sha256": "c289b7a47a4097100a860ad85d242f9ab4cc5e293a7bfa9561954f4c9a2c7d41",
+      "bytes": 104616
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_south_landing_exchange_lod1",
+      "name": "South Landing Ferry Exchange (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_south_landing_exchange using the same placement transform.",
+      "variant_of": "deco_south_landing_exchange",
+      "triangle_reduction_pct": 32.4,
+      "file": "models/deco_south_landing_exchange_lod1.glb",
+      "triangles": 2054,
+      "vertices": 3874,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        17.05,
+        6.9405,
+        9.479
+      ],
+      "center_shift_m": [
+        0.0,
+        3.4703,
+        0.0
+      ],
+      "sha256": "8fe73c6d5a0d5836f7b89ccac6fe2f8247ec2e2df6583c0e8662d5a781c469b0",
+      "bytes": 138084
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_seafoam_baths_lod1",
+      "name": "Seafoam Public Baths (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_seafoam_baths using the same placement transform.",
+      "variant_of": "deco_seafoam_baths",
+      "triangle_reduction_pct": 27.2,
+      "file": "models/deco_seafoam_baths_lod1.glb",
+      "triangles": 1218,
+      "vertices": 2170,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        11.6,
+        4.4905,
+        8.1885
+      ],
+      "center_shift_m": [
+        0.0,
+        2.2452,
+        -0.0
+      ],
+      "sha256": "4519c297627d828128f8472354077572c2f787bbff6fa9b9a5faa80fd8f2b563",
+      "bytes": 78520
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_promenade_parking_arcade_lod1",
+      "name": "Promenade Parking Arcade (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_promenade_parking_arcade using the same placement transform.",
+      "variant_of": "deco_promenade_parking_arcade",
+      "triangle_reduction_pct": 37.7,
+      "file": "models/deco_promenade_parking_arcade_lod1.glb",
+      "triangles": 2646,
+      "vertices": 4554,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        14.4,
+        5.52,
+        10.6887
+      ],
+      "center_shift_m": [
+        0.0,
+        2.76,
+        -0.0041
+      ],
+      "sha256": "975203df5542dbd63fba912fd49b9e9bf5ad67bf8bda8be2f3daf87453d173f8",
+      "bytes": 163396
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_palm_corner_charge_lod1",
+      "name": "Palm Corner Charging Station (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_palm_corner_charge using the same placement transform.",
+      "variant_of": "deco_palm_corner_charge",
+      "triangle_reduction_pct": 40.4,
+      "file": "models/deco_palm_corner_charge_lod1.glb",
+      "triangles": 1522,
+      "vertices": 2686,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        10.68,
+        4.3125,
+        8.32
+      ],
+      "center_shift_m": [
+        0.0,
+        2.1562,
+        0.0
+      ],
+      "sha256": "7092f78ce270715bfbadbf71189b2d4de420adc191c8d8e876af9f3f4204c118",
+      "bytes": 96856
+    },
+    {
+      "zone": "01_signature_exteriors",
+      "id": "deco_corner_outboard_customs_lod1",
+      "name": "Outboard Customs Garage (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_corner_outboard_customs using the same placement transform.",
+      "variant_of": "deco_corner_outboard_customs",
+      "triangle_reduction_pct": 43.8,
+      "file": "models/deco_corner_outboard_customs_lod1.glb",
+      "triangles": 1384,
+      "vertices": 2530,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        12.1,
+        4.75,
+        7.128
+      ],
+      "center_shift_m": [
+        0.0,
+        2.375,
+        0.0
+      ],
+      "sha256": "e9c947d422b6bc09c8e837c64de12a501cf418e59198887a56413671fd460db8",
+      "bytes": 91036
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_low_resolve_records_lod1",
+      "name": "Low Resolve Coffee & Records (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_low_resolve_records using the same placement transform.",
+      "variant_of": "deco_low_resolve_records",
+      "triangle_reduction_pct": 30.7,
+      "file": "models/deco_low_resolve_records_lod1.glb",
+      "triangles": 1138,
+      "vertices": 2162,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.8081,
+        4.5905,
+        7.148
+      ],
+      "center_shift_m": [
+        -0.0,
+        2.2953,
+        -0.0
+      ],
+      "sha256": "28506d80609b4679c0679a18e0d4a6a892b882a0f7d97d73e8745cdbe049b641",
+      "bytes": 77796
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_vesper_arcade_lod1",
+      "name": "Vesper Arcade (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_vesper_arcade using the same placement transform.",
+      "variant_of": "deco_vesper_arcade",
+      "triangle_reduction_pct": 34.6,
+      "file": "models/deco_vesper_arcade_lod1.glb",
+      "triangles": 1226,
+      "vertices": 2186,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        8.89,
+        5.1405,
+        7.8865
+      ],
+      "center_shift_m": [
+        0.0,
+        2.5703,
+        0.0
+      ],
+      "sha256": "7984edf336c146b6b57b4dc239ac23d351182b7b7a9e2b3659ed3b894b4c9e84",
+      "bytes": 79076
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_palm_walk_visitors_lod1",
+      "name": "Palm Walk Visitor Center (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_palm_walk_visitors using the same placement transform.",
+      "variant_of": "deco_palm_walk_visitors",
+      "triangle_reduction_pct": 36.4,
+      "file": "models/deco_palm_walk_visitors_lod1.glb",
+      "triangles": 1722,
+      "vertices": 2996,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        8.705,
+        4.0005,
+        6.7765
+      ],
+      "center_shift_m": [
+        0.0,
+        2.0003,
+        0.0
+      ],
+      "sha256": "3e44d8dce70ccce6496f39b5e4c2def699e8f0732e0e869110e655c6a940a2c1",
+      "bytes": 107988
+    },
+    {
+      "zone": "02_shopfronts_and_structures",
+      "id": "deco_promenade_laundry_court_lod1",
+      "name": "Palmsider Service Court (distance)",
+      "role": "distance companion",
+      "usage": "Pair with deco_promenade_laundry_court using the same placement transform.",
+      "variant_of": "deco_promenade_laundry_court",
+      "triangle_reduction_pct": 46.4,
+      "file": "models/deco_promenade_laundry_court_lod1.glb",
+      "triangles": 804,
+      "vertices": 1490,
+      "surfaces": 1,
+      "texture_mode": "shared PBR atlas",
+      "emissive_mask": true,
+      "dimensions_m": [
+        7.27,
+        4.21,
+        5.4745
+      ],
+      "center_shift_m": [
+        0.0,
+        2.105,
+        -0.0
+      ],
+      "sha256": "b414b9c029c0061f67e2ff077638a86c0d0c61cdda9aa9ca50ba954fb9d70c6b",
+      "bytes": 54292
+    }
+  ]
+}

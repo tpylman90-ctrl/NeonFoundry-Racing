@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS deco_tideglass_hotel (16.0862, 11.9805, 12.43423) resolved shared material
+PASS deco_halcyon_picture_palace (13.65, 7.6555, 11.41999) resolved shared material
+PASS deco_marisol_residences (14.5862, 12.8105, 11.53) resolved shared material
+PASS deco_south_landing_exchange (17.05, 6.9405, 9.47896) resolved shared material
+PASS deco_seafoam_baths (11.6, 4.4905, 8.188459) resolved shared material
+PASS deco_promenade_parking_arcade (14.4, 5.52, 10.697) resolved shared material
+PASS deco_palm_corner_charge (10.68, 4.3125, 8.32) resolved shared material
+PASS deco_corner_outboard_customs (12.1, 4.75, 7.12801) resolved shared material
+PASS deco_low_resolve_records (7.8081, 4.5905, 7.148) resolved shared material
+PASS deco_vesper_arcade (8.89, 5.1405, 7.88652) resolved shared material
+PASS deco_palm_walk_visitors (8.705, 4.0005, 6.77652) resolved shared material
+PASS deco_corner_balcony_module (4.61, 2.98, 1.4975) resolved shared material
+PASS deco_promenade_double_shop_bay (7.05, 3.44, 1.36846) resolved shared material
+PASS deco_tideglass_market_canopy (7.66, 3.3675, 4.23171) resolved shared material
+PASS deco_quay_lifeguard_kiosk (4.38, 3.425, 4.5075) resolved shared material
+PASS deco_promenade_laundry_court (7.27, 4.21, 5.4745) resolved shared material
+PASS deco_street_palm_double (6.356176, 7.186789, 5.490526) resolved shared material
+PASS deco_street_palm_single (5.84525, 7.362351, 5.504191) resolved shared material
+PASS deco_neon_street_pylon (1.32, 3.51, 0.8) resolved shared material
+PASS deco_arc_lamp_pair (2.846462, 3.809076, 0.54) resolved shared material
+PASS deco_paver_corner_and_tree_grate (4.22, 0.236, 4.22) resolved shared material
+PASS deco_low_bench_planter (2.68, 1.06872, 1.152763) resolved shared material
+PASS deco_bollard_triplet (2.156946, 0.88, 0.293924) resolved shared material
+PASS deco_curved_promenade_guard (4.13, 0.87, 0.84) resolved shared material
+PASS deco_evening_edition_stand (1.26, 1.538, 0.8596) resolved shared material
+PASS deco_public_bus_canopy (4.61, 2.645, 1.73) resolved shared material
+PASS deco_shore_stair_with_landing (3.03, 1.878975, 3.819) resolved shared material
+PASS deco_promenade_round_lookout (4.48, 1.452, 4.48) resolved shared material
+PASS deco_halcyon_picture_palace_lod1 (13.65, 7.6555, 11.41999) resolved shared material
+PASS deco_south_landing_exchange_lod1 (17.05, 6.9405, 9.47896) resolved shared material
+PASS deco_seafoam_baths_lod1 (11.6, 4.4905, 8.188459) resolved shared material
+PASS deco_promenade_parking_arcade_lod1 (14.4, 5.52, 10.68874) resolved shared material
+PASS deco_palm_corner_charge_lod1 (10.68, 4.3125, 8.32) resolved shared material
+PASS deco_corner_outboard_customs_lod1 (12.1, 4.75, 7.12801) resolved shared material
+PASS deco_low_resolve_records_lod1 (7.8081, 4.5905, 7.148) resolved shared material
+PASS deco_vesper_arcade_lod1 (8.89, 5.1405, 7.88652) resolved shared material
+PASS deco_palm_walk_visitors_lod1 (8.705, 4.0005, 6.77652) resolved shared material
+PASS deco_promenade_laundry_court_lod1 (7.27, 4.21, 5.4745) resolved shared material
+GODOT_IMPORT_CHECK 38.0/38.0

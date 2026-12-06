@@ -1,0 +1,4 @@
+VERSION 1
+7c227efd-2139-56f5-96bc-a1818e99bb10:Signature Exteriors:Signature Exteriors
+a67766f1-d4f1-51ee-86a5-9fd64b3e141e:Shopfronts and Structures:Shopfronts and Structures
+b650b4ff-2ba7-5ad0-b649-6bf129d1c911:Street Furniture:Street Furniture

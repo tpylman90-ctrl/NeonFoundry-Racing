@@ -1,0 +1,917 @@
+[gd_scene load_steps=88 format=3]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_tideglass_hotel.glb" id="p1"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_halcyon_picture_palace.glb" id="p2"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_low_resolve_records.glb" id="p3"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_vesper_arcade.glb" id="p4"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_corner_outboard_customs.glb" id="p5"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_tideglass_market_canopy.glb" id="p6"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_shore_stair_with_landing.glb" id="p7"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_promenade_round_lookout.glb" id="p8"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_quay_lifeguard_kiosk.glb" id="p9"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_public_bus_canopy.glb" id="p10"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_evening_edition_stand.glb" id="p11"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_neon_street_pylon.glb" id="p12"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_arc_lamp_pair.glb" id="p13"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_street_palm_single.glb" id="p14"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_curved_promenade_guard.glb" id="p15"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_low_bench_planter.glb" id="p16"]
+
+[ext_resource type="PackedScene" path="res://art/world_asset_library/04-tideglass-promenade/models/deco_bollard_triplet.glb" id="p17"]
+
+[sub_resource type="StandardMaterial3D" id="mat_k0"]
+
+albedo_color = Color(0.41,0.43,0.42,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k0"]
+
+material = SubResource("mat_k0")
+
+size = Vector3(66.0, 0.195, 15.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_k1"]
+
+albedo_color = Color(0.55,0.55,0.48,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k1"]
+
+material = SubResource("mat_k1")
+
+size = Vector3(66.0, 0.21, 2.34)
+
+[sub_resource type="StandardMaterial3D" id="mat_k2"]
+
+albedo_color = Color(0.63,0.61,0.53,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k2"]
+
+material = SubResource("mat_k2")
+
+size = Vector3(66.0, 0.142, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="mat_k3"]
+
+albedo_color = Color(0.135,0.15,0.159,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k3"]
+
+material = SubResource("mat_k3")
+
+size = Vector3(66.0, 0.17, 9.18)
+
+[sub_resource type="StandardMaterial3D" id="mat_k4"]
+
+albedo_color = Color(0.62,0.62,0.54,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k4"]
+
+material = SubResource("mat_k4")
+
+size = Vector3(66.0, 0.17, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="mat_k5"]
+
+albedo_color = Color(0.52,0.54,0.5,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k5"]
+
+material = SubResource("mat_k5")
+
+size = Vector3(66.0, 0.223, 5.37)
+
+[sub_resource type="StandardMaterial3D" id="mat_k6"]
+
+albedo_color = Color(0.35,0.38,0.37,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k6"]
+
+material = SubResource("mat_k6")
+
+size = Vector3(65.98, 1.04, 0.54)
+
+[sub_resource type="StandardMaterial3D" id="mat_k7"]
+
+albedo_color = Color(0.057,0.225,0.269,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k7"]
+
+material = SubResource("mat_k7")
+
+size = Vector3(66.0, 0.085, 15.3)
+
+[sub_resource type="StandardMaterial3D" id="mat_k8"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k8"]
+
+material = SubResource("mat_k8")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k9"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k9"]
+
+material = SubResource("mat_k9")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k10"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k10"]
+
+material = SubResource("mat_k10")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k11"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k11"]
+
+material = SubResource("mat_k11")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k12"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k12"]
+
+material = SubResource("mat_k12")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k13"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k13"]
+
+material = SubResource("mat_k13")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k14"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k14"]
+
+material = SubResource("mat_k14")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k15"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k15"]
+
+material = SubResource("mat_k15")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k16"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k16"]
+
+material = SubResource("mat_k16")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k17"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k17"]
+
+material = SubResource("mat_k17")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k18"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k18"]
+
+material = SubResource("mat_k18")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k19"]
+
+albedo_color = Color(0.72,0.59,0.4,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k19"]
+
+material = SubResource("mat_k19")
+
+size = Vector3(2.73, 0.013, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat_k20"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k20"]
+
+material = SubResource("mat_k20")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k21"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k21"]
+
+material = SubResource("mat_k21")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k22"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k22"]
+
+material = SubResource("mat_k22")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k23"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k23"]
+
+material = SubResource("mat_k23")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k24"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k24"]
+
+material = SubResource("mat_k24")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k25"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k25"]
+
+material = SubResource("mat_k25")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k26"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k26"]
+
+material = SubResource("mat_k26")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k27"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k27"]
+
+material = SubResource("mat_k27")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k28"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k28"]
+
+material = SubResource("mat_k28")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k29"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k29"]
+
+material = SubResource("mat_k29")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k30"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k30"]
+
+material = SubResource("mat_k30")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k31"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k31"]
+
+material = SubResource("mat_k31")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k32"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k32"]
+
+material = SubResource("mat_k32")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="StandardMaterial3D" id="mat_k33"]
+
+albedo_color = Color(0.65,0.65,0.58,1)
+
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_k33"]
+
+material = SubResource("mat_k33")
+
+size = Vector3(2.59, 0.014, 0.47)
+
+[sub_resource type="Environment" id="Environment_single"]
+
+background_mode = 1
+
+background_color = Color(0.55,0.67,0.73,1)
+
+ambient_light_source = 3
+
+ambient_light_color = Color(0.75,0.82,0.92,1)
+
+ambient_light_energy = 0.53
+
+[node name="TideglassPromenadeArtPreview" type="Node3D"]
+
+[node name="OneSun" type="DirectionalLight3D" parent="."]
+
+rotation_degrees = Vector3(-44, -29, 0)
+
+light_energy = 0.92
+
+[node name="StudioEnvironment" type="WorldEnvironment" parent="."]
+
+environment = SubResource("Environment_single")
+
+[node name="AerialCamera" type="Camera3D" parent="."]
+
+position = Vector3(0, 28, 54)
+
+rotation_degrees = Vector3(-28, 0, 0)
+
+current = true
+
+fov = 59
+
+[node name="deco_tideglass_hotel_0" parent="." instance=ExtResource("p1")]
+
+position = Vector3(-23.9, 0.06, 0.2129)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_halcyon_picture_palace_1" parent="." instance=ExtResource("p2")]
+
+position = Vector3(-8.45, 0.06, 0.72)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_low_resolve_records_2" parent="." instance=ExtResource("p3")]
+
+position = Vector3(3.28, 0.06, 2.856)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_vesper_arcade_3" parent="." instance=ExtResource("p4")]
+
+position = Vector3(12.44, 0.06, 2.48675)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_corner_outboard_customs_4" parent="." instance=ExtResource("p5")]
+
+position = Vector3(24.0, 0.06, 2.866)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_tideglass_market_canopy_5" parent="." instance=ExtResource("p6")]
+
+position = Vector3(-26.1, 0.23, 20.51)
+
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="deco_shore_stair_with_landing_6" parent="." instance=ExtResource("p7")]
+
+position = Vector3(1.71, -0.46, 24.09)
+
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="deco_promenade_round_lookout_7" parent="." instance=ExtResource("p8")]
+
+position = Vector3(17.39, -0.1, 22.48)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_quay_lifeguard_kiosk_8" parent="." instance=ExtResource("p9")]
+
+position = Vector3(24.84, 0.09, 22.4)
+
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="deco_public_bus_canopy_9" parent="." instance=ExtResource("p10")]
+
+position = Vector3(-3.1, 0.21, 7.2)
+
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="deco_evening_edition_stand_10" parent="." instance=ExtResource("p11")]
+
+position = Vector3(1.02, 0.21, 7.45)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_neon_street_pylon_11" parent="." instance=ExtResource("p12")]
+
+position = Vector3(-15.53, 0.23, 19.41)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_arc_lamp_pair_12" parent="." instance=ExtResource("p13")]
+
+position = Vector3(-22.5, 0.23, 18.98)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_arc_lamp_pair_13" parent="." instance=ExtResource("p13")]
+
+position = Vector3(-9.3, 0.23, 18.98)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_arc_lamp_pair_14" parent="." instance=ExtResource("p13")]
+
+position = Vector3(5.97, 0.23, 18.98)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_arc_lamp_pair_15" parent="." instance=ExtResource("p13")]
+
+position = Vector3(20.6, 0.23, 18.98)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_street_palm_single_16" parent="." instance=ExtResource("p14")]
+
+position = Vector3(-12.23, 0.23, 21.76)
+
+rotation = Vector3(0, 1.9666999999999997, 0)
+
+[node name="deco_street_palm_single_17" parent="." instance=ExtResource("p14")]
+
+position = Vector3(9.54, 0.23, 21.76)
+
+rotation = Vector3(0, 0.38339999999999935, 0)
+
+[node name="deco_street_palm_single_18" parent="." instance=ExtResource("p14")]
+
+position = Vector3(14.22, 0.23, 21.76)
+
+rotation = Vector3(0, 1.5762000000000003, 0)
+
+[node name="deco_curved_promenade_guard_19" parent="." instance=ExtResource("p15")]
+
+position = Vector3(-22.33, 0.23, 23.19)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_curved_promenade_guard_20" parent="." instance=ExtResource("p15")]
+
+position = Vector3(-6.8, 0.23, 23.19)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_curved_promenade_guard_21" parent="." instance=ExtResource("p15")]
+
+position = Vector3(6.81, 0.23, 23.19)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_low_bench_planter_22" parent="." instance=ExtResource("p16")]
+
+position = Vector3(-17.65, 0.23, 19.79)
+
+rotation = Vector3(0, 0.045500000000000186, 0)
+
+[node name="deco_low_bench_planter_23" parent="." instance=ExtResource("p16")]
+
+position = Vector3(-0.31, 0.23, 19.79)
+
+rotation = Vector3(0, 0.2197, 0)
+
+[node name="deco_low_bench_planter_24" parent="." instance=ExtResource("p16")]
+
+position = Vector3(10.47, 0.23, 19.79)
+
+rotation = Vector3(0, 0.061100000000000085, 0)
+
+[node name="deco_bollard_triplet_25" parent="." instance=ExtResource("p17")]
+
+position = Vector3(-19.2, 0.23, 18.46)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_bollard_triplet_26" parent="." instance=ExtResource("p17")]
+
+position = Vector3(4.51, 0.23, 18.46)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="deco_bollard_triplet_27" parent="." instance=ExtResource("p17")]
+
+position = Vector3(26.78, 0.23, 18.46)
+
+rotation = Vector3(0, 0, 0)
+
+[node name="Surface_0" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, -0.045, 0.1)
+
+mesh = SubResource("mesh_k0")
+
+cast_shadow = 0
+
+[node name="Surface_1" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, 0.104, 7.29)
+
+mesh = SubResource("mesh_k1")
+
+cast_shadow = 0
+
+[node name="Surface_2" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, 0.045, 8.5)
+
+mesh = SubResource("mesh_k2")
+
+cast_shadow = 0
+
+[node name="Surface_3" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, -0.045, 13.15)
+
+mesh = SubResource("mesh_k3")
+
+cast_shadow = 0
+
+[node name="Surface_4" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, 0.08, 17.83)
+
+mesh = SubResource("mesh_k4")
+
+cast_shadow = 0
+
+[node name="Surface_5" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, 0.11, 20.54)
+
+mesh = SubResource("mesh_k5")
+
+cast_shadow = 0
+
+[node name="Surface_6" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, -0.38, 23.32)
+
+mesh = SubResource("mesh_k6")
+
+cast_shadow = 0
+
+[node name="Surface_7" type="MeshInstance3D" parent="."]
+
+position = Vector3(0.0, -0.67, 31.17)
+
+mesh = SubResource("mesh_k7")
+
+cast_shadow = 0
+
+[node name="Surface_8" type="MeshInstance3D" parent="."]
+
+position = Vector3(-29.425, 0.044, 13.15)
+
+mesh = SubResource("mesh_k8")
+
+cast_shadow = 0
+
+[node name="Surface_9" type="MeshInstance3D" parent="."]
+
+position = Vector3(-24.075, 0.044, 13.15)
+
+mesh = SubResource("mesh_k9")
+
+cast_shadow = 0
+
+[node name="Surface_10" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.725, 0.044, 13.15)
+
+mesh = SubResource("mesh_k10")
+
+cast_shadow = 0
+
+[node name="Surface_11" type="MeshInstance3D" parent="."]
+
+position = Vector3(-13.375, 0.044, 13.15)
+
+mesh = SubResource("mesh_k11")
+
+cast_shadow = 0
+
+[node name="Surface_12" type="MeshInstance3D" parent="."]
+
+position = Vector3(-8.025, 0.044, 13.15)
+
+mesh = SubResource("mesh_k12")
+
+cast_shadow = 0
+
+[node name="Surface_13" type="MeshInstance3D" parent="."]
+
+position = Vector3(-2.675, 0.044, 13.15)
+
+mesh = SubResource("mesh_k13")
+
+cast_shadow = 0
+
+[node name="Surface_14" type="MeshInstance3D" parent="."]
+
+position = Vector3(2.675, 0.044, 13.15)
+
+mesh = SubResource("mesh_k14")
+
+cast_shadow = 0
+
+[node name="Surface_15" type="MeshInstance3D" parent="."]
+
+position = Vector3(8.025, 0.044, 13.15)
+
+mesh = SubResource("mesh_k15")
+
+cast_shadow = 0
+
+[node name="Surface_16" type="MeshInstance3D" parent="."]
+
+position = Vector3(13.375, 0.044, 13.15)
+
+mesh = SubResource("mesh_k16")
+
+cast_shadow = 0
+
+[node name="Surface_17" type="MeshInstance3D" parent="."]
+
+position = Vector3(18.725, 0.044, 13.15)
+
+mesh = SubResource("mesh_k17")
+
+cast_shadow = 0
+
+[node name="Surface_18" type="MeshInstance3D" parent="."]
+
+position = Vector3(24.075, 0.044, 13.15)
+
+mesh = SubResource("mesh_k18")
+
+cast_shadow = 0
+
+[node name="Surface_19" type="MeshInstance3D" parent="."]
+
+position = Vector3(29.425, 0.044, 13.15)
+
+mesh = SubResource("mesh_k19")
+
+cast_shadow = 0
+
+[node name="Surface_20" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 9.22)
+
+mesh = SubResource("mesh_k20")
+
+cast_shadow = 0
+
+[node name="Surface_21" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 10.44)
+
+mesh = SubResource("mesh_k21")
+
+cast_shadow = 0
+
+[node name="Surface_22" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 11.66)
+
+mesh = SubResource("mesh_k22")
+
+cast_shadow = 0
+
+[node name="Surface_23" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 12.88)
+
+mesh = SubResource("mesh_k23")
+
+cast_shadow = 0
+
+[node name="Surface_24" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 14.1)
+
+mesh = SubResource("mesh_k24")
+
+cast_shadow = 0
+
+[node name="Surface_25" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 15.32)
+
+mesh = SubResource("mesh_k25")
+
+cast_shadow = 0
+
+[node name="Surface_26" type="MeshInstance3D" parent="."]
+
+position = Vector3(-18.1, 0.055, 16.54)
+
+mesh = SubResource("mesh_k26")
+
+cast_shadow = 0
+
+[node name="Surface_27" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 9.22)
+
+mesh = SubResource("mesh_k27")
+
+cast_shadow = 0
+
+[node name="Surface_28" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 10.44)
+
+mesh = SubResource("mesh_k28")
+
+cast_shadow = 0
+
+[node name="Surface_29" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 11.66)
+
+mesh = SubResource("mesh_k29")
+
+cast_shadow = 0
+
+[node name="Surface_30" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 12.88)
+
+mesh = SubResource("mesh_k30")
+
+cast_shadow = 0
+
+[node name="Surface_31" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 14.1)
+
+mesh = SubResource("mesh_k31")
+
+cast_shadow = 0
+
+[node name="Surface_32" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 15.32)
+
+mesh = SubResource("mesh_k32")
+
+cast_shadow = 0
+
+[node name="Surface_33" type="MeshInstance3D" parent="."]
+
+position = Vector3(16.9, 0.055, 16.54)
+
+mesh = SubResource("mesh_k33")
+
+cast_shadow = 0
