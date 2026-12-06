@@ -79,6 +79,14 @@ var return_button: Button
 var look_button: Button
 var sidewalk_button: Button
 var visibility_button: Button
+var stream_button: Button
+var depot_button: Button
+var depot_next_direction := 1
+var depot_last_frame := -1
+var depot_inside := false
+var depot_peak_ms := 0.0
+var depot_approach_peak_ms := 0.0
+var depot_over_33 := 0
 var mood: Node3D
 var daylight_study: = false
 var dusk_on: = true
@@ -257,6 +265,17 @@ func _ready() -> void :
 			spawn = line[2]
 			var forward: = line[2].direction_to(line[3])
 			yaw = atan2( - forward.x, - forward.y)
+		if exotic_free_drive and get_tree().has_meta("nfr_depot_restart"):
+			var lab: Dictionary = get_tree().get_meta("nfr_depot_restart")
+			get_tree().remove_meta("nfr_depot_restart")
+			var sign_: int = lab.direction
+			var metro = world.region.metro
+			spawn = Vector2(metro.DEPOT_X, metro.DEPOT_BOUNDARY - sign_ * 111.0)
+			yaw = PI if sign_ == 1 else 0.0
+			depot_next_direction = -sign_
+			metro.set_depot_staged(lab.staged)
+			stream_button.text = "Stream: Staged" if lab.staged else "Stream: Stock"
+			depot_button.text = "Depot: Face North" if depot_next_direction == 1 else "Depot: Face South"
 		craft.position = Vector3(spawn.x, 0.65 + world.elevation(Vector3(spawn.x, 0, spawn.y)), spawn.y)
 		craft.rotation.y = yaw
 		world.update_streaming(craft.position, Vector3.ZERO)
@@ -417,6 +436,19 @@ func _toggle_detail_ranges() -> void:
 	visibility_button.text = "Detail: Ranged" if metro.detail_ranges_enabled else "Detail: Stock"
 	_restart_frame_diagnostics()
 
+func _toggle_depot_stream() -> void:
+	if not exotic_free_drive or not driving: return
+	var metro = world.region.metro
+	metro.set_depot_staged(not metro.depot_staged)
+	stream_button.text = "Stream: Staged" if metro.depot_staged else "Stream: Stock"
+	_restart_frame_diagnostics()
+
+func _restart_at_depot() -> void:
+	if not exotic_free_drive or not driving: return
+	get_tree().set_meta("nfr_graphics_test", "free_drive_exotic")
+	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged})
+	get_tree().reload_current_scene()
+
 func _make_craft() -> void :
 	craft.name = "StarterCraft"
 	craft.position = PARK
@@ -519,6 +551,14 @@ func _make_display() -> void :
 	visibility_button.offset_left -= 200
 	visibility_button.offset_right -= 200
 	visibility_button.pressed.connect(_toggle_detail_ranges)
+	stream_button = _button("Stream: Stock", Vector2(2, 301), Vector2(190, 42))
+	stream_button.offset_left -= 400
+	stream_button.offset_right -= 400
+	stream_button.pressed.connect(_toggle_depot_stream)
+	depot_button = _button("Depot: Face North", Vector2(2, 301), Vector2(215, 42))
+	depot_button.offset_left -= 600
+	depot_button.offset_right -= 600
+	depot_button.pressed.connect(_restart_at_depot)
 	market_status = Label.new()
 	market_status.position = Vector2(24, 131)
 	market_status.add_theme_font_size_override("font_size", 17)
@@ -554,6 +594,8 @@ func _make_display() -> void :
 		look_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sidewalk_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		visibility_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stream_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		depot_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		market_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for pad in [steer_pad, brake_pad, throttle_pad, lift_pad, lower_pad]:
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -618,6 +660,10 @@ func _input(event: InputEvent) -> void :
 			_toggle_look()
 		if event.physical_keycode == KEY_H and exotic_free_drive and driving:
 			_toggle_detail_ranges()
+		if event.physical_keycode == KEY_J:
+			_toggle_depot_stream()
+		if event.physical_keycode == KEY_K:
+			_restart_at_depot()
 		if event.physical_keycode == KEY_M and driving:
 			minimap.toggle_region()
 		if event.physical_keycode == KEY_R and driving:
@@ -638,6 +684,10 @@ func _input(event: InputEvent) -> void :
 				_toggle_sidewalk()
 			elif visibility_button.visible and visibility_button.get_global_rect().has_point(event.position):
 				_toggle_detail_ranges()
+			elif stream_button.visible and stream_button.get_global_rect().has_point(event.position):
+				_toggle_depot_stream()
+			elif depot_button.visible and depot_button.get_global_rect().has_point(event.position):
+				_restart_at_depot()
 			elif driving and market_button.visible and market_button.get_global_rect().has_point(event.position):
 				_market_action()
 			elif driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
@@ -1083,6 +1133,8 @@ func _set_drive_ui(enabled: bool) -> void :
 	look_button.visible = enabled
 	sidewalk_button.visible = enabled
 	visibility_button.visible = enabled and exotic_free_drive
+	stream_button.visible = enabled and exotic_free_drive
+	depot_button.visible = enabled and exotic_free_drive
 	if not enabled:
 		message.text = ""
 
@@ -1269,6 +1321,11 @@ func _restart_frame_diagnostics() -> void :
 	frame_diagnostics.reset()
 	frame_caption = ""
 	diagnostics_timer = 0.0
+	depot_last_frame = -1
+	depot_inside = false
+	depot_peak_ms = 0.0
+	depot_approach_peak_ms = 0.0
+	depot_over_33 = 0
 
 func _process(delta: float) -> void :
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
@@ -1280,7 +1337,24 @@ func _process(delta: float) -> void :
 		frame_diagnostics.suspend()
 		return
 	mood.set_craft_at(craft.position, craft.rotation.y, world.elevation(craft.position))
-	frame_diagnostics.sample_at(Time.get_ticks_usec())
+	var now := Time.get_ticks_usec()
+	frame_diagnostics.sample_at(now)
+	if exotic_free_drive:
+		var offset := absf(craft.position.z - 3328.0)
+		var on_avenue := absf(craft.position.x - 1050.0) < 22.0
+		var approach := on_avenue and offset >= 16.0 and offset < 105.0 and signf(craft.position.z-3328.0) * craft.velocity.z < -2.5
+		if approach and depot_last_frame >= 0:
+			depot_approach_peak_ms = maxf(depot_approach_peak_ms, float(now-depot_last_frame) / 1000.0)
+		var inside := on_avenue and offset < 16.0
+		if inside and depot_inside and depot_last_frame >= 0:
+			var interval := float(now - depot_last_frame) / 1000.0
+			depot_peak_ms = maxf(depot_peak_ms, interval)
+			depot_over_33 += int(interval >= 33.0)
+		elif inside and not depot_inside:
+			depot_peak_ms = 0.0
+			depot_over_33 = 0
+		depot_inside = inside
+		depot_last_frame = now
 	diagnostics_timer += delta
 	if diagnostics_timer >= 0.55 or frame_caption.is_empty():
 		diagnostics_timer = 0.0
@@ -1290,6 +1364,8 @@ func _process(delta: float) -> void :
 			var calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 			frame_caption += "\n%s · %d draws · %d+%d tiles · %d built" % [
 				"Ranged" if metro.detail_ranges_enabled else "Stock", calls, metro.residents.size(), metro.horizon.size(), metro.allocated]
+			if depot_peak_ms > 0.0:
+				frame_caption += "\nDepot %.1f ms worst · Approach %.1f ms · %d ≥33 ms · %d ready" % [depot_peak_ms,depot_approach_peak_ms,depot_over_33,metro.depot_hits]
 	display_timer += delta
 	if display_timer >= 0.18:
 		display_timer = 0.0

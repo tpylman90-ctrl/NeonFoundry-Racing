@@ -28,6 +28,11 @@ const B: = preload("res://scripts/world/city_batch.gd")
 const FOLIAGE: = preload("res://scripts/world/landscape_assets.gd")
 const LIMIT: = 25
 const FAR_LIMIT: = 24
+# Experiment only: preload the five cells entering the near window at Depot.
+const DEPOT_BOUNDARY := 3328.0
+const DEPOT_X := 1050.0
+const DEPOT_PREFETCH := 115.0
+const DEPOT_STAGES := 7
 # This experiment changes visibility of decorative layers only, never residency.
 const DETAIL_RANGES := {
 	"Metro planted verges and fixtures": Vector2(305., 24.),
@@ -77,6 +82,71 @@ var metro_grass: ShaderMaterial
 var last_key: = Vector2i(10000, 10000)
 var last_lead: = Vector2i(10000, 10000)
 var next_keys: Array[Vector2i] = []
+
+var depot_staged := false
+var depot_prepared: Dictionary = {}
+var depot_pending: Dictionary = {}
+var depot_direction := 0
+var depot_hits := 0
+var depot_stage_count := 0
+var depot_stage_max_us := 0
+var depot_attach_max_us := 0
+var depot_phase_peak: Dictionary = {}
+
+func set_depot_staged(enabled: bool) -> void:
+	if depot_staged == enabled: return
+	_clear_depot_stage()
+	depot_staged = enabled
+	depot_hits = 0
+	depot_stage_count = 0
+	depot_stage_max_us = 0
+	depot_attach_max_us = 0
+	depot_phase_peak.clear()
+
+func _clear_depot_stage() -> void:
+	if not depot_pending.is_empty():
+		depot_pending.host.free()
+		depot_pending.clear()
+	for host: Node3D in depot_prepared.values():
+		host.free()
+	depot_prepared.clear()
+	depot_direction = 0
+
+func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
+	var delta := ahead - at
+	if absf(at.x - DEPOT_X) > 22.0 or absf(delta.y) < 4.0 or absf(delta.x) > absf(delta.y) * 0.35:
+		if depot_direction != 0: _clear_depot_stage()
+		return
+	var direction := int(signf(delta.y))
+	if depot_direction != 0 and direction != depot_direction:
+		_clear_depot_stage()
+	if (DEPOT_BOUNDARY - at.y) * direction <= 0.0:
+		if absf(at.y - DEPOT_BOUNDARY) > 10.0 and depot_direction != 0: _clear_depot_stage()
+		return
+	if absf(at.y - DEPOT_BOUNDARY) > DEPOT_PREFETCH: return
+	depot_direction = direction
+	if depot_pending.is_empty():
+		var new_center := _key(Vector2(DEPOT_X, DEPOT_BOUNDARY + direction))
+		var row := new_center.y + direction * 2
+		for offset: int in [0, -1, 1, -2, 2]:
+			var id := Vector2i(new_center.x + offset, row)
+			if residents.has(id) or near_cache.entries.has(id) or depot_prepared.has(id) or not _supported(id): continue
+			var host := Node3D.new()
+			host.name = "Metro tile %s" % id
+			depot_pending = {"host":host,"id":id,"phase":0,"plants":{"oak_full":[]},"lanes":[],"fixtures":[]}
+			break
+	if depot_pending.is_empty(): return
+	var start := Time.get_ticks_usec()
+	_build_part(depot_pending.host, depot_pending.id, depot_pending, depot_pending.phase)
+	var elapsed := Time.get_ticks_usec() - start
+	depot_stage_max_us = maxi(depot_stage_max_us, elapsed)
+	var phase: int = depot_pending.phase
+	depot_phase_peak[phase] = maxi(depot_phase_peak.get(phase, 0), elapsed)
+	depot_stage_count += 1
+	depot_pending.phase += 1
+	if depot_pending.phase == DEPOT_STAGES:
+		depot_prepared[depot_pending.id] = depot_pending.host
+		depot_pending = {}
 
 func _key(p: Vector2) -> Vector2i:
 	return Vector2i((p / P.TILE).floor())
@@ -203,7 +273,18 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 				residents.erase(id)
 	for id in next_keys:
 		if residents.has(id): continue
-		var tile: = near_cache.take(id)
+		var tile: Node3D = depot_prepared.get(id) if depot_staged else null
+		if tile != null:
+			depot_prepared.erase(id)
+			var attach_started := Time.get_ticks_usec()
+			add_child(tile)
+			depot_attach_max_us = maxi(depot_attach_max_us, Time.get_ticks_usec() - attach_started)
+			depot_hits += 1
+			_apply_detail_ranges(tile)
+			residents[id] = tile
+			peak = maxi(peak, residents.size())
+			return
+		tile = near_cache.take(id)
 		if tile == null:
 			tile = Node3D.new()
 			tile.name = "Metro tile %s" % id
@@ -233,6 +314,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 		horizon[id] = tile
 		peak_horizon = maxi(peak_horizon, horizon.size())
 		return
+	if depot_staged: _prefetch_depot(at, ahead)
 
 func _supported(k: Vector2i) -> bool:
 	return parcels.has(k) or _land_exists(k)
@@ -243,64 +325,81 @@ func _land_exists(k: Vector2i) -> bool:
 		if bounds.intersects(district): return true
 	return false
 
-func _build(host: Node3D, k: Vector2i) -> void :
-	var bounds: = Rect2(Vector2(k) * P.TILE, Vector2.ONE * P.TILE)
-	for district: Rect2 in P.DOMAINS:
-		var clip: = bounds.intersection(district)
-		if clip.has_area():
-			_terrain(host, clip)
-	FORGE_SITES.build(host, bounds, self)
-	var plants: Dictionary = {"oak_full": []}
-	var lanes: Array = []
-	var fixtures: Array = []
-	if P.in_metro(bounds.get_center()):
-		lanes = _plots(host, k, bounds, plants, fixtures)
-	if parcels.has(k):
-		_roads(host, parcels[k], plants, lanes + destination_lanes + home_approaches, fixtures)
-	ACCESS.mount(host, lanes + arrival_cells.get(k, []), land_source.drive_ground, visual_ground.bind(bounds))
-	PARKS.build(host, park_cells.get(k, []), self)
-	LIB_NATURE.park_kit(host, self, bounds)
-	HOME_FRONT.build(host, bounds, self)
-	HOME_FRONT.wayfinding(host, bounds, self)
-	for park: Dictionary in P.TRAILER_PARKS:
-		var line: = P.path(park.entry, true)
-		if bounds.has_point(line[4]): PARKS.entrance(host, park, self)
-	PROPS.driveways(fixtures, lanes, land_source.drive_ground, clearance)
-	fixtures = fixtures.filter( func(item: Dictionary) -> bool:
-		var q: Vector3 = item.p
-		var r: float = PROP_KIT.MODEL_RADIUS[item.id]
-		for tree in plants.oak_full:
-			var a: Vector3 = tree[0].origin
-			if Vector2(a.x - q.x, a.z - q.z).length_squared() < pow(r + 0.72, 2.0):
-				return false
-		return true)
-	fixtures=fixtures.filter(func(item:Dictionary)->bool: return not _art_reserved(Vector2(item.p.x,item.p.z)))
-	plants.oak_full=plants.oak_full.filter(func(item:Array)->bool:
-		var at:Vector3=item[0].origin
-		return not _art_reserved(Vector2(at.x,at.z)))
-	var placed: = PROP_KIT.mount(host, fixtures)
-	if not placed.is_empty(): host.set_meta("prop_sites", placed)
-	var exclusions: Array = host.get_meta("rural_footprints", []).duplicate()
-	exclusions.append_array(host.get_meta("neighborhood_yards", []))
-	for id: String in HOME.HOMES:
-		var frontage: = HOME.bounds(id)
-		if frontage.intersects(bounds): exclusions.append(frontage)
-	for site in FORGE_SITES.SITES:
-		if bounds.intersects(site[0]): exclusions.append(site[0])
-	var habitat: = LIB_NATURE.plan(self, k, bounds, lanes + destination_lanes, plants, placed, exclusions)
-	LIB_NATURE.mount(host, habitat)
-	BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
-	SCENIC_SITES.mount(host,self,bounds)
-	if not habitat.is_empty(): host.set_meta("library_habitat", habitat)
-	if not lanes.is_empty(): host.set_meta("rural_lanes", lanes)
-	if not plants.oak_full.is_empty(): FOLIAGE.mount(host, plants, true)
-	_signs(host, bounds)
-	DEST.signs(host, destination_lanes, bounds, self)
-	_mount_art_walk(host,bounds)
-	if bounds.has_point(Vector2(-2440, 3895)):
-		DRESS.shore_pier(host, land_source, clearance)
-	for site in landmark_cells.get(k, []):
-		DRESS.attach(host, site, land_source)
+func _build(host: Node3D, k: Vector2i) -> void:
+	var state := {"plants":{"oak_full":[]},"lanes":[],"fixtures":[]}
+	for step in DEPOT_STAGES:
+		_build_part(host, k, state, step)
+
+func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int) -> void:
+	var bounds := Rect2(Vector2(k) * P.TILE, Vector2.ONE * P.TILE)
+	var plants: Dictionary = state.plants
+	var lanes: Array = state.lanes
+	var fixtures: Array = state.fixtures
+	match step:
+		0:
+			for district: Rect2 in P.DOMAINS:
+				var clip: = bounds.intersection(district)
+				if clip.has_area():
+					_terrain(host, clip)
+			FORGE_SITES.build(host, bounds, self)
+		1:
+			if P.in_metro(bounds.get_center()):
+				lanes = _plots(host, k, bounds, plants, fixtures)
+			state.lanes = lanes
+		2:
+			if parcels.has(k):
+				_roads(host, parcels[k], plants, lanes + destination_lanes + home_approaches, fixtures)
+			ACCESS.mount(host, lanes + arrival_cells.get(k, []), land_source.drive_ground, visual_ground.bind(bounds))
+		3:
+			PARKS.build(host, park_cells.get(k, []), self)
+			LIB_NATURE.park_kit(host, self, bounds)
+			HOME_FRONT.build(host, bounds, self)
+			HOME_FRONT.wayfinding(host, bounds, self)
+			for park: Dictionary in P.TRAILER_PARKS:
+				var line: = P.path(park.entry, true)
+				if bounds.has_point(line[4]): PARKS.entrance(host, park, self)
+		4:
+			PROPS.driveways(fixtures, lanes, land_source.drive_ground, clearance)
+			fixtures = fixtures.filter( func(item: Dictionary) -> bool:
+				var q: Vector3 = item.p
+				var r: float = PROP_KIT.MODEL_RADIUS[item.id]
+				for tree in plants.oak_full:
+					var a: Vector3 = tree[0].origin
+					if Vector2(a.x - q.x, a.z - q.z).length_squared() < pow(r + 0.72, 2.0):
+						return false
+				return true)
+			fixtures=fixtures.filter(func(item:Dictionary)->bool: return not _art_reserved(Vector2(item.p.x,item.p.z)))
+			plants.oak_full=plants.oak_full.filter(func(item:Array)->bool:
+				var at:Vector3=item[0].origin
+				return not _art_reserved(Vector2(at.x,at.z)))
+			var placed: = PROP_KIT.mount(host, fixtures)
+			if not placed.is_empty(): host.set_meta("prop_sites", placed)
+			state.placed = placed
+		5:
+			var exclusions: Array = host.get_meta("rural_footprints", []).duplicate()
+			exclusions.append_array(host.get_meta("neighborhood_yards", []))
+			for id: String in HOME.HOMES:
+				var frontage: = HOME.bounds(id)
+				if frontage.intersects(bounds): exclusions.append(frontage)
+			for site in FORGE_SITES.SITES:
+				if bounds.intersects(site[0]): exclusions.append(site[0])
+			var habitat: = LIB_NATURE.plan(self, k, bounds, lanes + destination_lanes, plants, state.placed, exclusions)
+			LIB_NATURE.mount(host, habitat)
+			BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
+			state.habitat = habitat
+		6:
+			var habitat: Dictionary = state.habitat
+			SCENIC_SITES.mount(host,self,bounds)
+			if not habitat.is_empty(): host.set_meta("library_habitat", habitat)
+			if not lanes.is_empty(): host.set_meta("rural_lanes", lanes)
+			if not plants.oak_full.is_empty(): FOLIAGE.mount(host, plants, true)
+			_signs(host, bounds)
+			DEST.signs(host, destination_lanes, bounds, self)
+			_mount_art_walk(host,bounds)
+			if bounds.has_point(Vector2(-2440, 3895)):
+				DRESS.shore_pier(host, land_source, clearance)
+			for site in landmark_cells.get(k, []):
+				DRESS.attach(host, site, land_source)
 
 func _art_ground(at:Vector2)->float:
 	return land_source.drive_ground(at)
@@ -353,6 +452,7 @@ func visual_ground(p: Vector2, bounds: Rect2) -> float:
 	return land_source.ground_y(p) - 0.105
 
 func _exit_tree() -> void :
+	_clear_depot_stage()
 	near_cache.purge()
 	horizon_cache.purge()
 
