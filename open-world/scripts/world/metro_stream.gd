@@ -28,6 +28,15 @@ const B: = preload("res://scripts/world/city_batch.gd")
 const FOLIAGE: = preload("res://scripts/world/landscape_assets.gd")
 const LIMIT: = 25
 const FAR_LIMIT: = 24
+# This experiment changes visibility of decorative layers only, never residency.
+const DETAIL_RANGES := {
+	"Metro planted verges and fixtures": Vector2(305., 24.),
+	"Street-level reveals and furnishings": Vector2(310., 24.),
+	"Neighborhood props": Vector2(295., 24.),
+	"Freight doors": Vector2(295., 24.),
+}
+const RANGE_META := &"detail_range_baseline"
+var detail_ranges_enabled := false
 const ROAD_CELL: = 64.0
 const MARK: = Color("#e3d5b2")
 const ASPHALT: = Color("#4c5158")
@@ -140,6 +149,22 @@ func drive_height(p: Vector2, natural: float) -> float:
 	var road: = (1.0 - smoothstep(0.1, 12.0, clearance(p))) * envelope
 	return lerpf(natural, maxf(natural, 2.75), road)
 
+func set_detail_ranges(on: bool) -> void:
+	if on == detail_ranges_enabled: return
+	detail_ranges_enabled = on
+	for tile: Node3D in residents.values():
+		_apply_detail_ranges(tile)
+
+func _apply_detail_ranges(tile: Node3D) -> void:
+	for child: Node in tile.get_children():
+		if child is not GeometryInstance3D or not DETAIL_RANGES.has(String(child.name)): continue
+		var item := child as GeometryInstance3D
+		if not item.has_meta(RANGE_META):
+			item.set_meta(RANGE_META, Vector2(item.visibility_range_end, item.visibility_range_end_margin))
+		var limits: Vector2 = DETAIL_RANGES[String(item.name)] if detail_ranges_enabled else item.get_meta(RANGE_META)
+		item.visibility_range_end = limits.x
+		item.visibility_range_end_margin = limits.y
+
 func stream(at: Vector2, ahead: Vector2) -> void :
 	var k: = _key(at)
 	var future: = _key(ahead)
@@ -187,6 +212,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 			allocated += 1
 		else:
 			add_child(tile)
+		_apply_detail_ranges(tile)
 		residents[id] = tile
 		peak = maxi(peak, residents.size())
 		return

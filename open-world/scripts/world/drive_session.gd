@@ -78,6 +78,7 @@ var old_mouse: = Input.MOUSE_MODE_VISIBLE
 var return_button: Button
 var look_button: Button
 var sidewalk_button: Button
+var visibility_button: Button
 var mood: Node3D
 var daylight_study: = false
 var dusk_on: = true
@@ -409,6 +410,13 @@ func _toggle_sidewalk() -> void :
 	sidewalk_button.text = "City Kit: On" if world.urban_visible else "City Kit: Off"
 	_restart_frame_diagnostics()
 
+func _toggle_detail_ranges() -> void:
+	if not exotic_free_drive or not driving: return
+	var metro = world.region.metro
+	metro.set_detail_ranges(not metro.detail_ranges_enabled)
+	visibility_button.text = "Detail: Ranged" if metro.detail_ranges_enabled else "Detail: Stock"
+	_restart_frame_diagnostics()
+
 func _make_craft() -> void :
 	craft.name = "StarterCraft"
 	craft.position = PARK
@@ -507,6 +515,10 @@ func _make_display() -> void :
 	look_button.pressed.connect(_toggle_look)
 	sidewalk_button = _button("City Kit: On", Vector2(2, 301), Vector2(190, 42))
 	sidewalk_button.pressed.connect(_toggle_sidewalk)
+	visibility_button = _button("Detail: Stock", Vector2(2, 301), Vector2(190, 42))
+	visibility_button.offset_left -= 200
+	visibility_button.offset_right -= 200
+	visibility_button.pressed.connect(_toggle_detail_ranges)
 	market_status = Label.new()
 	market_status.position = Vector2(24, 131)
 	market_status.add_theme_font_size_override("font_size", 17)
@@ -541,6 +553,7 @@ func _make_display() -> void :
 		return_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		look_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sidewalk_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		visibility_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		market_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for pad in [steer_pad, brake_pad, throttle_pad, lift_pad, lower_pad]:
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -603,6 +616,8 @@ func _input(event: InputEvent) -> void :
 			_switch_camera()
 		if event.physical_keycode == KEY_G and driving:
 			_toggle_look()
+		if event.physical_keycode == KEY_H and exotic_free_drive and driving:
+			_toggle_detail_ranges()
 		if event.physical_keycode == KEY_M and driving:
 			minimap.toggle_region()
 		if event.physical_keycode == KEY_R and driving:
@@ -621,6 +636,8 @@ func _input(event: InputEvent) -> void :
 				_toggle_look()
 			elif driving and sidewalk_button.visible and sidewalk_button.get_global_rect().has_point(event.position):
 				_toggle_sidewalk()
+			elif visibility_button.visible and visibility_button.get_global_rect().has_point(event.position):
+				_toggle_detail_ranges()
 			elif driving and market_button.visible and market_button.get_global_rect().has_point(event.position):
 				_market_action()
 			elif driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
@@ -1065,6 +1082,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	return_button.visible = enabled
 	look_button.visible = enabled
 	sidewalk_button.visible = enabled
+	visibility_button.visible = enabled and exotic_free_drive
 	if not enabled:
 		message.text = ""
 
@@ -1267,6 +1285,11 @@ func _process(delta: float) -> void :
 	if diagnostics_timer >= 0.55 or frame_caption.is_empty():
 		diagnostics_timer = 0.0
 		frame_caption = frame_diagnostics.caption()
+		if exotic_free_drive:
+			var metro = world.region.metro
+			var calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+			frame_caption += "\n%s · %d draws · %d+%d tiles · %d built" % [
+				"Ranged" if metro.detail_ranges_enabled else "Stock", calls, metro.residents.size(), metro.horizon.size(), metro.allocated]
 	display_timer += delta
 	if display_timer >= 0.18:
 		display_timer = 0.0
