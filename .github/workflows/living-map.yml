@@ -1,7 +1,7 @@
 name: Living map checks
 on:
   push:
-    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin, world/indexed-map]
+    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin, world/indexed-map, world/sunbreak-dunes]
   workflow_dispatch:
 permissions:
   contents: read

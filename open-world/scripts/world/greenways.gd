@@ -1,6 +1,7 @@
 extends RefCounted
 ## Outdoor-only stops: the parking bay feeds an actual, walkable path.
 const B := preload("res://scripts/world/city_batch.gd")
+const SUNBREAK := preload("res://scripts/world/sunbreak_dunes.gd")
 const TREE := preload("res://scripts/world/landscape_assets.gd")
 const METRO := preload("res://scripts/world/metro_plan.gd")
 const COPPER := "Copper Basin Wind Station"
@@ -218,7 +219,7 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 						var right:=Vector3.UP.cross(f).normalized()
 						B.solid(support_body,across.lerp(to,.5),Vector3(.088,1.02,across.distance_to(to)),Basis(right,f.cross(right),f))
 				stick(board,last+Vector3.UP*.73,limit+Vector3.UP*.73,.108,.124,RAIL)
-	for i in range(5,path.size()-2,2):
+	for i in range(5,5 if coastal else path.size()-2,2):
 		var center:=path[i]
 		for s:float in [-1.,1.]:
 			var r:Vector2=frames[i]
@@ -232,7 +233,6 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 			var y:=visual(metro,q)
 			var id: String
 			if copper: id=["yucca","scree","rock","juniper"][(i/2)%4]
-			elif coastal: id=["yucca","juniper","rock"][(i/2)%3]
 			elif prairie: id=["juniper","rock","oak_split","scree"][(i/2)%4]
 			else:id=["oak_full","juniper","scree","oak_split"][(i/2)%4]
 			if far:
@@ -260,6 +260,7 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 	B.build(host,ground,"Greenway distant tree canopy")
 	if not far: TREE.mount(host,growth,true)
 	host.set_meta("greenway_plant_count",growth.values().reduce(func(total:int,rows:Array):return total+rows.size(),0))
+	if coastal: SUNBREAK.mount(host,metro,data,far)
 
 static func _overlook(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,shell:Array,close:Array,far:bool)->void:
 	var a:PackedVector3Array=data.floor

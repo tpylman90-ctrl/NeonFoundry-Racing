@@ -1,4 +1,5 @@
 extends "res://tests/country_world_drive_smoke.gd"
+const SUN := preload("res://scripts/world/sunbreak_dunes.gd")
 const GREEN := preload("res://scripts/world/greenways.gd")
 
 func check(ok:bool,reason:String)->void:
@@ -13,6 +14,16 @@ func run()->void:
 	var game:=current_scene
 	check(game.clean_free_drive and game.driving,"Greenway check needs clean Exotic Free Drive.")
 	for i in 100: await physics_frame
+	var min_relief:=INF
+	var max_relief:=-INF
+	for x in range(2460,2600,4):
+		for z in range(4715,4829,4):
+			var q:=Vector2(x,z)
+			var h:=SUN.relief(q,60.)
+			min_relief=minf(h,min_relief)
+			max_relief=maxf(h,max_relief)
+			check(is_zero_approx(SUN.relief(q,7.)),"Sunbreak relief reaches pavement")
+	check(max_relief-min_relief>6.,"Sunbreak still lacks dune relief")
 	var used:=0
 	var throttle:Vector2=game.throttle_pad.get_global_rect().get_center()
 	var metro:Node3D=game.world.region.metro
@@ -39,6 +50,12 @@ func run()->void:
 			check(int(host.get_meta("greenway_plant_count",0))>=20,title+" missing trail planting")
 			if title==GREEN.COPPER:
 				check(host.get_meta("copper_station",false),"Missing the wind station")
+			if title=="Sunbreak Dune Walk":
+				var beats:int=host.get_meta("sunbreak_beats",0)
+				var trees:int=host.get_meta("sunbreak_canopy",0)
+				var types:int=host.get_meta("sunbreak_prop_types",0)
+				check(beats==4 and trees>=24 and types>=13,"Sunbreak walk still lacks distinct scenery")
+				print("SUNBREAK ",beats," sections | ",trees," varied trees | ",types," scenery families | relief ",snappedf(max_relief-min_relief,.1),"m")
 		var meters:=0.
 		var shortest_grade:=0.
 		for i in range(1,path.size()):
