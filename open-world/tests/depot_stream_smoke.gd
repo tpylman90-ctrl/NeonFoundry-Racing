@@ -116,6 +116,7 @@ func run() -> void:
 				"phase_peaks_us":metro.depot_phase_peak.duplicate(),"max_attach_us":metro.depot_attach_max_us,"prefetched_attaches":metro.depot_hits,"peak_extra_tiles":peak_extra,
 				"samples_z_tick_us_cold_builds_prefetch_hits":samples})
 	var session := current_scene
+	session._update_depot_stream_button() # The fixture sets Metro mode directly.
 	session.depot_button.pressed.emit()
 	await wait_route(session)
 	check(current_scene==session and not session.route_reset_active,"Depot must finish without replacing the driving scene")
