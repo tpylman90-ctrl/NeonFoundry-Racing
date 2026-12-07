@@ -74,7 +74,9 @@ const TRAILER_PARKS: = [
 const PINS: = {
 	"TR": [Vector2(1060, 3120), Color("#f9c681"), "TRINITY CENTER"], 
 	"ST": [Vector2(-3850, 1920), Color("#e7a376"), "STOCKYARD"], 
-	"EL": [Vector2(-2760, 3790), Color("#9fd3b8"), "ELM RESERVOIR"], 
+	"EL": [Vector2(-2760, 3790), Color("#9fd3b8"), "ELM RESERVOIR"],
+	"EM": [Vector2(-2325,4035),Color("#8dbeb1"),"ELM EAST MARINA"],
+	"EO": [Vector2(-2780,4405),Color("#d6b48a"),"NORTH ELM OVERLOOK"],
 	"UN": [Vector2(1910, 4535), Color("#d0b6e8"), "UNIVERSITY BELT"], 
 	"AV": [Vector2(2270, 1850), Color("#a4cbde"), "AVIATION COMMONS"], 
 	"PC": [Vector2(-4500, 3240), Color("#b8c981"), "PRAIRIE COLONIES"],

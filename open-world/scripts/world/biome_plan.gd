@@ -3,6 +3,8 @@ extends RefCounted
 const SEA := -0.62 # Same datum as the Trinity and Elm water.
 const COAST := Rect2(1140, 4830, 1700, 490)
 const UPPER := Rect2(-1025, 4750, 3320, 555)
+const ELM_COVE := Rect2(-2715.,4012.,400.,170.)
+const ELM_CHANNEL := [Vector2(-2626.,4109.),Vector2(-2540.,4103.),Vector2(-2476.,4096.),Vector2(-2405.,4082.)]
 const MARSH := Rect2(-834, 3820, 370, 376)
 const MARSH_POOLS := [Vector4(-721,3952,84,49),Vector4(-638,3992,69,53),Vector4(-591,4065,54,38)]
 const WESTWOOD := Rect2(-5710, 3680, 584, 616)
@@ -34,7 +36,7 @@ static func marsh_gap(p: Vector2) -> float:
 	return gap
 
 static func water_gap(p: Vector2) -> float:
-	var gap := marsh_gap(p)
+	var gap := minf(marsh_gap(p),elm_gap(p)-20.0)
 	if UPPER.has_point(p): gap = minf(gap, upper_gap(p))
 	if COAST.has_point(p) and p.x > 1180.0:
 		gap = minf(gap, coast_z(p.x)-p.y)
@@ -57,6 +59,13 @@ static func field_at(p: Vector2, margin: float=0.0) -> int:
 		if FIELDS[i].grow(margin).has_point(p): return i
 	return -1
 
+static func elm_gap(p:Vector2)->float:
+	if not ELM_COVE.has_point(p): return INF
+	var d:=INF
+	for i in range(1,ELM_CHANNEL.size()):
+		d=minf(d,p.distance_to(Geometry2D.get_closest_point_to_segment(p,ELM_CHANNEL[i-1],ELM_CHANNEL[i])))
+	return d + sin(p.x*.041+p.y*.023)*1.6
+
 static func ground(p: Vector2, old: float, road: float) -> float:
 	var d := water_gap(p)
 	var bank := clampf(d*.133,-7.,16.)
@@ -64,11 +73,19 @@ static func ground(p: Vector2, old: float, road: float) -> float:
 	var desert_h := desert(p) * (4.8 + 2.35*sin(p.x*.018+p.y*.009)+1.6*cos(p.y*.021-p.x*.006))
 	# Roads that skirt the beach and dunes are not reshaped.
 	var bluffs:=smoothstep(2665.,2794.,p.x)*desert(p)*(7.0+10.0*pow(clampf(.5+.5*sin(p.y*.013-p.x*.02),0.0,1.0),1.7))
-	return old + (lerpf(old,SEA+bank,influence)-old+desert_h+bluffs)*smoothstep(0.,27.,road)
+	var shaped:=old+(lerpf(old,SEA+bank,influence)-old+desert_h+bluffs)*smoothstep(0.,27.,road)
+	var cut:=elm_gap(p)
+	if cut<72.:
+		var poolbed:=SEA-2.15+smoothstep(11.,68.,cut)*24.
+		shaped=lerpf(shaped,minf(shaped,poolbed),smoothstep(20.,36.,road)*(1.0-smoothstep(63.,72.,cut)))
+	return shaped
 
 static func ground_color(p: Vector2, grass: Color, gap_road: float) -> Color:
 	var mottled := .5+.5*sin(p.x*.034+p.y*.012)*sin(p.y*.031-p.x*.018)
 	var tint := grass.lerp(Color("#53693d").lerp(Color("#3c5737"),mottled),forest(p)*.88)
+	var inlet:=elm_gap(p)
+	if inlet<61.:
+		tint=tint.lerp(Color("#6d7352").lerp(Color("#9c8b65"),mottled),1.-smoothstep(19.,61.,inlet))
 	var wet := marsh_gap(p)
 	if wet < 48.0:
 		tint = tint.lerp(Color("#39493b").lerp(Color("#777050"),mottled),1.0-smoothstep(9.0,48.0,wet))

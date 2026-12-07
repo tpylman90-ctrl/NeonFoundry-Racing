@@ -557,6 +557,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 				var clip: = area.intersection(district)
 				if clip.has_area(): _terrain(tile, clip, 8)
 			if parcels.has(id): _road_mesh(tile, parcels[id])
+			SCENIC_SITES.mount_horizon(tile,self,id)
 		else:
 			add_child(tile)
 		horizon[id] = tile
@@ -634,6 +635,10 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			state.placed = placed
 		5:
 			var exclusions: Array = host.get_meta("rural_footprints", []).duplicate()
+			for route:Dictionary in scenic_arrivals.get(k,[]):
+				if SCENIC_SITES.ELM.is_site(route.name):
+					exclusions.append_array(SCENIC_SITES.ELM.site_footprints())
+					break
 			exclusions.append_array(host.get_meta("neighborhood_yards", []))
 			for id: String in HOME.HOMES:
 				var frontage: = HOME.bounds(id)

@@ -1,10 +1,13 @@
 extends RefCounted
 const B := preload("res://scripts/world/city_batch.gd")
 const GEO := preload("res://scripts/world/biome_plan.gd")
+const ELM := preload("res://scripts/world/elm_waterfront.gd")
 const ACCESS := preload("res://scripts/world/rural_access.gd")
 const OUTPOSTS := {
 	"Westwood Ranger Post": [Vector2(-5348,3952),"Westwood Forest Drive","FOREST ROAD  /  RANGER POST",Color("#526843")],
-	"Mill Creek Field Station": [Vector2(-500,3942),"Wetland Station Lane","WETLAND RESERVE  /  FIELD STATION",Color("#3e6660")]
+	"Mill Creek Field Station": [Vector2(-500,3942),"Wetland Station Lane","WETLAND RESERVE  /  FIELD STATION",Color("#3e6660")],
+	ELM.MARINA: [ELM.MARINA_POS,"Elm Reservoir Drive"],
+	ELM.LOOKOUT: [ELM.LOOKOUT_POS,"Oak Prairie North"]
 }
 const WOOD := Color("#84725a")
 const WHITE := Color("#e3d9b5")
@@ -89,6 +92,8 @@ static func fence(stuff:Array,metro:Node3D,start:Vector2,end:Vector2,count:int,r
 		B.add(stuff,a.lerp(b,.5)+Vector3.UP*.58,Vector3(.07,.10,a.distance_to(b)),rail,basis)
 
 static func reserves(footprint:Rect2)->bool:
+	for rect:Rect2 in ELM.site_footprints():
+		if footprint.intersects(rect): return true
 	for row: Array in OUTPOSTS.values():
 		if footprint.intersects(Rect2(row[0]-Vector2.ONE*17.,Vector2.ONE*34.)): return true
 	return false
@@ -101,8 +106,9 @@ static func outpost_paths(metro:Node3D)->Array:
 		var key: Vector2i = metro._key(point)
 		var roads: Array = metro.parcels.get(key,[]).filter(func(road:Array)->bool: return road[8]==row[1])
 		var cell := Rect2(Vector2(key)*256.,Vector2.ONE*256.)
-		var lot := {"p":point,"rect":Rect2(point-Vector2(5.3,3.8),Vector2(10.6,7.6))}
-		var paths := ACCESS.select([lot],roads,cell.grow(-1.),metro.land_source.drive_ground,metro.clearance,[lot.rect])
+		var span := Vector2(14.,10.) if ELM.is_site(title) else Vector2(10.6,7.6)
+		var lot := {"p":point,"rect":Rect2(point-span*.5,span)}
+		var paths := ACCESS.select([lot],roads,cell.grow(-1.),metro.land_source.drive_ground,metro.clearance,[lot.rect],metro.destination_lanes if ELM.is_site(title) else [])
 		for lane: Dictionary in paths:
 			lane["name"]=title
 			lane["owner"]=key
@@ -160,6 +166,10 @@ static func mount(host:Node3D,metro:Node3D,r:Rect2)->void:
 	elif r.has_point(Vector2(-5250,3370)):
 		signpost(host,parts,metro,Vector2(-5250,3370),"WESTWOOD COUNTY","ORCHARDS  /  WORKING FARMS",Color("#52714e"),PI*.12)
 	for route: Dictionary in metro.scenic_arrivals.get(metro._key(r.get_center()),[]):
+		if ELM.is_site(route.name):
+			ELM.mount(host,metro,route)
+			host.set_meta("connected_outpost",route.name)
+			continue
 		var row: Array = OUTPOSTS[route.name]
 		var at: Vector2 = row[0]
 		var line: PackedVector2Array = route.line
@@ -176,3 +186,7 @@ static func mount(host:Node3D,metro:Node3D,r:Rect2)->void:
 	if not parts.is_empty():
 		B.build(host,parts,"Scenic site furnishings")
 		host.set_meta("scenic_site_parts",parts.size())
+
+static func mount_horizon(host:Node3D,metro:Node3D,key:Vector2i)->void:
+	for lane:Dictionary in metro.scenic_arrivals.get(key,[]):
+		if ELM.is_site(lane.name): ELM.mount(host,metro,lane,true)

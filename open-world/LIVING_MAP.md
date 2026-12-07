@@ -8,3 +8,8 @@ Android preview 63. It updates the same signed preview package as v62. This bran
 - **View scales:** aerial tiles carry colored low-poly canopy batches; near tiles carry existing tree models, plus a close floor layer of original library plants, reeds, rocks and fallen timber. Geometry is instanced; the additional vegetation casts no dynamic shadows.
 
 Try the **Westwood Forest** and **Mill Creek Wetlands** map pins in Free Drive. Make one pass above the canopy, then stop below it and circle low near the ranger post or field station. This pass was checked headlessly for road joins, grades, stream-in and mesh presence, not for final Android appearance or frame rate.
+
+## v64 · Elm Reservoir waterfront
+- **EM, Elm East Marina:** Gravel access from Elm Reservoir Drive, parking, a service shed, planted banks, timber walkway, floating docks, three moored boats and channel markers. A graded cove joins the existing reservoir without regrading through roads.
+- **EO, North Elm Overlook:** Separate gravel access from Oak Prairie North, picnic shelter, a short timber path and benches above the reservoir. Both stops keep simple silhouettes on the horizon; small fittings and planted detail show nearby.
+- Road joins, grades, cove depth, horizon and near residency, and the Android-compatible export can be checked without a display. Inspect phone visuals over water and in a slow pass around the dock; desktop headless checks do not measure those.

@@ -28,6 +28,7 @@ func run()->void:
 	print("OUTPOST PATHS ",arrivals)
 	check(arrivals==SITE.OUTPOSTS.size(),"Some new outposts have no access")
 	for title: String in SITE.OUTPOSTS:
+		if SITE.ELM.is_site(title): continue
 		var site:Array=SITE.OUTPOSTS[title]
 		var point:Vector2=site[0]
 		var route:String=site[1]
