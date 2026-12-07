@@ -23,10 +23,15 @@ func run()->void:
 	var gate := REG.path("Ironworks Loading Gate")
 	check(gate[0] in REG.path("Ironworks Drive"),"Loading gate fails to join Ironworks Drive")
 	check(Rect2(-1073,863,66,54.1).has_point(gate[-1]),"Ironworks loading gate stops short of the factory pad")
-	var arrivals:=0
-	for row:Array in metro.scenic_arrivals.values(): arrivals+=row.size()
-	print("OUTPOST PATHS ",arrivals)
-	check(arrivals==SITE.OUTPOSTS.size(),"Some new outposts have no access")
+	var arrivals: Dictionary={}
+	for row:Array in metro.scenic_arrivals.values():
+		for lane:Dictionary in row:
+			check(not arrivals.has(lane.name),"Duplicate scenic driveway "+lane.name)
+			arrivals[lane.name]=true
+	var expected:=SITE.OUTPOSTS.merged(SITE.ROADSIDE.STOPS).merged(SITE.TOWN.SITES).merged(SITE.GREEN.SITE)
+	print("OUTPOST PATHS ",arrivals.size())
+	for title:String in expected:
+		check(arrivals.has(title),"Missing connected outpost "+title)
 	for title: String in SITE.OUTPOSTS:
 		if SITE.ELM.is_site(title): continue
 		var site:Array=SITE.OUTPOSTS[title]
@@ -54,6 +59,7 @@ func run()->void:
 		check(host.has_node("Rural access lanes"),"Missing gravel turn-in for "+title)
 		check(host.has_node("Textured county gravel road"),"Missing textured main road for "+title)
 		for lane: Dictionary in metro.scenic_arrivals.get(key,[]):
+			if lane.name!=title: continue
 			check(absf(metro.clearance(lane.line[0]))<2.1,"Driveway fails to meet road edge")
 			check(lane.line[-1].distance_to(point)<15.,"Driveway fails to reach outpost")
 			for p:Vector2 in lane.line:
