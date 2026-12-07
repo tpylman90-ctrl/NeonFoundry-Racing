@@ -34,6 +34,7 @@ const KITE: = preload("res://assets/craft/Kite_S2.glb")
 const DUSK: = preload("res://scripts/world/city_dusk.gd")
 const FRAME_DIAGNOSTICS: = preload("res://scripts/world/frame_diagnostics.gd")
 const MINIMAP: = preload("res://scripts/world/city_minimap.gd")
+const WORLD_ATLAS := preload("res://scripts/world/world_map_popup.gd")
 const STARTER_VISUAL: = preload("res://assets/craft/Yardbird_01.glb")
 const PARK: = Vector3(0, 0.65, - 0.46)
 const EXIT: = Vector3(-1.45, 0.89, 1.2)
@@ -51,6 +52,9 @@ var chase_previous := Transform3D.IDENTITY
 var chase_latest := Transform3D.IDENTITY
 var chase_mode_button: Button
 var display: CanvasLayer
+var world_atlas: PanelContainer
+var on_foot_map: Button
+var atlas_mouse_mode := Input.MOUSE_MODE_VISIBLE
 var message: Label
 var metrics: Label
 var action: Button
@@ -226,6 +230,7 @@ func _ready() -> void :
 	home_panel.selected.connect(_home_selection)
 	for id: String in HOME.RACES:
 		race_starts[id] = HOME.route(id)[0]
+	world_atlas.all_rows = WORLD_ATLAS.index(world.region.metro.destination_lanes,race_starts,world.region.metro.landmarks)
 	var env: Environment = $Environment.environment.duplicate()
 	var sky_material: = PanoramaSkyMaterial.new()
 	sky_material.panorama = SKY_DAY
@@ -737,6 +742,15 @@ func _make_display() -> void :
 	return_button.offset_top = 253
 	return_button.offset_bottom = 294
 	display.add_child(minimap)
+	on_foot_map = _button("World map",Vector2(2,12),Vector2(132,50))
+	on_foot_map.pressed.connect(_open_world_map)
+	world_atlas = WORLD_ATLAS.new()
+	world_atlas.name = "WorldMapPopup"
+	world_atlas.z_index = 120
+	display.add_child(world_atlas)
+	world_atlas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	world_atlas.dismissed.connect(_close_world_map)
+	world_atlas.waypoint_changed.connect(_set_world_waypoint)
 	steer_pad = _button("Drag to steer", Vector2(0, -112), Vector2(180, 73))
 	brake_pad = _button("Brake / Reverse", Vector2(2, -185), Vector2(182, 68))
 	throttle_pad = _button("Throttle", Vector2(2, -271), Vector2(182, 72))
@@ -747,6 +761,7 @@ func _make_display() -> void :
 		control.offset_right -= 200
 	if walk_controls.touch_mode:
 
+		on_foot_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		action.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chase_mode_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -786,7 +801,44 @@ func is_board_button_at(point: Vector2) -> bool:
 	if driving:
 		return false
 	return (is_instance_valid(action) and action.visible and action.get_global_rect().has_point(point)) or (
-		is_instance_valid(market_button) and market_button.visible and market_button.get_global_rect().has_point(point))
+		is_instance_valid(market_button) and market_button.visible and market_button.get_global_rect().has_point(point)) or (
+		is_instance_valid(on_foot_map) and on_foot_map.visible and on_foot_map.get_global_rect().has_point(point))
+
+func _open_world_map() -> void:
+	if get_tree().paused or route_reset_active or is_instance_valid(auto_benchmark): return
+	if not entering_shop.is_empty() or not inside_shop.is_empty() or not inside_home.is_empty(): return
+	if shop_panel.showing() or home_panel.showing(): return
+	if trial.running or courier.running or not street_feed.id.is_empty():
+		notice = "World map is available after the timed event."
+		notice_time = 3.0
+		return
+	throttle_finger = -1
+	brake_finger = -1
+	steer_finger = -1
+	lift_finger = -1
+	lower_finger = -1
+	touch_steer = 0.0
+	if not driving: walk_controls._reset_center()
+	frame_diagnostics.suspend()
+	atlas_mouse_mode = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	world_atlas.present(craft.position if driving else player.position,-craft.basis.z if driving else -player.basis.z)
+	get_tree().paused = true
+
+func _close_world_map() -> void:
+	if not world_atlas.visible: return
+	world_atlas.hide()
+	Input.mouse_mode = atlas_mouse_mode
+	get_tree().paused = false
+
+func _set_world_waypoint(row: Dictionary) -> void:
+	minimap.waypoint_active = not row.is_empty()
+	minimap.waypoint_position = row.get("p",Vector2.ZERO)
+	minimap.queue_redraw()
+
+func _exit_tree() -> void:
+	if is_instance_valid(world_atlas) and world_atlas.visible:
+		get_tree().paused = false
 
 func _input(event: InputEvent) -> void :
 	if is_instance_valid(auto_benchmark):
@@ -837,15 +889,23 @@ func _input(event: InputEvent) -> void :
 			_restart_at_depot()
 		if event.physical_keycode == KEY_Y:
 			_toggle_shadow_range()
-		if event.physical_keycode == KEY_M and driving:
-			minimap.toggle_region()
+		if event.physical_keycode == KEY_M:
+			_open_world_map()
+			get_viewport().set_input_as_handled()
+			return
 		if event.physical_keycode == KEY_R and driving:
 			_return_to_garage()
+	if not walk_controls.touch_mode and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
+		_open_world_map()
+		get_viewport().set_input_as_handled()
+		return
 	if not walk_controls.touch_mode or not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed and not event.canceled:
-			if action.visible and action.get_global_rect().has_point(event.position):
+			if on_foot_map.visible and on_foot_map.get_global_rect().has_point(event.position):
+				_open_world_map()
+			elif action.visible and action.get_global_rect().has_point(event.position):
 				_interact()
 			elif chase_mode_button.visible and chase_mode_button.get_global_rect().has_point(event.position):
 				_toggle_smooth_chase()
@@ -872,7 +932,7 @@ func _input(event: InputEvent) -> void :
 			elif driving and market_button.visible and market_button.get_global_rect().has_point(event.position):
 				_market_action()
 			elif driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
-				minimap.toggle_region()
+				_open_world_map()
 			elif driving and lift_pad.visible and lift_finger == -1 and lift_pad.get_global_rect().has_point(event.position):
 				lift_finger = event.index
 			elif driving and lower_pad.visible and lower_finger == -1 and lower_pad.get_global_rect().has_point(event.position):
@@ -1396,6 +1456,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	metrics.visible = enabled
 	_set_flight_ui()
 	minimap.visible = enabled
+	on_foot_map.visible = not enabled and inside_shop.is_empty() and inside_home.is_empty()
 	return_button.visible = enabled
 	look_button.visible = enabled and not clean_free_drive
 	sidewalk_button.visible = enabled and not clean_free_drive
@@ -1649,6 +1710,7 @@ func _process(delta: float) -> void :
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
 		frame_diagnostics.suspend()
 		return
+	on_foot_map.visible = not driving and inside_shop.is_empty() and inside_home.is_empty()
 	notice_time = maxf(0.0, notice_time - delta)
 	_refresh_market_hud()
 	if not driving:

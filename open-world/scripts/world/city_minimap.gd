@@ -21,6 +21,8 @@ var metro_roads: Array[Dictionary]=[]
 var metro_destinations:Array[Dictionary]=[]
 var car := Vector2.ZERO
 var road_heading := Vector2(0,1)
+var waypoint_active := false
+var waypoint_position := Vector2.ZERO
 var gate_active := false
 var gate_position := Vector2.ZERO
 
@@ -181,9 +183,20 @@ func _draw() -> void:
         draw_circle(g,7.2,Color("#fff0a4"),false,1.9,true)
     var home := _project(PLAN.GARAGE)
     draw_rect(Rect2(home-Vector2(4,4),Vector2(8,8)),Color("#f8d08b"))
+    if waypoint_active:
+        var raw := _project(waypoint_position)
+        var pin := raw.clamp(Vector2(9.,27.),size-Vector2(9.,9.))
+        var amber := Color("#ffc07c")
+        var off := pin.direction_to(raw)
+        if off.is_zero_approx():
+            draw_circle(pin,7.0,amber,false,2.,true)
+            draw_circle(pin,2.2,amber)
+        else:
+            var across := off.orthogonal()*4.0
+            draw_colored_polygon(PackedVector2Array([pin+off*4.,pin-off*4.+across,pin-off*4.-across]),amber)
     var p := _project(car)
     var f := (Vector2(road_heading.x,-road_heading.y) if metro_view else road_heading).normalized()
     var side := Vector2(-f.y,f.x)
     draw_circle(p,8.4,Color("#132430"))
     draw_colored_polygon(PackedVector2Array([p+f*8.4,p-f*5.5+side*5,p-f*5.5-side*5]),Color("#77f0ef"))
-    draw_string(ThemeDB.fallback_font,Vector2(11,16),("METRO MAP   /   N ↑" if metro_view else ("REGION MAP   /   TAP FOR METRO" if regional_view else "CITY MAP   /   TAP FOR REGION")),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#deebf3"))
+    draw_string(ThemeDB.fallback_font,Vector2(11,16),"WORLD MAP   /   TAP TO OPEN",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#deebf3"))

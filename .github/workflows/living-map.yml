@@ -1,7 +1,7 @@
 name: Living map checks
 on:
   push:
-    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin]
+    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin, world/indexed-map]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           export FOUNDRY_SAVE_PATH="user://forge-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.cfg"
-          for test in rally_terrain_smoke greenways_smoke launch_menu_exotic_smoke route_buttons_smoke townships_smoke townships_drive_smoke service_jobs_smoke roadside_districts_smoke roadside_districts_drive_smoke forge_campus_smoke forge_campus_drive_smoke hollow_creek_smoke elm_waterfront_smoke living_map_smoke metroplex_smoke scenic_biomes_smoke housing_driveways_smoke country_world_drive_smoke; do
+          for test in world_map_smoke rally_terrain_smoke greenways_smoke launch_menu_exotic_smoke route_buttons_smoke townships_smoke townships_drive_smoke service_jobs_smoke roadside_districts_smoke roadside_districts_drive_smoke forge_campus_smoke forge_campus_drive_smoke hollow_creek_smoke elm_waterfront_smoke living_map_smoke metroplex_smoke scenic_biomes_smoke housing_driveways_smoke country_world_drive_smoke; do
             timeout 210s "$RUNNER_TEMP/godot" --headless --path open-world --fixed-fps 60 --script "res://tests/$test.gd" -- --touch-preview 2>&1 | tee "map-results/$test.log"
             ! grep -q 'SCRIPT ERROR' "map-results/$test.log"
           done
