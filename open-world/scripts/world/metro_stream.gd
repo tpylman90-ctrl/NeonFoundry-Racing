@@ -643,6 +643,9 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
 				var footprint := SCENIC_SITES.ROADSIDE.footprint(row[0])
 				if footprint.intersects(bounds): exclusions.append(footprint)
+			for row: Array in SCENIC_SITES.TOWN.SITES.values():
+				var footprint := SCENIC_SITES.TOWN.reserve(row[0])
+				if footprint.intersects(bounds): exclusions.append(footprint)
 			exclusions.append_array(host.get_meta("neighborhood_yards", []))
 			for id: String in HOME.HOMES:
 				var frontage: = HOME.bounds(id)
@@ -675,6 +678,9 @@ func _art_walk_ground(at:Vector2)->float:
 	return land_source.drive_ground(at)+.279
 
 func _roadside_reserved(point: Vector2) -> bool:
+	for row: Array in SCENIC_SITES.TOWN.SITES.values():
+		if SCENIC_SITES.TOWN.reserve(row[0]).has_point(point):
+			return true
 	for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
 		if SCENIC_SITES.ROADSIDE.footprint(row[0]).has_point(point):
 			return true
@@ -824,6 +830,11 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 	if not walkable:
 		for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
 			if r.intersects(SCENIC_SITES.ROADSIDE.footprint(row[0]).grow(32.)):
+				walkable = true
+				break
+	if not walkable:
+		for row: Array in SCENIC_SITES.TOWN.SITES.values():
+			if r.intersects(SCENIC_SITES.TOWN.reserve(row[0])):
 				walkable = true
 				break
 	if host.name.begins_with("Metro tile") and walkable:

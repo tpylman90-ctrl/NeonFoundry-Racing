@@ -10,6 +10,8 @@ const PLAN := preload("res://scripts/world/city_layout.gd")
 const W := 224.0
 const H := 180.0
 const PAD := 18.0
+const TOWN_PINS := {"WH":Vector2(-10,3),"WE":Vector2(-12,-5),"PF":Vector2(9,1),
+    "CW":Vector2(-12,-5),"RS":Vector2(9,-8),"MS":Vector2(-6,-12),"MC":Vector2(8,7)}
 var roads: Array[Dictionary] = []
 var regional_roads: Array[Dictionary] = []
 var regional_view := false
@@ -137,8 +139,10 @@ func _draw() -> void:
                 if codes[stop.id]==id:
                     actual=stop.p
                     break
-            var pt:=_project(actual)
+            var pin:=_project(actual)
+            var pt:=pin+Vector2(TOWN_PINS.get(id,Vector2.ZERO))
             var color:Color=METRO.PINS[id][1]
+            if pt!=pin: draw_line(pin,pt,color,.68,true)
             draw_circle(pt,4.5,Color("#1c303a"))
             draw_circle(pt,4.3,color,false,1.1,true)
             draw_string(ThemeDB.fallback_font,pt+Vector2(-4.8,2.9),id,HORIZONTAL_ALIGNMENT_LEFT,-1,7,color)

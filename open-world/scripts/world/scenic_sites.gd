@@ -2,6 +2,7 @@ extends RefCounted
 const B := preload("res://scripts/world/city_batch.gd")
 const GEO := preload("res://scripts/world/biome_plan.gd")
 const ELM := preload("res://scripts/world/elm_waterfront.gd")
+const TOWN := preload("res://scripts/world/townships.gd")
 const ROADSIDE := preload("res://scripts/world/roadside_districts.gd")
 const ACCESS := preload("res://scripts/world/rural_access.gd")
 const OUTPOSTS := {
@@ -93,6 +94,8 @@ static func fence(stuff:Array,metro:Node3D,start:Vector2,end:Vector2,count:int,r
 		B.add(stuff,a.lerp(b,.5)+Vector3.UP*.58,Vector3(.07,.10,a.distance_to(b)),rail,basis)
 
 static func reserves(footprint:Rect2)->bool:
+	for entry: Array in TOWN.SITES.values():
+		if footprint.intersects(TOWN.reserve(entry[0])): return true
 	for entry: Array in ROADSIDE.STOPS.values():
 		if footprint.intersects(ROADSIDE.footprint(entry[0])): return true
 	for rect:Rect2 in ELM.site_footprints():
@@ -103,7 +106,7 @@ static func reserves(footprint:Rect2)->bool:
 
 static func outpost_paths(metro:Node3D)->Array:
 	var routes: Array = []
-	var all_sites := OUTPOSTS.merged(ROADSIDE.STOPS)
+	var all_sites := OUTPOSTS.merged(ROADSIDE.STOPS).merged(TOWN.SITES)
 	for title: String in all_sites:
 		var row: Array = all_sites[title]
 		var point: Vector2 = row[0]
@@ -112,8 +115,9 @@ static func outpost_paths(metro:Node3D)->Array:
 		var cell := Rect2(Vector2(key)*256.,Vector2.ONE*256.)
 		var span := Vector2(14.,10.) if ELM.is_site(title) else Vector2(10.6,7.6)
 		if ROADSIDE.STOPS.has(title): span = ROADSIDE.SPAN
+		if TOWN.SITES.has(title): span = row[3]
 		var lot := {"p":point,"rect":Rect2(point-span*.5,span)}
-		var paths := ACCESS.select([lot],roads,cell.grow(-1.),metro.land_source.drive_ground,metro.clearance,[lot.rect],metro.destination_lanes + routes if ELM.is_site(title) or ROADSIDE.STOPS.has(title) else [])
+		var paths := ACCESS.select([lot],roads,cell.grow(-1.),metro.land_source.drive_ground,metro.clearance,[lot.rect],metro.destination_lanes + routes if ELM.is_site(title) or ROADSIDE.STOPS.has(title) or TOWN.SITES.has(title) else [])
 		for lane: Dictionary in paths:
 			lane["name"]=title
 			lane["owner"]=key
@@ -178,6 +182,9 @@ static func mount(host:Node3D,metro:Node3D,r:Rect2)->void:
 		if ROADSIDE.STOPS.has(route.name):
 			ROADSIDE.mount(host,metro,route)
 			continue
+		if TOWN.SITES.has(route.name):
+			TOWN.mount(host,metro,route)
+			continue
 		var row: Array = OUTPOSTS[route.name]
 		var at: Vector2 = row[0]
 		var line: PackedVector2Array = route.line
@@ -199,3 +206,4 @@ static func mount_horizon(host:Node3D,metro:Node3D,key:Vector2i)->void:
 	for lane:Dictionary in metro.scenic_arrivals.get(key,[]):
 		if ELM.is_site(lane.name): ELM.mount(host,metro,lane,true)
 		elif ROADSIDE.STOPS.has(lane.name): ROADSIDE.mount(host,metro,lane,true)
+		elif TOWN.SITES.has(lane.name): TOWN.mount(host,metro,lane,true)
