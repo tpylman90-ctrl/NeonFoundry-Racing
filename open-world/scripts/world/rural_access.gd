@@ -107,14 +107,17 @@ static func visual_floor(p:Vector2,area:Rect2,dims:Vector2,ground:Callable)->flo
 static func mount(host:Node3D, paths:Array, surface:Callable,terrain:Callable) -> void:
     mount_sliced(host,paths,surface,terrain)
 
-static func mount_sliced(host:Node3D, paths:Array, surface:Callable,terrain:Callable,pacer:Node=null) -> void:
-    if paths.is_empty(): return
+static func surface_material()->StandardMaterial3D:
     if dirt_material==null:
         dirt_material=StandardMaterial3D.new()
         dirt_material.albedo_texture=GRAVEL
         dirt_material.vertex_color_use_as_albedo=true
         dirt_material.roughness=.99
         dirt_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    return dirt_material
+
+static func mount_sliced(host:Node3D, paths:Array, surface:Callable,terrain:Callable,pacer:Node=null) -> void:
+    if paths.is_empty(): return
     var v:=PackedVector3Array()
     var uv:=PackedVector2Array()
     var n:=PackedVector3Array()
@@ -166,7 +169,7 @@ static func mount_sliced(host:Node3D, paths:Array, surface:Callable,terrain:Call
     arr[Mesh.ARRAY_INDEX]=ix
     var mesh:=ArrayMesh.new()
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-    mesh.surface_set_material(0,dirt_material)
+    mesh.surface_set_material(0,surface_material())
     var node:=MeshInstance3D.new()
     node.name="Rural access lanes"
     node.mesh=mesh

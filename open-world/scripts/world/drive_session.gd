@@ -83,6 +83,13 @@ var stream_button: Button
 var shadow_button: Button
 var near_shadow_range := false
 var depot_button: Button
+var feed_route_button: Button
+var feed_next_direction := 1
+var feed_route_direction := 0
+var feed_route_samples := PackedFloat32Array()
+var feed_last_frame := -1
+var feed_route_result := ""
+var feed_route_over_33 := 0
 var depot_next_direction := 1
 var depot_last_frame := -1
 var depot_inside := false
@@ -272,11 +279,18 @@ func _ready() -> void :
 			get_tree().remove_meta("nfr_depot_restart")
 			var sign_: int = lab.direction
 			var metro = world.region.metro
-			spawn = Vector2(metro.DEPOT_X, metro.DEPOT_BOUNDARY - sign_ * 111.0)
+			if lab.get("route",false):
+				spawn = Vector2(metro.DEPOT_X,metro.FEED_ROUTE_N if sign_ == 1 else metro.FEED_ROUTE_S)
+				feed_route_direction = sign_
+				feed_next_direction = -sign_
+				feed_route_button.text = "Route: Face North" if feed_next_direction == 1 else "Route: Face South"
+			else:
+				spawn = Vector2(metro.DEPOT_X, metro.DEPOT_BOUNDARY - sign_ * 111.0)
+				depot_next_direction = -sign_
 			yaw = PI if sign_ == 1 else 0.0
-			depot_next_direction = -sign_
-			metro.set_depot_staged(lab.staged,lab.sliced)
+			metro.set_depot_staged(lab.staged,lab.sliced,lab.get("baked",false))
 			near_shadow_range = lab.near_shadow
+			if lab.get("route",false) and lab.get("night",false): _set_look(true)
 			_apply_shadow_range()
 			metro.set_adaptive_detail(lab.adaptive, 0.0, false)
 			if lab.adaptive: visibility_button.text = "Detail: Adaptive"
@@ -456,13 +470,15 @@ func _toggle_shadow_range() -> void:
 
 func _update_depot_stream_button() -> void:
 	var metro = world.region.metro
-	stream_button.text = "Stream: Sliced" if metro.depot_sliced else ("Stream: Staged" if metro.depot_staged else "Stream: Stock")
+	stream_button.text = "Stream: Baked" if metro.feed_enabled else ("Stream: Sliced" if metro.depot_sliced else ("Stream: Staged" if metro.depot_staged else "Stream: Stock"))
 
 func _toggle_depot_stream() -> void:
 	if not exotic_free_drive or not driving: return
 	var metro = world.region.metro
-	if metro.depot_sliced:
+	if metro.feed_enabled:
 		metro.set_depot_staged(false)
+	elif metro.depot_sliced:
+		metro.set_depot_staged(true,true,true)
 	elif metro.depot_staged:
 		metro.set_depot_staged(true,true)
 	else:
@@ -471,10 +487,15 @@ func _toggle_depot_stream() -> void:
 	_restart_frame_diagnostics()
 
 func _restart_at_depot() -> void:
+	_restart_stream_route(false)
+
+func _restart_stream_route(full_route: bool) -> void:
 	if not exotic_free_drive or not driving: return
+	var metro = world.region.metro
 	get_tree().set_meta("nfr_graphics_test", "free_drive_exotic")
-	get_tree().set_meta("nfr_depot_restart", {"direction":depot_next_direction,"staged":world.region.metro.depot_staged,"adaptive":world.region.metro.adaptive_detail,
-		"sliced":world.region.metro.depot_sliced,"near_shadow":near_shadow_range})
+	get_tree().set_meta("nfr_depot_restart", {"direction":feed_next_direction if full_route else depot_next_direction,
+		"staged":metro.depot_staged,"adaptive":metro.adaptive_detail,"sliced":metro.depot_sliced,"baked":metro.feed_enabled,
+		"near_shadow":near_shadow_range,"route":full_route,"night":dusk_on})
 	get_tree().reload_current_scene()
 
 func _make_craft() -> void :
@@ -596,6 +617,8 @@ func _make_display() -> void :
 	depot_button.offset_left -= 600
 	depot_button.offset_right -= 600
 	depot_button.pressed.connect(_restart_at_depot)
+	feed_route_button = _button("Route: Face North", Vector2(0, 254), Vector2(197, 42))
+	feed_route_button.pressed.connect(_restart_stream_route.bind(true))
 	market_status = Label.new()
 	market_status.position = Vector2(24, 228 if exotic_free_drive else 131)
 	market_status.add_theme_font_size_override("font_size", 17)
@@ -634,6 +657,7 @@ func _make_display() -> void :
 		visibility_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stream_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		depot_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		feed_route_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		market_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for pad in [steer_pad, brake_pad, throttle_pad, lift_pad, lower_pad]:
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -730,6 +754,8 @@ func _input(event: InputEvent) -> void :
 				_toggle_depot_stream()
 			elif depot_button.visible and depot_button.get_global_rect().has_point(event.position):
 				_restart_at_depot()
+			elif feed_route_button.visible and feed_route_button.get_global_rect().has_point(event.position):
+				_restart_stream_route(true)
 			elif driving and market_button.visible and market_button.get_global_rect().has_point(event.position):
 				_market_action()
 			elif driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
@@ -1178,6 +1204,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	shadow_button.visible = enabled and exotic_free_drive
 	stream_button.visible = enabled and exotic_free_drive
 	depot_button.visible = enabled and exotic_free_drive
+	feed_route_button.visible = enabled and exotic_free_drive
 	if not enabled:
 		message.text = ""
 
@@ -1369,6 +1396,27 @@ func _restart_frame_diagnostics() -> void :
 	depot_peak_ms = 0.0
 	depot_approach_peak_ms = 0.0
 	depot_over_33 = 0
+	feed_route_samples.clear()
+	feed_last_frame = -1
+	feed_route_result = ""
+	feed_route_over_33 = 0
+
+func _sample_feed_route(now: int) -> void:
+	if feed_route_direction == 0 or not feed_route_result.is_empty(): return
+	if feed_route_samples.is_empty() and absf(speed) < 3.0:
+		feed_last_frame = -1
+		return
+	if feed_last_frame >= 0 and feed_route_samples.size()<16000:
+		var ms := float(now-feed_last_frame)/1000.0
+		feed_route_samples.append(ms)
+		feed_route_over_33 += int(ms>=33.0)
+	feed_last_frame = now
+	var metro = world.region.metro
+	if (feed_route_direction == 1 and craft.position.z >= metro.FEED_ROUTE_S) or (feed_route_direction == -1 and craft.position.z <= metro.FEED_ROUTE_N):
+		if feed_route_samples.size() < 20: return
+		feed_route_samples.sort()
+		var p99 := feed_route_samples[mini(ceili(feed_route_samples.size()*0.99)-1,feed_route_samples.size()-1)]
+		feed_route_result = "Route p99 %.1f ms · %d ≥33 ms · %d baked" % [p99,feed_route_over_33,metro.feed_hits]
 
 func _process(delta: float) -> void :
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
@@ -1386,6 +1434,7 @@ func _process(delta: float) -> void :
 		world.region.metro.update_detail_altitude(agl, flight.airborne)
 	var now := Time.get_ticks_usec()
 	frame_diagnostics.sample_at(now)
+	if exotic_free_drive: _sample_feed_route(now)
 	if exotic_free_drive:
 		var offset := absf(craft.position.z - 3328.0)
 		var on_avenue := absf(craft.position.x - 1050.0) < 22.0
@@ -1412,7 +1461,11 @@ func _process(delta: float) -> void :
 			var detail: String = metro.DETAIL_BAND_LABELS[metro.detail_band] if metro.adaptive_detail else "Stock"
 			frame_caption += "\n%s · %d draws · %d+%d tiles · %d built" % [
 				detail, calls, metro.residents.size(), metro.horizon.size(), metro.allocated]
-			if depot_peak_ms > 0.0:
+			if not feed_route_result.is_empty():
+				frame_caption += "\n" + feed_route_result
+			elif feed_route_direction != 0:
+				frame_caption += "\nRoute · %d baked · keep straight" % metro.feed_hits
+			elif depot_peak_ms > 0.0:
 				frame_caption += "\nDepot %.1f ms worst · Approach %.1f ms · %d ≥33 ms · %d ready" % [depot_peak_ms,depot_approach_peak_ms,depot_over_33,metro.depot_hits]
 	display_timer += delta
 	if display_timer >= 0.18:

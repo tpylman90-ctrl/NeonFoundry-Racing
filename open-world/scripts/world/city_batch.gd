@@ -105,6 +105,50 @@ static func set_dusk(active: bool) -> void:
 static func add(items: Array, center: Vector3, dimensions: Vector3, color: Color, basis: Basis = Basis.IDENTITY) -> void:
     items.append([Transform3D(basis.scaled_local(dimensions),center),color])
 
+# The dummy renderer cannot read back a MultiMesh buffer. Persist Godot's
+# documented float layout from the source placement list during offline bake.
+const FEED_BUFFER := &"feed_buffer"
+const FEED_MATERIAL := &"feed_material"
+const FEED_GLOW := &"feed_glow"
+const FEED_CUSTOM := &"feed_custom"
+static var capture_feed_buffers := false
+
+static func _feed_buffer(items: Array, custom_data: bool) -> PackedFloat32Array:
+    var floats := PackedFloat32Array()
+    var stride := 20 if custom_data else 16
+    floats.resize(items.size()*stride)
+    for i in items.size():
+        var item: Array = items[i]
+        var t: Transform3D = item[0]
+        var c: Color = item[1]
+        var values := [t.basis.x.x,t.basis.y.x,t.basis.z.x,t.origin.x,
+            t.basis.x.y,t.basis.y.y,t.basis.z.y,t.origin.y,
+            t.basis.x.z,t.basis.y.z,t.basis.z.z,t.origin.z,c.r,c.g,c.b,c.a]
+        if custom_data:
+            var d: Color = item[2]
+            values.append_array([d.r,d.g,d.b,d.a])
+        for j in stride: floats[i*stride+j] = values[j]
+    return floats
+
+static func bind_feed_batch(view: MultiMeshInstance3D) -> bool:
+    if not view.has_meta(FEED_BUFFER): return view.multimesh != null
+    var data: PackedFloat32Array = view.get_meta(FEED_BUFFER)
+    var custom_data: bool = view.get_meta(FEED_CUSTOM)
+    var stride := 20 if custom_data else 16
+    if data.is_empty() or data.size() % stride != 0: return false
+    var multi := MultiMesh.new()
+    multi.transform_format = MultiMesh.TRANSFORM_3D
+    multi.use_colors = true
+    multi.use_custom_data = custom_data
+    multi.mesh = _mesh(view.get_meta(FEED_MATERIAL),view.get_meta(FEED_GLOW))
+    @warning_ignore("integer_division")
+    multi.instance_count = data.size()/stride
+    multi.buffer = data
+    view.multimesh = multi
+    for marker in [FEED_BUFFER,FEED_MATERIAL,FEED_GLOW,FEED_CUSTOM]:
+        view.remove_meta(marker)
+    return true
+
 static func build(parent: Node3D, items: Array, title: String, glow: bool = false, material: String = "flat") -> MultiMeshInstance3D:
     if items.is_empty():
         return null
@@ -123,6 +167,11 @@ static func build(parent: Node3D, items: Array, title: String, glow: bool = fals
     var view := MultiMeshInstance3D.new()
     view.name = title
     view.multimesh = multi
+    if capture_feed_buffers:
+        view.set_meta(FEED_BUFFER,_feed_buffer(items,multi.use_custom_data))
+        view.set_meta(FEED_MATERIAL,material)
+        view.set_meta(FEED_GLOW,glow)
+        view.set_meta(FEED_CUSTOM,multi.use_custom_data)
     view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     parent.add_child(view)
     return view

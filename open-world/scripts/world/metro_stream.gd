@@ -35,6 +35,11 @@ const DEPOT_PREFETCH := 115.0
 const DEPOT_STAGES := 7
 const DEPOT_SLICE_US := 3500
 const DEPOT_SLICED_PREFETCH := 155.0
+const FEED_CODEC := preload("res://scripts/world/trinity_feed_codec.gd")
+const FEED := preload("res://scripts/world/trinity_feed_cell.gd")
+const FEED_PREFETCH := 188.0
+const FEED_ROUTE_N := 2585.0
+const FEED_ROUTE_S := 3652.0
 
 class BuildPacer extends Node:
 	signal next_slice
@@ -110,6 +115,13 @@ var next_keys: Array[Vector2i] = []
 
 var depot_staged := false
 var depot_sliced := false
+var feed_enabled := false
+var feed_boundary := INF
+var feed_hits := 0
+var feed_pages := 0
+var feed_fallbacks := 0
+var feed_requests := {}
+var feed_wanted := {}
 var depot_pacer: BuildPacer
 var depot_prepared: Dictionary = {}
 var depot_pending: Dictionary = {}
@@ -120,16 +132,53 @@ var depot_stage_max_us := 0
 var depot_attach_max_us := 0
 var depot_phase_peak: Dictionary = {}
 
-func set_depot_staged(enabled: bool, sliced := false) -> void:
-	if depot_staged == enabled and depot_sliced == (enabled and sliced): return
+func set_depot_staged(enabled: bool, sliced := false, baked := false) -> void:
+	var want_feed := enabled and sliced and baked
+	if depot_staged == enabled and depot_sliced == (enabled and sliced) and feed_enabled == want_feed: return
 	_clear_depot_stage()
 	depot_staged = enabled
 	depot_sliced = enabled and sliced
+	feed_enabled = want_feed
+	feed_hits = 0
+	feed_pages = 0
+	feed_fallbacks = 0
 	depot_hits = 0
 	depot_stage_count = 0
 	depot_stage_max_us = 0
 	depot_attach_max_us = 0
 	depot_phase_peak.clear()
+
+func _begin_feed_load(id: Vector2i) -> void:
+	if feed_wanted.has(id) or not FEED.includes(id): return
+	var path := FEED.path_for(id)
+	feed_wanted[id] = path
+	if feed_requests.has(path): return
+	if not ResourceLoader.exists(path) or feed_requests.size() >= 10: return
+	# A route reset may have left the engine finishing a read from the old
+	# scene. Inherit that request instead of submitting it a second time.
+	var existing := ResourceLoader.load_threaded_get_status(path)
+	if existing == ResourceLoader.THREAD_LOAD_IN_PROGRESS or existing == ResourceLoader.THREAD_LOAD_LOADED:
+		feed_requests[path] = true
+	elif ResourceLoader.load_threaded_request(path,"",false) == OK:
+		feed_requests[path] = true
+
+func _take_feed(id: Vector2i) -> Variant:
+	var path: String = feed_wanted.get(id,"")
+	if not feed_requests.has(path): return null
+	var status := ResourceLoader.load_threaded_get_status(path)
+	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS: return false
+	feed_requests.erase(path)
+	if status != ResourceLoader.THREAD_LOAD_LOADED: return null
+	var asset := ResourceLoader.load_threaded_get(path)
+	return asset if asset is FEED and asset.valid_for(id) else null
+
+func _drain_unwanted_feeds() -> void:
+	for path: String in feed_requests.keys():
+		if path in feed_wanted.values(): continue
+		var status := ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS: continue
+		if status == ResourceLoader.THREAD_LOAD_LOADED: ResourceLoader.load_threaded_get(path)
+		feed_requests.erase(path)
 
 func _clear_depot_stage() -> void:
 	if is_instance_valid(depot_pacer):
@@ -142,6 +191,8 @@ func _clear_depot_stage() -> void:
 		host.free()
 	depot_prepared.clear()
 	depot_direction = 0
+	feed_boundary = INF
+	feed_wanted.clear()
 
 func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
 	var delta := ahead - at
@@ -151,20 +202,38 @@ func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
 	var direction := int(signf(delta.y))
 	if depot_direction != 0 and direction != depot_direction:
 		_clear_depot_stage()
-	if (DEPOT_BOUNDARY - at.y) * direction <= 0.0:
-		if absf(at.y - DEPOT_BOUNDARY) > 10.0 and depot_direction != 0: _clear_depot_stage()
+	var boundary := DEPOT_BOUNDARY
+	if feed_enabled:
+		if at.y < FEED_ROUTE_N-100.0 or at.y > FEED_ROUTE_S+100.0:
+			if depot_direction != 0: _clear_depot_stage()
+			return
+		var cell := _key(at)
+		boundary = float(cell.y + int(direction > 0))*P.TILE
+		if boundary != feed_boundary:
+			_clear_depot_stage()
+			feed_boundary = boundary
+	if (boundary - at.y) * direction <= 0.0:
+		if absf(at.y - boundary) > 10.0 and depot_direction != 0: _clear_depot_stage()
 		return
-	if absf(at.y - DEPOT_BOUNDARY) > (DEPOT_SLICED_PREFETCH if depot_sliced else DEPOT_PREFETCH): return
+	var range_m := FEED_PREFETCH if feed_enabled else (DEPOT_SLICED_PREFETCH if depot_sliced else DEPOT_PREFETCH)
+	if absf(at.y - boundary) > range_m: return
 	depot_direction = direction
 	if depot_pending.is_empty():
-		var new_center := _key(Vector2(DEPOT_X, DEPOT_BOUNDARY + direction))
+		var new_center := _key(Vector2(DEPOT_X, boundary + direction))
 		var row := new_center.y + direction * 2
+		var todo: Array[Vector2i] = []
 		for offset: int in [0, -1, 1, -2, 2]:
 			var id := Vector2i(new_center.x + offset, row)
 			if residents.has(id) or near_cache.entries.has(id) or depot_prepared.has(id) or not _supported(id): continue
+			todo.append(id)
+			if feed_enabled: _begin_feed_load(id)
+		for id in todo:
+			var recipe: Variant = _take_feed(id) if feed_enabled else null
+			if recipe is bool: continue # Reading in the background; never block the physics tick.
 			var host := Node3D.new()
 			host.name = "Metro tile %s" % id
-			depot_pending = {"host":host,"id":id,"phase":0,"plants":{"oak_full":[]},"lanes":[],"fixtures":[]}
+			depot_pending = {"host":host,"id":id,"phase":0,"plants":{"oak_full":[]},"lanes":[],"fixtures":[],"recipe":recipe}
+			if feed_enabled and recipe == null: feed_fallbacks += 1
 			break
 	if depot_pending.is_empty(): return
 	var start := Time.get_ticks_usec()
@@ -192,11 +261,38 @@ func _prefetch_depot(at: Vector2, ahead: Vector2) -> void:
 			depot_pacer = null
 
 func _build_sliced(host: Node3D, k: Vector2i, state: Dictionary, pacer: BuildPacer) -> void:
+	var recipe: Resource = state.recipe
 	for i in DEPOT_STAGES:
 		state.phase = i
 		if pacer.due(): await pacer.next_slice
+		if recipe != null and i in [1,2]:
+			if i == 1:
+				await _apply_feed(host, state, recipe, pacer)
+			continue
 		await _build_part(host, k, state, i, pacer)
 	pacer.done = true
+
+func _apply_feed(host: Node3D, state: Dictionary, recipe: Resource, pacer: BuildPacer = null) -> void:
+	# Deep copy planner inputs: phases after 2 mutate arrays while refining scenery.
+	for key: String in ["plants","lanes","fixtures"]:
+		state[key] = recipe.plan[key].duplicate(true)
+	for key in recipe.tile_metadata:
+		var field: Variant = recipe.tile_metadata[key]
+		host.set_meta(key,field.duplicate(true) if field is Array or field is Dictionary else field)
+	for page: Dictionary in recipe.pages:
+		if pacer != null and pacer.due(): await pacer.next_slice
+		var node := FEED_CODEC.mount(page)
+		if node == null:
+			push_error("Invalid baked Trinity page")
+			continue
+		host.add_child(node)
+		feed_pages += 1
+	host.set_meta("prebaked_trinity",true)
+
+func _exit_feed() -> void:
+	# Collect completed requests without a wait; Godot owns any reads still in flight.
+	feed_wanted.clear()
+	_drain_unwanted_feeds()
 
 func _key(p: Vector2) -> Vector2i:
 	return Vector2i((p / P.TILE).floor())
@@ -321,6 +417,7 @@ func _apply_detail_ranges(tile: Node3D) -> void:
 		if item.visibility_range_end_margin != limits.y: item.visibility_range_end_margin = limits.y
 
 func stream(at: Vector2, ahead: Vector2) -> void :
+	if not feed_requests.is_empty(): _drain_unwanted_feeds()
 	var k: = _key(at)
 	var future: = _key(ahead)
 	if k != last_key or future != last_lead:
@@ -365,6 +462,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 			add_child(tile)
 			depot_attach_max_us = maxi(depot_attach_max_us, Time.get_ticks_usec() - attach_started)
 			depot_hits += 1
+			if feed_enabled and tile.has_meta("prebaked_trinity"): feed_hits += 1
 			_apply_detail_ranges(tile)
 			residents[id] = tile
 			peak = maxi(peak, residents.size())
@@ -375,6 +473,8 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 			tile.name = "Metro tile %s" % id
 			add_child(tile)
 			_build(tile, id)
+			if feed_enabled and FEED.includes(id) and absf(at.x-DEPOT_X) <= 22.0 and absf(ahead.y-at.y) >= 4.0:
+				feed_fallbacks += 1
 			allocated += 1
 		else:
 			add_child(tile)
@@ -538,6 +638,7 @@ func visual_ground(p: Vector2, bounds: Rect2) -> float:
 
 func _exit_tree() -> void :
 	_clear_depot_stage()
+	_exit_feed()
 	near_cache.purge()
 	horizon_cache.purge()
 

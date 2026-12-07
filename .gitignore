@@ -41,3 +41,6 @@ signing/
 /game/assets/garage/pbr/
 /game/assets/garage/kenney_factory/
 /game/assets/garage/shell/*.glb
+
+# Recreated by the Trinity offline baker.
+/open-world/prebaked_feed/
