@@ -139,6 +139,9 @@ func set_depot_staged(enabled: bool, sliced := false, baked := false) -> void:
 	depot_staged = enabled
 	depot_sliced = enabled and sliced
 	feed_enabled = want_feed
+	_reset_run_counters()
+
+func _reset_run_counters() -> void:
 	feed_hits = 0
 	feed_pages = 0
 	feed_fallbacks = 0
@@ -147,6 +150,35 @@ func set_depot_staged(enabled: bool, sliced := false, baked := false) -> void:
 	depot_stage_max_us = 0
 	depot_attach_max_us = 0
 	depot_phase_peak.clear()
+
+func clear_lab_tiles() -> void:
+	# Preview-only. Drop the old window before building the new one; do not
+	# duplicate or tear down the full world, craft, cameras, or UI.
+	_clear_depot_stage()
+	_reset_run_counters()
+	var retiring: Array = residents.values()+horizon.values()+near_cache.entries.values()+horizon_cache.entries.values()
+	residents.clear()
+	horizon.clear()
+	for pool in [near_cache,horizon_cache]:
+		pool.entries.clear()
+		pool.recent.clear()
+		pool.hits=0
+	last_key = Vector2i(10000,10000)
+	last_lead = last_key
+	next_keys.clear()
+	horizon_keys.clear()
+	for i in retiring.size():
+		var tile: Node3D = retiring[i]
+		if is_instance_valid(tile):
+			if tile.get_parent() == self: remove_child(tile)
+			tile.free()
+		if i % 3 == 2: await get_tree().process_frame
+	allocated = 0
+	peak = 0
+	peak_horizon = 0
+
+func lab_window_ready() -> bool:
+	return not next_keys.is_empty() and residents.size() == next_keys.size() and horizon.size() == horizon_keys.size()
 
 func _begin_feed_load(id: Vector2i) -> void:
 	if feed_wanted.has(id) or not FEED.includes(id): return

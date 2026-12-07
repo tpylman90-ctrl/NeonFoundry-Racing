@@ -3,6 +3,11 @@ const GARAGE := "res://scenes/garage/Walkthrough.tscn"
 const DEPOT := 3328.0
 const X := 1050.0
 const DT := 1.0 / 60.0
+func wait_route(game: Node) -> void:
+	for i in 150:
+		if not is_instance_valid(game) or not game.route_reset_active: return
+		await process_frame
+
 var failures := 0
 
 func _initialize() -> void: run.call_deferred()
@@ -112,8 +117,8 @@ func run() -> void:
 				"samples_z_tick_us_cold_builds_prefetch_hits":samples})
 	var session := current_scene
 	session.depot_button.pressed.emit()
-	await process_frame
-	await process_frame
+	await wait_route(session)
+	check(current_scene==session and not session.route_reset_active,"Depot must finish without replacing the driving scene")
 	session = current_scene
 	if not is_instance_valid(session):
 		check(false,"Depot restart did not load")
@@ -121,8 +126,8 @@ func run() -> void:
 		check(session.exotic_free_drive and session.stream_button.text=="Stream: Staged" and session.depot_next_direction==-1,"Restart did not retain staged mode and switch labels")
 		check(absf(session.craft.position.z-(DEPOT-111.0))<0.1 and session.craft.basis.z.z < -0.99,"Wrong northbound Depot start")
 		session.depot_button.pressed.emit()
-		await process_frame
-		await process_frame
+		await wait_route(session)
+		check(current_scene==session and not session.route_reset_active,"Depot must finish without replacing the driving scene")
 		session = current_scene
 		if not is_instance_valid(session):
 			check(false,"Southbound restart did not load")

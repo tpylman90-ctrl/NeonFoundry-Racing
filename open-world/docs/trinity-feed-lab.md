@@ -44,3 +44,11 @@ The headless route exercises actual physics in both directions, checks live
 craft cells and contacts, compares final positions and samples packed recipe
 geometry, transforms and planning inputs against stock. Its CPU callback
 timings are never Android GPU/frame timing or raster verification.
+
+## v58 route-button hotfix
+
+Route and Depot restarts now keep the existing world, UI, and craft alive.
+A loading cover ignores duplicate taps while the old Metro tiles are retired
+and the new Metro window is prepared. It resets the Metro cache and run
+measurements only; the wider region stays in memory. Presses and releases in
+the touch regression follow the same game input handler used on Android.

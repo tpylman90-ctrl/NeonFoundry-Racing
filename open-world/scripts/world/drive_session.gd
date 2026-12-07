@@ -84,6 +84,9 @@ var shadow_button: Button
 var near_shadow_range := false
 var depot_button: Button
 var feed_route_button: Button
+var route_reset_active := false
+var route_reset_cover: ColorRect
+var route_reset_status: Label
 var feed_next_direction := 1
 var feed_route_direction := 0
 var feed_route_samples := PackedFloat32Array()
@@ -490,13 +493,52 @@ func _restart_at_depot() -> void:
 	_restart_stream_route(false)
 
 func _restart_stream_route(full_route: bool) -> void:
-	if not exotic_free_drive or not driving: return
-	var metro = world.region.metro
-	get_tree().set_meta("nfr_graphics_test", "free_drive_exotic")
-	get_tree().set_meta("nfr_depot_restart", {"direction":feed_next_direction if full_route else depot_next_direction,
-		"staged":metro.depot_staged,"adaptive":metro.adaptive_detail,"sliced":metro.depot_sliced,"baked":metro.feed_enabled,
-		"near_shadow":near_shadow_range,"route":full_route,"night":dusk_on})
-	get_tree().reload_current_scene()
+	if not exotic_free_drive or not driving or route_reset_active: return
+	route_reset_active = true
+	route_reset_cover.show()
+	route_reset_status.text = "Preparing route…"
+	_reposition_for_test.call_deferred(full_route)
+
+func _reposition_for_test(full_route: bool) -> void:
+	# Never reload Walkthrough from a touch or GUI signal. Keep the current
+	# camera, world and loaner alive while the test window is rebuilt.
+	var sign_ := feed_next_direction if full_route else depot_next_direction
+	var metro: Node = world.region.metro
+	var z: float = (metro.FEED_ROUTE_N if sign_ == 1 else metro.FEED_ROUTE_S) if full_route else metro.DEPOT_BOUNDARY-sign_*111.0
+	await get_tree().process_frame
+	await get_tree().process_frame
+	throttle_finger = -1
+	brake_finger = -1
+	steer_finger = -1
+	touch_steer = 0.0
+	steer_start = 0.0
+	_reset_flight()
+	speed = 0.0
+	craft.velocity = Vector3.ZERO
+	metro.update_detail_altitude(0.0,false)
+	await metro.clear_lab_tiles()
+	var point := Vector3(metro.DEPOT_X,0,z)
+	craft.position = point + Vector3.UP*(world.elevation(point)+0.65)
+	craft.rotation.y = PI if sign_ == 1 else 0.0
+	craft.reset_physics_interpolation()
+	chase.make_current()
+	route_reset_status.text = "Loading the test stretch…"
+	for i in 64:
+		world.update_streaming(craft.position,Vector3.ZERO)
+		if metro.lab_window_ready(): break
+		await get_tree().process_frame
+	# Let the physics server register the new colliders before accepting input.
+	await get_tree().physics_frame
+	feed_route_direction = sign_ if full_route else 0
+	if full_route:
+		feed_next_direction = -sign_
+		feed_route_button.text = "Route: Face North" if feed_next_direction == 1 else "Route: Face South"
+	else:
+		depot_next_direction = -sign_
+		depot_button.text = "Depot: Face North" if depot_next_direction == 1 else "Depot: Face South"
+	_restart_frame_diagnostics()
+	route_reset_cover.hide()
+	route_reset_active = false
 
 func _make_craft() -> void :
 	craft.name = "StarterCraft"
@@ -619,6 +661,19 @@ func _make_display() -> void :
 	depot_button.pressed.connect(_restart_at_depot)
 	feed_route_button = _button("Route: Face North", Vector2(0, 254), Vector2(197, 42))
 	feed_route_button.pressed.connect(_restart_stream_route.bind(true))
+	route_reset_cover = ColorRect.new()
+	route_reset_cover.color = Color(0.025,0.035,0.055,0.94)
+	route_reset_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	route_reset_cover.z_index = 100
+	display.add_child(route_reset_cover)
+	route_reset_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	route_reset_status = Label.new()
+	route_reset_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	route_reset_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	route_reset_status.add_theme_font_size_override("font_size",29)
+	route_reset_cover.add_child(route_reset_status)
+	route_reset_status.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	route_reset_cover.hide()
 	market_status = Label.new()
 	market_status.position = Vector2(24, 228 if exotic_free_drive else 131)
 	market_status.add_theme_font_size_override("font_size", 17)
@@ -688,6 +743,9 @@ func is_board_button_at(point: Vector2) -> bool:
 		is_instance_valid(market_button) and market_button.visible and market_button.get_global_rect().has_point(point))
 
 func _input(event: InputEvent) -> void :
+	if route_reset_active:
+		get_viewport().set_input_as_handled()
+		return
 	if not entering_shop.is_empty():
 		get_viewport().set_input_as_handled()
 		return
@@ -1257,6 +1315,7 @@ func _sync_garage_lights() -> void :
 			bulb.visible = enabled
 
 func _physics_process(delta: float) -> void :
+	if route_reset_active: return
 	_sync_garage_lights()
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
 		return
@@ -1419,6 +1478,7 @@ func _sample_feed_route(now: int) -> void:
 		feed_route_result = "Route p99 %.1f ms · %d ≥33 ms · %d baked" % [p99,feed_route_over_33,metro.feed_hits]
 
 func _process(delta: float) -> void :
+	if route_reset_active: return
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
 		frame_diagnostics.suspend()
 		return
