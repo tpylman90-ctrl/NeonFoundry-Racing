@@ -35,6 +35,7 @@ const DEPOT_PREFETCH := 115.0
 const DEPOT_STAGES := 7
 const DEPOT_SLICE_US := 3500
 const DEPOT_SLICED_PREFETCH := 155.0
+const BLOCK := preload("res://scripts/world/trinity_block_merge.gd")
 const FEED_CODEC := preload("res://scripts/world/trinity_feed_codec.gd")
 const FEED := preload("res://scripts/world/trinity_feed_cell.gd")
 const FEED_PREFETCH := 188.0
@@ -116,6 +117,9 @@ var next_keys: Array[Vector2i] = []
 var depot_staged := false
 var depot_sliced := false
 var feed_enabled := false
+var merge_block_meshes := false
+var seed_lab_feed := false
+var mounted_block_pages := 0
 var feed_boundary := INF
 var feed_hits := 0
 var feed_pages := 0
@@ -142,6 +146,7 @@ func set_depot_staged(enabled: bool, sliced := false, baked := false) -> void:
 	_reset_run_counters()
 
 func _reset_run_counters() -> void:
+	mounted_block_pages = 0
 	feed_hits = 0
 	feed_pages = 0
 	feed_fallbacks = 0
@@ -311,7 +316,16 @@ func _apply_feed(host: Node3D, state: Dictionary, recipe: Resource, pacer: Build
 	for key in recipe.tile_metadata:
 		var field: Variant = recipe.tile_metadata[key]
 		host.set_meta(key,field.duplicate(true) if field is Array or field is Dictionary else field)
+	var block: MeshInstance3D = null
+	if merge_block_meshes and not recipe.merged_block.is_empty():
+		if pacer != null and pacer.due(): await pacer.next_slice
+		block = BLOCK.mount(recipe.merged_block)
+		if block != null:
+			host.add_child(block)
+			host.set_meta("merged_block",true)
+			mounted_block_pages += 1
 	for page: Dictionary in recipe.pages:
+		if block != null and BLOCK.replaces(page): continue
 		if pacer != null and pacer.due(): await pacer.next_slice
 		var node := FEED_CODEC.mount(page)
 		if node == null:
@@ -544,7 +558,16 @@ func _land_exists(k: Vector2i) -> bool:
 
 func _build(host: Node3D, k: Vector2i) -> void:
 	var state := {"plants":{"oak_full":[]},"lanes":[],"fixtures":[]}
+	# Only during the explicit covered Route reset, not during a measured
+	# run. Seed Baked in both variants with equivalent initial geometry.
+	var seed: Resource
+	if seed_lab_feed and feed_enabled and FEED.includes(k) and ResourceLoader.exists(FEED.path_for(k)):
+		var loaded := ResourceLoader.load(FEED.path_for(k))
+		if loaded is FEED and loaded.valid_for(k): seed = loaded
 	for step in DEPOT_STAGES:
+		if seed != null and step in [1,2]:
+			if step==1: await _apply_feed(host,state,seed)
+			continue
 		await _build_part(host, k, state, step)
 
 func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer: BuildPacer = null) -> void:

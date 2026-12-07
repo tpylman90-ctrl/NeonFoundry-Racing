@@ -1,7 +1,7 @@
 extends Resource
 ## Build-time snapshot of the real Metro plot + road phases, split by root
 ## batch so main-thread scene instantiation can yield between batches.
-const SCHEMA := 3
+const SCHEMA := 4
 const DIRECTORY := "res://prebaked_feed"
 const FIRST_ROW := 7
 const LAST_ROW := 17
@@ -11,6 +11,7 @@ const LAST_COL := 6
 @export var cell := Vector2i.ZERO
 @export var pages: Array[Dictionary] = []
 @export var plan: Dictionary = {}
+@export var merged_block: Dictionary = {}
 @export var tile_metadata: Dictionary = {}
 
 static func path_for(k: Vector2i) -> String:

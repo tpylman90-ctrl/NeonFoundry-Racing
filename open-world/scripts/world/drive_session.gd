@@ -84,6 +84,8 @@ var shadow_button: Button
 var near_shadow_range := false
 var depot_button: Button
 var feed_route_button: Button
+var block_button: Button
+var merge_blocks_requested := false
 var route_reset_active := false
 var route_reset_cover: ColorRect
 var route_reset_status: Label
@@ -489,6 +491,13 @@ func _toggle_depot_stream() -> void:
 	_update_depot_stream_button()
 	_restart_frame_diagnostics()
 
+func _toggle_block_meshes() -> void:
+	if not exotic_free_drive or not driving or route_reset_active: return
+	merge_blocks_requested = not merge_blocks_requested
+	block_button.text = "Blocks: Merged" if merge_blocks_requested else "Blocks: Original"
+	notice = "Use Stream: Baked, then tap Route to apply"
+	notice_time = 3.0
+
 func _restart_at_depot() -> void:
 	_restart_stream_route(false)
 
@@ -517,6 +526,8 @@ func _reposition_for_test(full_route: bool) -> void:
 	craft.velocity = Vector3.ZERO
 	metro.update_detail_altitude(0.0,false)
 	await metro.clear_lab_tiles()
+	metro.merge_block_meshes = full_route and merge_blocks_requested and metro.feed_enabled
+	metro.seed_lab_feed = full_route and metro.feed_enabled
 	var point := Vector3(metro.DEPOT_X,0,z)
 	craft.position = point + Vector3.UP*(world.elevation(point)+0.65)
 	craft.rotation.y = PI if sign_ == 1 else 0.0
@@ -527,6 +538,7 @@ func _reposition_for_test(full_route: bool) -> void:
 		world.update_streaming(craft.position,Vector3.ZERO)
 		if metro.lab_window_ready(): break
 		await get_tree().process_frame
+	metro.seed_lab_feed = false
 	# Let the physics server register the new colliders before accepting input.
 	await get_tree().physics_frame
 	feed_route_direction = sign_ if full_route else 0
@@ -661,6 +673,8 @@ func _make_display() -> void :
 	depot_button.pressed.connect(_restart_at_depot)
 	feed_route_button = _button("Route: Face North", Vector2(0, 254), Vector2(197, 42))
 	feed_route_button.pressed.connect(_restart_stream_route.bind(true))
+	block_button = _button("Blocks: Original", Vector2(0, 301), Vector2(197, 42))
+	block_button.pressed.connect(_toggle_block_meshes)
 	route_reset_cover = ColorRect.new()
 	route_reset_cover.color = Color(0.025,0.035,0.055,0.94)
 	route_reset_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -713,6 +727,7 @@ func _make_display() -> void :
 		stream_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		depot_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		feed_route_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		block_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		market_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for pad in [steer_pad, brake_pad, throttle_pad, lift_pad, lower_pad]:
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -814,6 +829,8 @@ func _input(event: InputEvent) -> void :
 				_restart_at_depot()
 			elif feed_route_button.visible and feed_route_button.get_global_rect().has_point(event.position):
 				_restart_stream_route(true)
+			elif block_button.visible and block_button.get_global_rect().has_point(event.position):
+				_toggle_block_meshes()
 			elif driving and market_button.visible and market_button.get_global_rect().has_point(event.position):
 				_market_action()
 			elif driving and minimap.visible and minimap.get_global_rect().has_point(event.position):
@@ -1263,6 +1280,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	stream_button.visible = enabled and exotic_free_drive
 	depot_button.visible = enabled and exotic_free_drive
 	feed_route_button.visible = enabled and exotic_free_drive
+	block_button.visible = enabled and exotic_free_drive
 	if not enabled:
 		message.text = ""
 
@@ -1475,7 +1493,7 @@ func _sample_feed_route(now: int) -> void:
 		if feed_route_samples.size() < 20: return
 		feed_route_samples.sort()
 		var p99 := feed_route_samples[mini(ceili(feed_route_samples.size()*0.99)-1,feed_route_samples.size()-1)]
-		feed_route_result = "Route p99 %.1f ms · %d ≥33 ms · %d baked" % [p99,feed_route_over_33,metro.feed_hits]
+		feed_route_result = "Route p99 %.1f ms · %d ≥33 ms · %d merged" % [p99,feed_route_over_33,metro.mounted_block_pages]
 
 func _process(delta: float) -> void :
 	if route_reset_active: return
@@ -1524,7 +1542,7 @@ func _process(delta: float) -> void :
 			if not feed_route_result.is_empty():
 				frame_caption += "\n" + feed_route_result
 			elif feed_route_direction != 0:
-				frame_caption += "\nRoute · %d baked · keep straight" % metro.feed_hits
+				frame_caption += "\nRoute · %d baked · %d merged" % [metro.feed_hits,metro.mounted_block_pages]
 			elif depot_peak_ms > 0.0:
 				frame_caption += "\nDepot %.1f ms worst · Approach %.1f ms · %d ≥33 ms · %d ready" % [depot_peak_ms,depot_approach_peak_ms,depot_over_33,metro.depot_hits]
 	display_timer += delta

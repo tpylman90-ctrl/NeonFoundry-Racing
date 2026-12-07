@@ -2,6 +2,7 @@ extends SceneTree
 const GARAGE := "res://scenes/garage/Walkthrough.tscn"
 const CELL := preload("res://scripts/world/trinity_feed_cell.gd")
 const CODEC := preload("res://scripts/world/trinity_feed_codec.gd")
+const BLOCK := preload("res://scripts/world/trinity_block_merge.gd")
 const BATCH := preload("res://scripts/world/city_batch.gd")
 
 func _initialize() -> void: bake.call_deferred()
@@ -57,11 +58,12 @@ func bake() -> void:
 				else:
 					feed.pages.append(page)
 			host.free()
+			feed.merged_block = BLOCK.record(feed.pages,Vector3(x*256.0,0,z*256.0))
 			if ResourceSaver.save(feed,CELL.path_for(k),ResourceSaver.FLAG_COMPRESS) != OK:
 				push_error("Could not save cell %s" % k)
 				failed = true
 			summary.append({"cell":[x,z],"pages":feed.pages.size(),"meshes":meshes,
-				"collision_shapes":boxes,"batches":batches,"instances":instances})
+				"collision_shapes":boxes,"batches":batches,"instances":instances,"merged_triangles":feed.merged_block.get("triangles",0)})
 	# Only these exact files may be included by the exported package.
 	var file := FileAccess.open(CELL.DIRECTORY+"/manifest.json",FileAccess.WRITE)
 	if file: file.store_string(JSON.stringify({"schema":CELL.SCHEMA,"cells":summary},"  ")+"\n")
