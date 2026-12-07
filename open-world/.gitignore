@@ -16,3 +16,4 @@ assets/**
 !assets/**/*.md
 !assets/city/hollow_creek_roadside/*.glb
 !assets/city/hollow_creek_roadside/*.tscn
+!assets/city/rally/rally_micro.png

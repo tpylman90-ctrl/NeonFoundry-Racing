@@ -6,13 +6,25 @@ uniform sampler2D duff_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D cliff_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D cliff_relief : filter_linear_mipmap, repeat_enable;
 uniform sampler2D prairie_turf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rally_micro : filter_linear_mipmap, repeat_enable;
+uniform vec4 ironcap_area = vec4(0.0,0.0,1.0,1.0);
+uniform vec4 copper_area = vec4(0.0,0.0,1.0,1.0);
+uniform vec4 chalk_area = vec4(0.0,0.0,1.0,1.0);
 uniform float metro_tint=0.0;
 varying vec3 ground_pos;
 varying vec3 world_normal;
+varying vec3 rally_setting;
+
+float landscape_weight(vec2 uv, vec4 region) {
+    return 1.0-smoothstep(0.56,1.0,length((uv-region.xy)/region.zw));
+}
 
 void vertex() {
     ground_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     world_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+    vec2 world_xz=ground_pos.xz;
+    rally_setting=vec3(landscape_weight(world_xz,ironcap_area),
+                       landscape_weight(world_xz,copper_area),landscape_weight(world_xz,chalk_area))*step(.5,metro_tint);
 }
 float crop_patch(vec2 uv, vec4 box) {
     vec2 q=min(uv-box.xy,box.zw-uv);
@@ -78,6 +90,31 @@ void fragment() {
             float soil_between=smoothstep(-.46,.34,furrows)*alias_guard;
             float plot=max(rows_a,rows_b)*(1.0-shoulder);
             ALBEDO=mix(ALBEDO,tint*(.91+broad*.23)*mix(vec3(1.10,1.10,.92),vec3(.67,.56,.39),soil_between*.69),plot*.95);
+        }
+        // One extra fetch only at low altitude in one of three named areas.
+        // Layered faces still read beyond the high-frequency texture radius.
+        vec3 setting=rally_setting;
+        float mask=max(setting.x,max(setting.y,setting.z))*(1.0-shoulder*.96);
+        if (mask>0.004) {
+            float material_edge=smoothstep(.035,.20,slope);
+            float laminated=.56+.30*bands+.14*broad;
+            vec3 strata=mix(vec3(.22,.24,.22),vec3(.59,.53,.43),laminated);
+            vec3 oxide=mix(vec3(.49,.275,.163),vec3(.74,.515,.32),laminated);
+            vec3 chalk=mix(ALBEDO,vec3(.56,.56,.41)*(0.72+.28*bands),material_edge*.86);
+            vec3 styled=mix(chalk,oxide,setting.y);
+            styled=mix(styled,mix(ALBEDO,strata,.50+material_edge*.46),setting.x);
+            float distance_m=length(VERTEX);
+            float grit_weight=(1.0-smoothstep(22.0,104.0,distance_m))*mask;
+            if (grit_weight>.012) {
+                vec2 skew=vec2(uv.x*.87+uv.y*.47,uv.y*.87-uv.x*.47);
+                vec2 map_uv=mix(uv,skew,setting.y)/(3.8-1.25*setting.y);
+                vec4 packed_sample=texture(rally_micro,map_uv+drift*.024);
+                float grit=mix(packed_sample.b,packed_sample.g,setting.y);
+                grit=mix(grit,packed_sample.r,setting.x);
+                styled*=1.0+(grit-.53)*.79*grit_weight;
+                NORMAL=normalize(NORMAL+vec3(packed_sample.a-.51,grit-.53,0.0)*(.102*grit_weight));
+            }
+            ALBEDO=mix(ALBEDO,styled,mask*.87);
         }
     }
     ROUGHNESS=.97-dry*.04;

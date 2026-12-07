@@ -22,13 +22,13 @@ vec3 ALBEDO, NORMAL;
 float ROUGHNESS;
 uniform float TIME;
 vec2 xy, world_xz;
-vec3 ground_pos, world_normal;
+vec3 ground_pos, world_normal, VERTEX, rally_setting;
 vec4 COLOR;
 """+source+"""
 void main(){
     xy=world_xz=uv*130.0;
     ground_pos=vec3(xy.x,2.0,xy.y); world_normal=NORMAL=vec3(0,1,0);
-    COLOR=vec4(.3,.44,.23,.15);
+    COLOR=vec4(.3,.44,.23,.15); VERTEX=vec3(xy*.01,2.0); rally_setting=vec3(.7,.0,.0);
     evaluate();
     color=vec4(ALBEDO,ROUGHNESS);
 }

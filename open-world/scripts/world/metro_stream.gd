@@ -4,6 +4,7 @@ extends Node3D
 const FORGE_SITES = preload("res://scripts/world/forge_sites.gd")
 const BIOME := preload("res://scripts/world/biome_plan.gd")
 const BIOME_TILE := preload("res://scripts/world/biome_tiles.gd")
+const RALLY := preload("res://scripts/world/rally_terrain.gd")
 const SCENIC_SITES := preload("res://scripts/world/scenic_sites.gd")
 const SHORE: = preload("res://scripts/world/metro_shore.gd")
 const YARDS: = preload("res://scripts/world/metro_yards.gd")
@@ -360,6 +361,10 @@ func setup(owner_region: Node3D) -> void :
 	metro_grass = land_source.grass_material.duplicate()
 	metro_grass.set_shader_parameter("metro_tint", 1.0)
 	metro_grass.set_shader_parameter("prairie_turf", preload("res://assets/city/materials/grass.png"))
+	metro_grass.set_shader_parameter("rally_micro",RALLY.SURFACE)
+	metro_grass.set_shader_parameter("ironcap_area",RALLY.uniform_for(0))
+	metro_grass.set_shader_parameter("copper_area",RALLY.uniform_for(1))
+	metro_grass.set_shader_parameter("chalk_area",RALLY.uniform_for(2))
 	for id: String in P.ROUTES:
 		for raw: Array in P.ROUTES[id][2]:
 			var n: = P.raw(raw)
@@ -560,6 +565,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 				if clip.has_area(): _terrain(tile, clip, 8)
 			if parcels.has(id): _road_mesh(tile, parcels[id])
 			SCENIC_SITES.mount_horizon(tile,self,id)
+			RALLY.mount_spires(tile,self,area,true)
 			FORGE_SITES.CAMPUS.mount(tile,area,self,true)
 		else:
 			add_child(tile)
@@ -660,6 +666,8 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			LIB_NATURE.mount(host, habitat)
 			BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
 			BIOME_TILE.understory(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions)
+			RALLY.mount_detail(host,self,bounds,exclusions,lanes+destination_lanes+home_approaches)
+			RALLY.mount_spires(host,self,bounds)
 			state.habitat = habitat
 		6:
 			var habitat: Dictionary = state.habitat
@@ -680,6 +688,12 @@ func _art_ground(at:Vector2)->float:
 
 func _art_walk_ground(at:Vector2)->float:
 	return land_source.drive_ground(at)+.279
+
+func rally_detail_allowed(point:Vector2, forbidden:Array, lanes:Array)->bool:
+	if ACCESS.nearest(point,lanes)<4.25: return false
+	for row: Variant in forbidden:
+		if row is Rect2 and row.grow(1.92).has_point(point): return false
+	return true
 
 func _roadside_reserved(point: Vector2) -> bool:
 	for row: Array in SCENIC_SITES.GREEN.SITE.values():
@@ -733,7 +747,7 @@ func visual_ground(p: Vector2, bounds: Rect2) -> float:
 	for district: Rect2 in P.DOMAINS:
 		var clip: = bounds.intersection(district)
 		if clip.has_point(p):
-			var grid: = 32 if SHORE.near_water(clip) or BIOME.UPPER.intersects(clip) or BIOME.COAST.intersects(clip) or BIOME.MARSH.intersects(clip) or clip.intersects(Rect2(-4950, 2410, 360, 240)) else 16
+			var grid := _terrain_grid(clip,16)
 			return ACCESS.visual_floor(p, clip, Vector2.ONE * grid, land_source.ground_y)
 	return land_source.ground_y(p) - 0.105
 
@@ -800,9 +814,14 @@ func _mesh(host: Node3D, name_: String, v: PackedVector3Array, n: PackedVector3A
 	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	host.add_child(item)
 
+func _terrain_grid(r:Rect2, base:int)->int:
+	if SHORE.near_water(r) or r.intersects(Rect2(-4950,2410,360,240)): return 32
+	if BIOME.UPPER.intersects(r) or BIOME.COAST.intersects(r) or BIOME.MARSH.intersects(r): return maxi(base,32)
+	if RALLY.tile_has_rally(r): return 32 if base>=16 else 16
+	return base
+
 func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
-	if SHORE.near_water(r) or r.intersects(Rect2(-4950, 2410, 360, 240)): GRID = 32
-	if BIOME.UPPER.intersects(r) or BIOME.COAST.intersects(r) or BIOME.MARSH.intersects(r): GRID = maxi(GRID,32)
+	GRID = _terrain_grid(r,GRID)
 	var v: = PackedVector3Array(); var i: = PackedInt32Array()
 	var n: = PackedVector3Array(); var c: = PackedColorArray()
 	var step: = r.size / GRID
@@ -827,13 +846,14 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 				grass = Color("#817f6d").lerp(Color("#64744e"), greenspace * 0.92)
 			grass = BIOME.ground_color(p,grass,clearance(p))
 			grass = SHORE.shade(p, h, grass)
+			grass = RALLY.shade(p,clearance(p),n[-1],grass)
 			grass.a = 1.0 - smoothstep(1.0, 10.0, clearance(p))
 			c.append(grass)
 			if x < GRID and z < GRID:
 				var a: = z * (GRID + 1) + x
 				i.append_array([a, a + 1, a + GRID + 1, a + 1, a + GRID + 2, a + GRID + 1])
 	_mesh(host, "Prairie terrain", v, n, i, c, metro_grass)
-	var walkable := r.intersects(Rect2(-4950, 2410, 360, 240))
+	var walkable := r.intersects(Rect2(-4950, 2410, 360, 240)) or RALLY.tile_has_rally(r)
 	if not walkable:
 		for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
 			if r.intersects(SCENIC_SITES.ROADSIDE.footprint(row[0]).grow(32.)):

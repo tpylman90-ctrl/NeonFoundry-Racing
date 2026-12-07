@@ -15,6 +15,7 @@ const B: = preload("res://scripts/world/city_batch.gd")
 const ART: = preload("res://scripts/world/city_art.gd")
 const SCATTER: = preload("res://scripts/world/landscape_scatter.gd")
 const LAND: = "res://assets/city/landscape/"
+const RALLY := preload("res://scripts/world/rally_terrain.gd")
 const GEOLOGY: = preload("res://assets/city/region_terrain.gdshader")
 const TILE: = 144.0
 const KEEP: = 460.0
@@ -172,6 +173,7 @@ func ground_y(p: Vector2) -> float:
 		return metro_ground
 	var height = metro_ground + METRO.country_relief(p, metro_dist)
 	height = BIOMES.ground(p,height,minf(dist,metro_dist))
+	height += RALLY.relief(p,minf(dist,metro_dist))
 	for site in FORGE_SITES.SITES:
 		var rect: Rect2 = site[0]
 		var center: Vector2 = site[1]
