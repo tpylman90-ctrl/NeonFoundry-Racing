@@ -78,7 +78,7 @@ func _ready() -> void :
 		obstacles.append(shape)
 		if v.kind in ["factory", "farm", "store", "school"]:
 			candidates.append({"p": v.p, "rect": shape, "front": Vector2(0.0, cos(v.yaw))})
-	regional_lanes = ACCESS.select(candidates, road_options, Rect2(-1860.0, 155.0, 1303.0, 1538.0), drive_ground, _major_clearance, obstacles)
+	regional_lanes = ACCESS.select(candidates, road_options, Rect2(-1860.0, 155.0, 2420.0, 1538.0), drive_ground, _major_clearance, obstacles)
 	var front_rows:Array=[]
 	for id:String in P.ROUTES:
 		var line:=P.path(id)

@@ -3,8 +3,11 @@ extends RefCounted
 const SEA := -0.62 # Same datum as the Trinity and Elm water.
 const COAST := Rect2(1140, 4830, 1700, 490)
 const UPPER := Rect2(-1025, 4750, 3320, 555)
+const MARSH := Rect2(-834, 3820, 370, 376)
+const MARSH_POOLS := [Vector4(-721,3952,84,49),Vector4(-638,3992,69,53),Vector4(-591,4065,54,38)]
+const WESTWOOD := Rect2(-5710, 3680, 584, 616)
 const HOMES_RESERVE := Rect2(145, 4785, 592, 117)
-const FOREST := [Vector4(-5520,2740,430,1130),Vector4(-4720,4210,530,510),Vector4(-3900,4890,585,320),Vector4(-2360,1810,610,425),Vector4(-3380,2870,380,405)]
+const FOREST := [Vector4(-5520,2740,430,1130),Vector4(-5460,3957,305,320),Vector4(-5310,4175,305,261),Vector4(-4720,4210,530,510),Vector4(-3900,4890,585,320),Vector4(-2360,1810,610,425),Vector4(-3380,2870,380,405)]
 const FIELDS := [Rect2(-4990,3145,255,222),Rect2(-4230,3125,250,235),Rect2(-3085,2500,268,240),Rect2(-4915,3430,214,185)]
 const FIELD_COLORS := [Color("#6f823b"),Color("#a78b49"),Color("#727c44"),Color("#879353")]
 
@@ -21,9 +24,18 @@ static func upper_gap(p: Vector2) -> float:
 	var half_width := 29.0 + basin*104.0 + 18.0*smoothstep(1370.,1770.,p.x)
 	return maxf(head-half_width, maxf((-959.0-p.x)*.86, (p.x-2020.0)*.9))
 
-static func water_gap(p: Vector2) -> float:
+static func marsh_gap(p: Vector2) -> float:
+	if not MARSH.has_point(p): return INF
 	var gap := INF
-	if UPPER.has_point(p): gap = upper_gap(p)
+	for basin: Vector4 in MARSH_POOLS:
+		var d := (p - Vector2(basin.x, basin.y)) / Vector2(basin.z, basin.w)
+		var ripple := sin(p.x*.050+p.y*.021)*.095 + sin(p.y*.074-p.x*.023)*.053
+		gap = minf(gap, (d.length() - 1.0 + ripple) * minf(basin.z, basin.w))
+	return gap
+
+static func water_gap(p: Vector2) -> float:
+	var gap := marsh_gap(p)
+	if UPPER.has_point(p): gap = minf(gap, upper_gap(p))
 	if COAST.has_point(p) and p.x > 1180.0:
 		gap = minf(gap, coast_z(p.x)-p.y)
 	return gap
@@ -57,6 +69,9 @@ static func ground(p: Vector2, old: float, road: float) -> float:
 static func ground_color(p: Vector2, grass: Color, gap_road: float) -> Color:
 	var mottled := .5+.5*sin(p.x*.034+p.y*.012)*sin(p.y*.031-p.x*.018)
 	var tint := grass.lerp(Color("#53693d").lerp(Color("#3c5737"),mottled),forest(p)*.88)
+	var wet := marsh_gap(p)
+	if wet < 48.0:
+		tint = tint.lerp(Color("#39493b").lerp(Color("#777050"),mottled),1.0-smoothstep(9.0,48.0,wet))
 	var field := field_at(p)
 	if field>=0 and gap_road>16.:
 		tint = tint.lerp(FIELD_COLORS[field],.83)

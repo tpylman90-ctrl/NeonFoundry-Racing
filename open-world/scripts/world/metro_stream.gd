@@ -97,6 +97,7 @@ var park_cells: Dictionary = {}
 var destination_lanes: Array = []
 var home_approaches: Array = HOME.connectors()
 var arrival_cells: Dictionary = {}
+var scenic_arrivals: Dictionary = {}
 var buckets: = {}
 var junctions: = {}
 var residents: = {}
@@ -398,6 +399,13 @@ func setup(owner_region: Node3D) -> void :
 		var id: Vector2i = route.owner
 		if not arrival_cells.has(id): arrival_cells[id] = []
 		arrival_cells[id].append(route)
+	for route: Dictionary in SCENIC_SITES.outpost_paths(self):
+		var id: Vector2i = route.owner
+		if not arrival_cells.has(id): arrival_cells[id] = []
+		if not scenic_arrivals.has(id): scenic_arrivals[id] = []
+		arrival_cells[id].append(route)
+		scenic_arrivals[id].append(route)
+		destination_lanes.append(route)
 	trailer_lots = PARKS.plan(self)
 	for lot in trailer_lots:
 		var home: Vector2i = lot.key
@@ -635,6 +643,7 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			var habitat: = LIB_NATURE.plan(self, k, bounds, lanes + destination_lanes, plants, state.placed, exclusions)
 			LIB_NATURE.mount(host, habitat)
 			BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
+			BIOME_TILE.understory(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions)
 			state.habitat = habitat
 		6:
 			var habitat: Dictionary = state.habitat
@@ -696,7 +705,7 @@ func visual_ground(p: Vector2, bounds: Rect2) -> float:
 	for district: Rect2 in P.DOMAINS:
 		var clip: = bounds.intersection(district)
 		if clip.has_point(p):
-			var grid: = 32 if SHORE.near_water(clip) or BIOME.UPPER.intersects(clip) or BIOME.COAST.intersects(clip) or clip.intersects(Rect2(-4950, 2410, 360, 240)) else 16
+			var grid: = 32 if SHORE.near_water(clip) or BIOME.UPPER.intersects(clip) or BIOME.COAST.intersects(clip) or BIOME.MARSH.intersects(clip) or clip.intersects(Rect2(-4950, 2410, 360, 240)) else 16
 			return ACCESS.visual_floor(p, clip, Vector2.ONE * grid, land_source.ground_y)
 	return land_source.ground_y(p) - 0.105
 
@@ -765,7 +774,7 @@ func _mesh(host: Node3D, name_: String, v: PackedVector3Array, n: PackedVector3A
 
 func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 	if SHORE.near_water(r) or r.intersects(Rect2(-4950, 2410, 360, 240)): GRID = 32
-	if BIOME.UPPER.intersects(r) or BIOME.COAST.intersects(r): GRID = maxi(GRID,32)
+	if BIOME.UPPER.intersects(r) or BIOME.COAST.intersects(r) or BIOME.MARSH.intersects(r): GRID = maxi(GRID,32)
 	var v: = PackedVector3Array(); var i: = PackedInt32Array()
 	var n: = PackedVector3Array(); var c: = PackedColorArray()
 	var step: = r.size / GRID
@@ -803,7 +812,9 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 	var water: = SHORE.build(r)
 	_mesh(host, "Trinity and Elm continuous water", water[0], water[1], water[2], water[3], SHORE.material())
 	var new_water:=BIOME_TILE.water_area(r)
-	_mesh(host,"Glasswater and Sunbreak tide",new_water[0],new_water[1],new_water[2],new_water[3],SHORE.material())
+	var water_name := "Mill Creek wetland pools" if BIOME.MARSH.intersects(r) else "Glasswater and Sunbreak tide"
+	_mesh(host,water_name,new_water[0],new_water[1],new_water[2],new_water[3],SHORE.material())
+	BIOME_TILE.distant_canopy(host,self,r)
 	if r.end.y>=P.NORTH and r.end.x>1280.:
 		var wx:=maxf(r.position.x,1280.0)
 		var len_x:=r.end.x-wx
@@ -818,6 +829,11 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 			_mesh(host,"Open sea horizon",off[0],off[1],off[2],off[3],SHORE.material())
 
 func _road_mesh(host:Node3D,rows:Array)->void:
+	var gravel := rows.filter(func(row:Array)->bool: return row[7]=="gravel")
+	if not gravel.is_empty():
+		_road_section(host,gravel,false,true)
+		rows=rows.filter(func(row:Array)->bool: return row[7]!="gravel")
+	if rows.is_empty(): return
 	if not host.name.begins_with("Metro tile"):
 		_road_section(host,rows,false)
 		return
@@ -831,7 +847,7 @@ func _road_mesh(host:Node3D,rows:Array)->void:
 		_road_section(host,trial,true)
 		host.set_meta("v45_aged_asphalt_segments",trial.size())
 
-func _road_section(host:Node3D,rows:Array,curated:bool)->void:
+func _road_section(host:Node3D,rows:Array,curated:bool,gravel:=false)->void:
 	var v: = PackedVector3Array(); var idx: = PackedInt32Array()
 	var n: = PackedVector3Array(); var c: = PackedColorArray()
 	for row in rows:
@@ -847,8 +863,11 @@ func _road_section(host:Node3D,rows:Array,curated:bool)->void:
 				var rise: float = land_source.ground_y(q)
 				v.append(Vector3(q.x, drive_height(q, rise) + 0.095, q.y))
 				n.append(Vector3.UP)
-				c.append(Color("#706d60") if park else ASPHALT)
+				c.append(Color("#b2a184").lerp(Color("#8f7957"),.5+.5*sin(q.x*.18+q.y*.088)) if gravel else (Color("#706d60") if park else ASPHALT))
 		idx.append_array([begin, begin + 1, begin + 2, begin + 1, begin + 3, begin + 2])
+	if gravel:
+		_mesh(host,"Textured county gravel road",v,n,idx,c,ACCESS.surface_material(),true,.36)
+		return
 	_mesh(host, "Aged asphalt from Surface Library" if curated else "Metro highway ribbons", v, n, idx, c, V45_ART.road_material() if curated else B.material_for("asphalt"),curated,1./4.)
 	if not v.is_empty() and host.name.begins_with("Metro tile"):
 		var first = Vector2(v[0].x, v[0].z)
@@ -859,6 +878,8 @@ func _road_section(host:Node3D,rows:Array,curated:bool)->void:
 
 func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: Array, pacer: BuildPacer = null) -> void :
 	_road_mesh(host, rows)
+	rows=rows.filter(func(row:Array)->bool: return row[7]!="gravel")
+	if rows.is_empty(): return
 	var tile: Vector2i = _key(rows[0][0].lerp(rows[0][1], .5))
 	var intersections: Array[Vector2] = []
 	var junction_bounds := Rect2(Vector2(tile) * P.TILE, Vector2.ONE * P.TILE).grow(25)
@@ -914,6 +935,8 @@ func _safe(p: Vector2, span: Vector2) -> bool:
 	if not P.in_metro(p) or P.extension(p) < 95.0 or SHORE.distance(p) < 18.0 or p.distance_to(TOWER) < 54.0:
 		return false
 	var probe: = Rect2(p - span * 0.5, span).grow(2.0)
+	if SCENIC_SITES.reserves(probe): return false
+	if BIOME.WESTWOOD.has_point(p) or BIOME.marsh_gap(p) < 38.0: return false
 	if HOME.reserves(probe) or FORGE_SITES.reserves(probe) or _art_reserved_rect(probe): return false
 	if probe.intersects(BIOME.HOMES_RESERVE) or BIOME.water_gap(p)<span.length()*.5+9.: return false
 	for field:Rect2 in BIOME.FIELDS:

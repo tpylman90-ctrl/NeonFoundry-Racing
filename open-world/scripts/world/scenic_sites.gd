@@ -1,6 +1,11 @@
 extends RefCounted
 const B := preload("res://scripts/world/city_batch.gd")
 const GEO := preload("res://scripts/world/biome_plan.gd")
+const ACCESS := preload("res://scripts/world/rural_access.gd")
+const OUTPOSTS := {
+	"Westwood Ranger Post": [Vector2(-5348,3952),"Westwood Forest Drive","FOREST ROAD  /  RANGER POST",Color("#526843")],
+	"Mill Creek Field Station": [Vector2(-500,3942),"Wetland Station Lane","WETLAND RESERVE  /  FIELD STATION",Color("#3e6660")]
+}
 const WOOD := Color("#84725a")
 const WHITE := Color("#e3d9b5")
 const METAL := Color("#535e5d")
@@ -83,6 +88,53 @@ static func fence(stuff:Array,metro:Node3D,start:Vector2,end:Vector2,count:int,r
 		var basis:=Basis(Vector3.UP.cross(forward).normalized(),forward.cross(Vector3.UP.cross(forward)).normalized(),forward)
 		B.add(stuff,a.lerp(b,.5)+Vector3.UP*.58,Vector3(.07,.10,a.distance_to(b)),rail,basis)
 
+static func reserves(footprint:Rect2)->bool:
+	for row: Array in OUTPOSTS.values():
+		if footprint.intersects(Rect2(row[0]-Vector2.ONE*17.,Vector2.ONE*34.)): return true
+	return false
+
+static func outpost_paths(metro:Node3D)->Array:
+	var routes: Array = []
+	for title: String in OUTPOSTS:
+		var row: Array = OUTPOSTS[title]
+		var point: Vector2 = row[0]
+		var key: Vector2i = metro._key(point)
+		var roads: Array = metro.parcels.get(key,[]).filter(func(road:Array)->bool: return road[8]==row[1])
+		var cell := Rect2(Vector2(key)*256.,Vector2.ONE*256.)
+		var lot := {"p":point,"rect":Rect2(point-Vector2(5.3,3.8),Vector2(10.6,7.6))}
+		var paths := ACCESS.select([lot],roads,cell.grow(-1.),metro.land_source.drive_ground,metro.clearance,[lot.rect])
+		for lane: Dictionary in paths:
+			lane["name"]=title
+			lane["owner"]=key
+			routes.append(lane)
+	return routes
+
+static func outpost(host:Node3D,parts:Array,metro:Node3D,at:Vector2,yaw:float,paint:Color)->void:
+	var g:=ground(metro,at)
+	var b:=Basis(Vector3.UP,yaw)
+	var walls:=Color("#85735b")
+	B.add(parts,g+Vector3.UP*1.55,Vector3(8.9,3.05,5.2),walls,b)
+	B.add(parts,g+Vector3.UP*3.25,Vector3(9.72,.34,5.92),paint,b)
+	for side:float in [-1.,1.]:
+		var raised:=g+b.x*side*2.48+Vector3.UP*3.94
+		B.add(parts,raised,Vector3(5.05,.18,6.3),paint,Basis(b.z,side*.245)*b)
+		B.add(parts,g+b.x*side*2.78+b.z*2.64+Vector3.UP*1.79,Vector3(1.66,1.02,.10),Color("#455859"),b)
+		B.add(parts,g+b.x*side*2.78+b.z*2.705+Vector3.UP*1.77,Vector3(1.79,.13,.16),WOOD,b)
+	B.add(parts,g+b.z*2.65+Vector3.UP*1.21,Vector3(1.19,2.24,.15),METAL,b)
+	B.add(parts,g+b.z*3.43+Vector3.UP*.18,Vector3(4.1,.31,1.8),WOOD,b)
+	B.add(parts,g+b.z*4.33+Vector3.UP*.09,Vector3(3.2,.16,.70),WOOD,b)
+	for j in 6:
+		B.add(parts,g+b.x*(float(j)*1.6-4.)+b.z*2.64+Vector3.UP*.32,Vector3(.098,.55,.10),paint,b)
+	var solid := StaticBody3D.new()
+	solid.name = "Outpost shell"
+	host.add_child(solid)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(8.9,3.1,5.2)
+	shape.shape=box
+	shape.transform=Transform3D(b,g+Vector3.UP*1.55)
+	solid.add_child(shape)
+
 static func mount(host:Node3D,metro:Node3D,r:Rect2)->void:
 	var parts:Array=[]
 	if r.has_point(Vector2(2542,4994)):
@@ -107,6 +159,20 @@ static func mount(host:Node3D,metro:Node3D,r:Rect2)->void:
 		fence(parts,metro,Vector2(2690,3798),Vector2(2698,3831),11,WHITE)
 	elif r.has_point(Vector2(-5250,3370)):
 		signpost(host,parts,metro,Vector2(-5250,3370),"WESTWOOD COUNTY","ORCHARDS  /  WORKING FARMS",Color("#52714e"),PI*.12)
+	for route: Dictionary in metro.scenic_arrivals.get(metro._key(r.get_center()),[]):
+		var row: Array = OUTPOSTS[route.name]
+		var at: Vector2 = row[0]
+		var line: PackedVector2Array = route.line
+		var finish: Vector2 = line[-1]
+		var f := at.direction_to(finish)
+		var yaw := atan2(f.x,f.y)
+		outpost(host,parts,metro,at,yaw,row[3])
+		var side := Vector2(f.y,-f.x)
+		signpost(host,parts,metro,finish+side*4.9,route.name,row[2],row[3],yaw)
+		fence(parts,metro,at-side*12.0-f*7.0,at-side*12.0+f*13.0,7,WOOD)
+		if route.name == "Mill Creek Field Station":
+			boardwalk(parts,metro,at+Vector2(-7.,5.),Vector2(-551,3971),2.35)
+		host.set_meta("connected_outpost",route.name)
 	if not parts.is_empty():
 		B.build(host,parts,"Scenic site furnishings")
 		host.set_meta("scenic_site_parts",parts.size())

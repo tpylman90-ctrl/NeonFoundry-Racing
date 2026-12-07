@@ -63,6 +63,8 @@ const ROUTES: = {
 	"Elm Orchard Cutoff": [11.3, "local", [[-3100, 2990], [-3018, 3158], [-2930, 3308], [-2861, 3457], [-2780, 3600]]],
 	"Sunbreak Coast Road": [15.0, "coast", [[2200,4580],[2345,4670],[2460,4800],[2526,4905],[2565,4954],[2630,4972],[2679,4942],[2660,4897],[2565,4954]]],
 	"Red Dune Scenic Loop": [14.0, "desert", [[2240,3330],[2430,3325],[2595,3435],[2650,3680],[2635,3920],[2575,4200],[2465,4380],[2200,4580]]],
+	"Westwood Forest Drive": [10.0, "gravel", [[-5140,3730],[-5278,3775],[-5385,3892],[-5396,4023],[-5280,4096],[-5170,4070],[-5020,3900]]],
+	"Wetland Station Lane": [9.0, "gravel", [[-230,3820],[-342,3836],[-441,3895],[-486,3970],[-472,4032],[-388,4064],[-140,3980]]],
 	"Glasswater Lake Road": [12.0, "coast", [[650,4450],[540,4572],[465,4745],[407,4825],[365,4876],[430,4870],[407,4825]]]
 }
 const TRAILER_PARKS: = [
@@ -81,6 +83,8 @@ const PINS: = {
 	"SG": [FORGE_SITES.GARAGE, Color("#eec980"), "HOLLOW CREEK SALVAGE"],
 	"SB": [Vector2(2555,5020),Color("#e8cb99"),"SUNBREAK BEACH"],
 	"GW": [Vector2(415,5015),Color("#91d2d1"),"GLASSWATER LAKE"],
+	"WD": [Vector2(-5396,4023),Color("#9eb981"),"WESTWOOD FOREST"],
+	"MW": [Vector2(-487,3970),Color("#93bfa8"),"MILL CREEK WETLANDS"],
 	"RD": [Vector2(2580,3760),Color("#e7ad79"),"RED DUNE COUNTRY"]
 }
 static func extension(p: Vector2) -> float:
