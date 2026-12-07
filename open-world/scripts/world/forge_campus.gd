@@ -155,6 +155,16 @@ static func hall(host:Node3D,metro:Node3D,spec:Array,far:bool)->void:
 	add(trim,origin,Vector3(-s.x*.28,s.y-.43,-side-.24),Vector3(16.7,1.28,.27),DARK)
 	lettering(host,"%s  /  %s"%[code,spec[1]],origin+Vector3(-s.x*.28,s.y-.43,-side-.43),PI,.57)
 	if kind==3:
+		var west:=-s.x*.5-.22
+		add(trim,origin,Vector3(west,s.y*.56,-6.8),Vector3(.29,1.95,17.4),DARK)
+		lettering(host,"F03  /  ASSEMBLY",origin+Vector3(west-.17,s.y*.56,-6.8),-PI*.5,.73)
+		for j in 12:
+			var z:float=(j-5.5)*s.z*.069
+			add(trim,origin,Vector3(west,s.y-2.12,z),Vector3(.21,1.12,1.82),STEEL)
+			add(pane,origin,Vector3(west-.117,s.y-2.12,z),Vector3(.12,.59,1.54),GLASS)
+		add(trim,origin,Vector3(west,1.72,11.60),Vector3(.31,2.76,1.42),STEEL)
+		add(pane,origin,Vector3(west-.168,1.69,11.60),Vector3(.13,2.55,1.23),DARK)
+		add(trim,origin,Vector3(west-.315,3.16,11.60),Vector3(.82,.17,2.56),OXIDE)
 		add(trim,origin,Vector3(0,s.y-1.02,side+.29),Vector3(40.2,1.72,.43),DARK)
 		lettering(host,"F O R G E    /    F I N A L   A S S E M B L Y",origin+Vector3(0,s.y-1.02,side+.53),0.,.91)
 		add(trim,origin,Vector3(0.,s.y+.505,-16.47),Vector3(33.8,.13,6.25),INK)
@@ -329,7 +339,13 @@ static func gate(host:Node3D,metro:Node3D,far:bool,freight:bool)->void:
 		B.add(marks,o+Vector3.UP*7.47,Vector3(18.08,.19,1.04),OXIDE,b)
 		if not far:
 			lettering(host,"F O R G E   W O R K S   /   G A T E  1",o+Vector3.UP*6.95-direction*.52,-PI*.5,.66)
-			lettering(host,"VISITOR PARKING  ←   ·   DELIVERIES VIA GATE 2",o-direction*8.0+side*9.1+Vector3.UP*1.52,-PI*.5,.31)
+			var marker:=o-direction*8.0+side*11.65
+			for x:float in [-2.68,2.68]:
+				B.add(rows,marker+side*x+Vector3.UP*.88,Vector3(.12,1.79,.12),STEEL,b)
+			B.add(rows,marker+Vector3.UP*1.63,Vector3(6.35,1.05,.18),DARK,b)
+			B.add(marks,marker+Vector3.UP*2.18,Vector3(6.51,.15,.25),OXIDE,b)
+			lettering(host,"VISITOR PARKING  ←",marker+Vector3.UP*1.86-direction*.102,-PI*.5,.38)
+			lettering(host,"DELIVERIES VIA GATE 2",marker+Vector3.UP*1.51-direction*.102,-PI*.5,.25)
 	surface(host,rows,"Forge freight gate" if freight else "Forge visitor gate gantry","metal")
 	surface(host,marks,"Forge gate trim","cast")
 	host.set_meta("forge_gate_2" if freight else "forge_gate_1",true)
