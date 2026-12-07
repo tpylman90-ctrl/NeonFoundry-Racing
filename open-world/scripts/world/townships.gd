@@ -355,8 +355,8 @@ static func factory(c:Dictionary)->void:
 			for s in [-1.,1.]:
 				box(c,"trim",freight,Vector3(x-12.4+s*1.47,.23,8.06),Vector3(.24,.58,.30),YELLOW)
 	for i in 4:
-		box(c,"roof",weld,Vector3(-8.+i*5.2,10.6,-2.5),Vector3(2.22,2.51,3.01),DARK.lightened(.23))
-		box(c,"roof",weld,Vector3(-8.+i*5.2,11.96,-2.5),Vector3(2.51,.31,3.28),STONE.darkened(.27))
+		box(c,"roof",weld,Vector3(-8.+i*5.2,12.03+(i%2)*.62,-2.5),Vector3(2.22,3.83,3.01),DARK.lightened(.23))
+		box(c,"roof",weld,Vector3(-8.+i*5.2,14.03+(i%2)*.62,-2.5),Vector3(2.51,.31,3.28),STONE.darkened(.27))
 		box(c,"glass",weld,Vector3(-8.+i*5.2,6.75,10.63),Vector3(4.46,.72,.19),WINDOW)
 		if not c.far:
 			for j in 6:
@@ -366,6 +366,11 @@ static func factory(c:Dictionary)->void:
 	for j in 9:
 		line(c,Vector2(-24.+j*4.52,8.0),Vector2(-24.+j*4.52,17.0),4.55,ASPHALT)
 	line(c,Vector2(0.,14.),Vector2(0.,24.),6.36,ASPHALT)
+	for i in 5:
+		var u:=5.2+i*4.5
+		line(c,Vector2(u,-2.45),Vector2(u,8.05),4.5,ASPHALT)
+		if not c.far:
+			line(c,Vector2(u-2.25,-2.22),Vector2(u-2.25,6.8),.129,YELLOW,"trim")
 	for i in 6:
 		var at:=point(c,-21.+(i%3)*4.3,11.0+float(i/3)*4.)
 		freight_reel(c,at,1.10+float(i%2)*.19)
@@ -393,6 +398,9 @@ static func green(c:Dictionary)->void:
 			tree(c,point(c,x*1.88,z),"juniper",.47+absf(z-5.)*.012,z)
 	for z in [-.6,14.1]:
 		line(c,Vector2(-7.7,z),Vector2(8.2,z),3.15,STONE)
+	for x in [-6.,6.]:
+		line(c,Vector2(x,-.25),Vector2(x,-5.65),3.48,STONE)
+	line(c,Vector2(7.3,14.1),Vector2(17.1,14.1),2.02,STONE)
 	playground(c,17.0,8.9)
 	fence(c,Vector2(12.0,2.8),Vector2(22.1,2.8),true,BLUE)
 	fence(c,Vector2(22.1,2.8),Vector2(22.1,15.7),true,BLUE)
