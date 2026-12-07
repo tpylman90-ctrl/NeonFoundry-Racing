@@ -46,27 +46,35 @@ static func populate(host:Node3D,metro:Node3D,k:Vector2i,bounds:Rect2,lanes:Arra
 	var p0:=bounds.get_center()
 	var marsh:=GEO.MARSH.intersects(bounds)
 	var fringe:=GEO.UPPER.intersects(bounds) or GEO.COAST.intersects(bounds) or marsh
-	var forest_edge:=GEO.WESTWOOD.intersects(bounds)
+	var forest_edge:=GEO.forest_intersects(bounds)
 	var desert:=GEO.desert(p0)
-	var woods:=GEO.forest(p0)
-	if not fringe and not forest_edge and woods<.045 and desert<.08: return
+	if not fringe and not forest_edge and desert<.08: return
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=812688+10147*k.x+37871*k.y
 	var group:Dictionary={}
 	var taken:Array[Vector2]=[]
 	var species:Array=KITS[1] if desert>.22 else (KITS[2] if fringe else KITS[0])
-	for j in 240:
-		if taken.size()>=MAX_PROPS: break
+	var grove := species==KITS[0]
+	var cap := 112 if grove else MAX_PROPS
+	for j in (324 if grove else 240):
+		if taken.size()>=cap: break
 		var p:=bounds.position+Vector2(rng.randf_range(6.,bounds.size.x-6.),rng.randf_range(6.,bounds.size.y-6.))
+		if grove:
+			# Jittered lattice, not uniform random. Groups interlock at the canopy
+			# while trunk spacing remains readable when viewed from underneath.
+			var step:=bounds.size/18.
+			var cell:=posmod(j*137,324)
+			p=bounds.position+step*(Vector2(cell%18,int(cell/18))+
+				Vector2(rng.randf_range(.28,.72),rng.randf_range(.28,.72)))
 		var woodland:=GEO.forest(p)
 		var dunes:=GEO.desert(p)
 		var bank:=GEO.water_gap(p)
 		var habitat:=woodland if species==KITS[0] else (dunes if species==KITS[1] else (1.0-smoothstep(21.,115.,bank)))
 		if marsh and GEO.MARSH.has_point(p):
 			habitat=1.0-smoothstep(18.,56.,GEO.marsh_gap(p))
-		if habitat<.17 or rng.randf()>habitat*.75: continue
+		if habitat<.14 or rng.randf()>habitat*(1. if grove else .75): continue
 		var patchwork:=sin(p.x*.081+p.y*.028)+cos(p.y*.080-p.x*.041)
-		if species==KITS[0] and patchwork<-.54: continue
+		if grove and patchwork<lerpf(-.27,-1.65,habitat): continue
 		if not METRO.in_metro(p) or p.x < METRO.WEST or p.x > METRO.EAST or p.y > METRO.NORTH or p.y<155.: continue
 		if OLD_SHORE.distance(p)<13. or bank<8. or GEO.HOMES_RESERVE.has_point(p) or GEO.field_at(p,5.)>=0: continue
 		if metro.clearance(p)<18. or metro.land_source.road_clearance(p)<17. or ACCESS.nearest(p,lanes)<8.: continue
@@ -102,9 +110,9 @@ static func populate(host:Node3D,metro:Node3D,k:Vector2i,bounds:Rect2,lanes:Arra
 		if marsh and GEO.MARSH.has_point(p):
 			asset=["shore-sedge","cattail-stand","river-birch","soft-rush","weeping-willow"][int(rng.randi()%5)]
 			size*=.77 if asset in ["shore-sedge","cattail-stand","soft-rush"] else 1.18
-		elif forest_edge and species==KITS[0] and rng.randf()<.27:
+		elif forest_edge and species==KITS[0] and rng.randf()<.08:
 			asset=["bracken-fern","alpine-granite","ponderosa-pine"][int(rng.randi()%3)]
-		if species==KITS[0]: size*=rng.randf_range(1.08,1.56)
+		if grove: size*=rng.randf_range(.81,1.25)
 		var h:float=metro.visual_ground(p,bounds)
 		NATURE.place(group,asset,Vector3(p.x,h-.10,p.y),rng.randf_range(0.,TAU),Vector3(size,size*rng.randf_range(.89,1.14),size))
 		taken.append(p)
@@ -113,11 +121,14 @@ static func populate(host:Node3D,metro:Node3D,k:Vector2i,bounds:Rect2,lanes:Arra
 		folder.name="New biome habitat"
 		host.add_child(folder)
 		NATURE.mount(folder,group)
+		if grove:
+			for batch: Node in folder.get_children():
+				if batch is MultiMeshInstance3D: batch.visibility_range_end=402.
 		host.set_meta("biome_sites",taken)
 
 static var canopy_mesh: SphereMesh
 static func distant_canopy(host:Node3D, metro:Node3D, bounds:Rect2)->void:
-	if not GEO.WESTWOOD.intersects(bounds) and not GEO.MARSH.intersects(bounds): return
+	if not GEO.forest_intersects(bounds) and not GEO.MARSH.intersects(bounds): return
 	var center := bounds.get_center()
 	var k := Vector2i((center/256.).floor())
 	var rng := RandomNumberGenerator.new()
@@ -126,7 +137,7 @@ static func distant_canopy(host:Node3D, metro:Node3D, bounds:Rect2)->void:
 	var colors: Array[Color]=[]
 	for j in 130:
 		var p := bounds.position+Vector2(rng.randf_range(5.,bounds.size.x-5.),rng.randf_range(5.,bounds.size.y-5.))
-		var woods:=GEO.forest(p) if GEO.WESTWOOD.has_point(p) else 0.
+		var woods:=GEO.forest(p)
 		var swamp:=GEO.marsh_gap(p)
 		if woods<.40 and (swamp<8. or swamp>46.): continue
 		if rng.randf()>maxf(woods,.38) or METRO.water(p) or metro.clearance(p)<23.: continue
@@ -160,7 +171,7 @@ static func distant_canopy(host:Node3D, metro:Node3D, bounds:Rect2)->void:
 	view.name="Distant woodland canopy"
 	view.position=Vector3(center.x,0.,center.y)
 	view.multimesh=multi
-	view.visibility_range_begin=383.
+	view.visibility_range_begin=382.
 	view.visibility_range_begin_margin=26.
 	view.visibility_range_end=1430.
 	view.visibility_range_end_margin=45.
@@ -169,7 +180,7 @@ static func distant_canopy(host:Node3D, metro:Node3D, bounds:Rect2)->void:
 
 static var deadwood_mesh: CylinderMesh
 static func understory(host:Node3D, metro:Node3D, k:Vector2i, bounds:Rect2, lanes:Array, footprints:Array)->void:
-	var west:=GEO.WESTWOOD.intersects(bounds)
+	var west:=GEO.forest_intersects(bounds)
 	var wet:=GEO.MARSH.intersects(bounds)
 	if not west and not wet: return
 	var rng:=RandomNumberGenerator.new()
@@ -182,7 +193,7 @@ static func understory(host:Node3D, metro:Node3D, k:Vector2i, bounds:Rect2, lane
 		if points.size()>=44: break
 		var p:=bounds.position+Vector2(rng.randf_range(5.,bounds.size.x-5.),rng.randf_range(5.,bounds.size.y-5.))
 		var marsh:=GEO.marsh_gap(p)
-		var woods:=GEO.forest(p) if GEO.WESTWOOD.has_point(p) else 0.
+		var woods:=GEO.forest(p)
 		if woods<.52 and (marsh<2. or marsh>31.): continue
 		if METRO.water(p) or metro.clearance(p)<8. or metro.land_source.road_clearance(p)<8. or ACCESS.nearest(p,lanes)<7.: continue
 		if GEO.field_at(p,6.)>=0: continue

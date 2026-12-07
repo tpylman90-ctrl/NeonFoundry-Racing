@@ -3,6 +3,7 @@ extends Node3D
 
 const FORGE_SITES = preload("res://scripts/world/forge_sites.gd")
 const BIOME := preload("res://scripts/world/biome_plan.gd")
+const CROPS := preload("res://scripts/world/country_fields.gd")
 const BIOME_TILE := preload("res://scripts/world/biome_tiles.gd")
 const RALLY := preload("res://scripts/world/rally_terrain.gd")
 const SUNBREAK := preload("res://scripts/world/sunbreak_dunes.gd")
@@ -667,6 +668,7 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			LIB_NATURE.mount(host, habitat)
 			BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
 			BIOME_TILE.understory(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions)
+			await CROPS.mount(host,self,bounds,lanes+destination_lanes+home_approaches,exclusions,pacer)
 			RALLY.mount_detail(host,self,bounds,exclusions,lanes+destination_lanes+home_approaches)
 			RALLY.mount_spires(host,self,bounds)
 			state.habitat = habitat

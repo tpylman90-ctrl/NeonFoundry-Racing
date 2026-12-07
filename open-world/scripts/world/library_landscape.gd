@@ -1,6 +1,7 @@
 extends RefCounted
 ## Original authored GLBs from Foundry Volumes 01/02. Main meshes are reserved for
 ## hero scrutiny; repeated vegetation below uses the actual lower-detail exports.
+const GEO:=preload("res://scripts/world/biome_plan.gd")
 const SHORE:=preload("res://scripts/world/metro_shore.gd")
 const P := preload("res://scripts/world/metro_plan.gd")
 const A := preload("res://scripts/world/rural_access.gd")
@@ -82,7 +83,7 @@ static func plan(metro:Node3D,k:Vector2i,bounds:Rect2,lanes:Array,trees:Dictiona
     for j in 76:
         if keep.size()>21: break
         var p:=bounds.position+Vector2(rng.randf_range(7.,249.),rng.randf_range(7.,249.))
-        if not P.in_metro(p) or P.extension(p)<130. or P.water(p): continue
+        if not P.in_metro(p) or P.extension(p)<130. or P.water(p) or GEO.field_at(p,4.)>=0: continue
         var choice:=posmod(j,3)
         var near_shore:bool=SHORE.distance(p)<32. and metro.land_source.ground_y(p)>-.45
         if selected[1] in ["cattail-stand","soft-rush"] and not near_shore and choice==1: continue

@@ -26,10 +26,6 @@ void vertex() {
     rally_setting=vec3(landscape_weight(world_xz,ironcap_area),
                        landscape_weight(world_xz,copper_area),landscape_weight(world_xz,chalk_area))*step(.5,metro_tint);
 }
-float crop_patch(vec2 uv, vec4 box) {
-    vec2 q=min(uv-box.xy,box.zw-uv);
-    return smoothstep(1.0,7.0,min(q.x,q.y));
-}
 void fragment() {
     vec3 p=ground_pos;
     vec2 uv=p.xz;
@@ -80,16 +76,6 @@ void fragment() {
             vec3 coastal=tint*(grains+wind*.065*distance_fade)*mix(.82,1.08,smoothstep(-4.0,30.0,shore));
             vec3 arid=tint*(grains+wind*.11*distance_fade+bands*.095);
             ALBEDO=mix(ALBEDO,mix(arid,coastal,beach),max(beach,dunes)*.74*(1.0-shoulder*.91));
-        }
-        if (uv.x < -2750.0 && uv.y > 2475.0 && uv.y < 3640.0) {
-            float rows_a=max(crop_patch(uv,vec4(-4990.,3145.,-4735.,3367.)),crop_patch(uv,vec4(-3085.,2500.,-2817.,2740.)));
-            float rows_b=max(crop_patch(uv,vec4(-4230.,3125.,-3980.,3360.)),crop_patch(uv,vec4(-4915.,3430.,-4701.,3615.)));
-            vec2 axes=vec2(uv.x*.92+uv.y*.36,uv.y*.98-uv.x*.15);
-            float furrows=sin(mix(axes.x,axes.y,rows_b)*2.32+.11*sin(uv.y*.31));
-            float alias_guard=1.0-smoothstep(.18,1.15,max(fwidth(axes.x),fwidth(axes.y)));
-            float soil_between=smoothstep(-.46,.34,furrows)*alias_guard;
-            float plot=max(rows_a,rows_b)*(1.0-shoulder);
-            ALBEDO=mix(ALBEDO,tint*(.91+broad*.23)*mix(vec3(1.10,1.10,.92),vec3(.67,.56,.39),soil_between*.69),plot*.95);
         }
         // One extra fetch only at low altitude in one of three named areas.
         // Layered faces still read beyond the high-frequency texture radius.
