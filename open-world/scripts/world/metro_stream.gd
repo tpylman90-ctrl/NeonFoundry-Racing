@@ -558,6 +558,7 @@ func stream(at: Vector2, ahead: Vector2) -> void :
 				if clip.has_area(): _terrain(tile, clip, 8)
 			if parcels.has(id): _road_mesh(tile, parcels[id])
 			SCENIC_SITES.mount_horizon(tile,self,id)
+			FORGE_SITES.CAMPUS.mount(tile,area,self,true)
 		else:
 			add_child(tile)
 		horizon[id] = tile
@@ -852,12 +853,15 @@ func _road_mesh(host:Node3D,rows:Array)->void:
 		_road_section(host,trial,true)
 		host.set_meta("v45_aged_asphalt_segments",trial.size())
 
+# Separate the overlapping cap meshes at FORGE's shallow-angle internal junctions.
+const FORGE_ROAD_JOIN_LIFT := {"FORGE Visitor Court":.012,"FORGE Pilot Access":.019,"FORGE Freight Loop":.007}
 func _road_section(host:Node3D,rows:Array,curated:bool,gravel:=false)->void:
 	var v: = PackedVector3Array(); var idx: = PackedInt32Array()
 	var n: = PackedVector3Array(); var c: = PackedColorArray()
 	for row in rows:
 		var width: float = row[2]
 		var park: bool = row[7] == "park"
+		var join_rise:float=FORGE_ROAD_JOIN_LIFT.get(row[8],0.)
 		var begin: = v.size()
 		for k in 2:
 			var pt: Vector2 = row[k]
@@ -866,7 +870,7 @@ func _road_section(host:Node3D,rows:Array,curated:bool,gravel:=false)->void:
 			for sign_: float in [1.0, -1.0]:
 				var q: = pt + side * width * 0.5 * sign_
 				var rise: float = land_source.ground_y(q)
-				v.append(Vector3(q.x, drive_height(q, rise) + 0.095, q.y))
+				v.append(Vector3(q.x, drive_height(q, rise) + 0.095 + join_rise, q.y))
 				n.append(Vector3.UP)
 				c.append(Color("#b2a184").lerp(Color("#8f7957"),.5+.5*sin(q.x*.18+q.y*.088)) if gravel else (Color("#706d60") if park else ASPHALT))
 		idx.append_array([begin, begin + 1, begin + 2, begin + 1, begin + 3, begin + 2])
@@ -924,12 +928,14 @@ func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: 
 					var q: = m + left * width * lane
 					var marking: float = drive_height(q, land_source.ground_y(q)) + 0.12
 					B.add(paint, Vector3(q.x, marking, q.y), Vector3(0.15, 0.015, minf(5.6, length * 0.69)), MARK, basis)
-	var street: Array = await VERGE.add(self, rows, paint, plants, lanes, spots, pacer)
+	# The factory yard has its own curbs, signs, loading markings, and parking.
+	var public_rows:=rows.filter(func(row:Array)->bool: return not String(row[8]).begins_with("FORGE Factory") and not row[8] in ["FORGE Visitor Court","FORGE Freight Loop","FORGE Pilot Access"])
+	var street: Array = await VERGE.add(self, public_rows, paint, plants, lanes, spots, pacer)
 	var geo: Array = street[0]
 	_mesh(host, "Metro sidewalks and shoulders", geo[0], geo[1], geo[2], geo[3], VERGE.surface(), true)
 	var fittings:Array=street[1].filter(func(row:Array)->bool:
 		var q:Vector3=(row[0] as Transform3D).origin
-		return not _art_reserved(Vector2(q.x,q.z)))
+		return not _art_reserved(Vector2(q.x,q.z)) and not FORGE_SITES.CAMPUS.PAD.has_point(Vector2(q.x,q.z)))
 	var fixtures: = B.build(host, fittings, "Metro planted verges and fixtures")
 	if fixtures != null: fixtures.visibility_range_end = 385.0
 	host.set_meta("street_detail", street[2])

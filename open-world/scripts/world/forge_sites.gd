@@ -1,5 +1,7 @@
 extends RefCounted
 
+const CAMPUS = preload("res://scripts/world/forge_campus.gd")
+
 const B = preload("res://scripts/world/city_batch.gd")
 
 const TRAILER = Vector2(-4775, 2549)
@@ -7,7 +9,7 @@ const SALVAGE_TURN = Vector2(-4660, 2478)
 const GARAGE = Vector2(-4622, 2478)
 const BAY = GARAGE + Vector2(-5, 0)
 const BENCH = GARAGE + Vector2(1, -4.5)
-const FACTORY = Vector2(-3660, 2240)
+const FACTORY = CAMPUS.CENTER
 const PROVING = Vector2(-4825, 3960)
 const PARTS = [
 	[Vector2(-4638, 2473), "Lift regulator"],
@@ -16,7 +18,7 @@ const PARTS = [
 ]
 const SITES = [
 	[Rect2(-4651, 2464, 45, 33), GARAGE],
-	[Rect2(-3694, 2214, 69, 53), FACTORY],
+	[CAMPUS.PAD, FACTORY],
 	[Rect2(-4854, 3937, 58, 52), PROVING],
 ]
 const TEAL = Color("#4b6265")
@@ -30,14 +32,15 @@ static func reserves(rect: Rect2) -> bool:
 			return true
 	return false
 
-static func pad_weight(p: Vector2, center: Vector2, half_span: Vector2) -> float:
+static func pad_weight(p: Vector2, center: Vector2, half_span: Vector2, shoulder:=17.0) -> float:
 	var margin = ((p - center).abs() - half_span).max(Vector2.ZERO)
-	return 1.0 - smoothstep(0.0, 17.0, margin.length())
+	return 1.0 - smoothstep(0.0, shoulder, margin.length())
 
 static func build(host: Node3D, bounds: Rect2, metro: Node3D) -> void:
+	CAMPUS.mount(host,bounds,metro)
 	for site in SITES:
 		var center: Vector2 = site[1]
-		if bounds.has_point(center):
+		if center != FACTORY and bounds.has_point(center):
 			_build_site(host, center, metro.land_source)
 	if bounds.has_point(SALVAGE_TURN):
 		var marker = Vector2(-4650, 2486)
@@ -53,10 +56,9 @@ static func _build_site(host: Node3D, center: Vector2, region: Node3D) -> void:
 	var y: float = region.drive_ground(center)
 	var origin = Vector3(center.x, y, center.y)
 	var garage = center == GARAGE
-	var factory = center == FACTORY
-	var size = Vector3(16, 4.6, 15) if garage else (Vector3(48, 10, 32) if factory else Vector3(26, 6.4, 18))
+	var size = Vector3(16, 4.6, 15) if garage else Vector3(26, 6.4, 18)
 	var frame = StaticBody3D.new()
-	frame.name = "Hollow Creek Salvage" if garage else ("FORGE Factory" if factory else "FORGE Proving Grounds")
+	frame.name = "Hollow Creek Salvage" if garage else "FORGE Proving Grounds"
 	host.add_child(frame)
 	var masonry: Array = []
 	var metal: Array = []
@@ -93,7 +95,7 @@ static func _build_site(host: Node3D, center: Vector2, region: Node3D) -> void:
 			if index < 7:
 				B.add(metal, p + Vector3(1.09, 1.44, 0), Vector3(2.18, .09, .08), TEAL)
 	else:
-		for index in (5 if factory else 3):
+		for index in 3:
 			B.add(metal, origin + Vector3(5 + index * 2.65, size.y + 1.15, 2), Vector3(1.6, 2.3, 1.8), TEAL)
 		for index in 5:
 			var q = center + Vector2(-size.x / 2 - 5, -11 + index * 4.3)

@@ -174,10 +174,11 @@ func ground_y(p: Vector2) -> float:
 	height = BIOMES.ground(p,height,minf(dist,metro_dist))
 	for site in FORGE_SITES.SITES:
 		var rect: Rect2 = site[0]
-		if rect.grow(17.0).has_point(p):
-			var center: Vector2 = site[1]
+		var center: Vector2 = site[1]
+		var shoulder:=36.0 if center==FORGE_SITES.FACTORY else 17.0
+		if rect.grow(shoulder).has_point(p):
 			var base_height = METRO.land(center, P.altitude(center))
-			height = lerpf(height, base_height, FORGE_SITES.pad_weight(p, rect.get_center(), rect.size * .5))
+			height = lerpf(height, base_height, FORGE_SITES.pad_weight(p, rect.get_center(), rect.size * .5, shoulder))
 	return height
 
 func _geometry(parent: Node3D, title: String, verts: PackedVector3Array, indices: PackedInt32Array, colors: PackedColorArray, normals: PackedVector3Array, material: Material) -> void :
