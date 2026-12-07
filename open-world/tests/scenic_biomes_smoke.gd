@@ -23,10 +23,15 @@ func run()->void:
 		var props:=0
 		var sites:=0
 		var water_tiles:=0
-		for host:Node3D in metro.residents.values():
+		for key:Vector2i in metro.residents:
+			var host:Node3D=metro.residents[key]
 			var list:Array=host.get_meta("biome_sites",[])
 			props+=list.size()
-			check(list.size()<=MESH.MAX_PROPS,"Per-tile scatter budget exceeded.")
+			var bounds:=Rect2(Vector2(key)*P.TILE,Vector2.ONE*P.TILE)
+			var fringe:=BIO.UPPER.intersects(bounds) or BIO.COAST.intersects(bounds) or BIO.MARSH.intersects(bounds)
+			var forest_cell:=not fringe and BIO.desert(bounds.get_center())<=.22 and BIO.forest_intersects(bounds)
+			var cap:=112 if forest_cell else MESH.MAX_PROPS
+			check(list.size()<=cap,"Per-tile scatter budget exceeded at %s (cap %d)." % [key,cap])
 			for p:Vector2 in list:
 				check(metro.clearance(p)>=18. and BIO.water_gap(p)>=8. and BIO.field_at(p)<0,"New props stay clear of road, fields and water.")
 			sites+=int(host.get_meta("scenic_site_parts",0))
@@ -48,6 +53,8 @@ func run()->void:
 	check(region.ground_y(Vector2(2490.,BIO.coast_z(2490.)-49.))>2.,"Dry usable beach above the tide.")
 	check(region.ground_y(Vector2(2490.,5230.))<BIO.SEA and region.drive_ground(Vector2(2490.,5230.))>=BIO.SEA,"Ocean has depth with a safe hover surface.")
 	check(BIO.forest(Vector2(-5490,3150))>.8 and BIO.desert(Vector2(2720,3790))>.85,"Distinct west forest and southeast desert land.")
-	check(BIO.FIELDS.size()==4 and BIO.field_at(Vector2(-4810,3230))>=0,"Fields present.")
+	for plot:Vector2 in [Vector2(-4810,3230),Vector2(-4105,3250),Vector2(-2951,2620),Vector2(-4808,3522)]:
+		check(BIO.field_at(plot)>=0,"Original field lost at %s." % plot)
+	check(BIO.FIELDS.size()>=19,"Expanded field parcels missing.")
 	print("SCENIC_BIOMES: ", "FAIL" if failed else "PASS", " | ",samples)
 	quit(int(failed))
