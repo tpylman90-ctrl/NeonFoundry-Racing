@@ -2,6 +2,8 @@ extends RefCounted
 
 const CAMPUS = preload("res://scripts/world/forge_campus.gd")
 
+const ROADSIDE := preload("res://scripts/world/hollow_creek_roadside.gd")
+
 const B = preload("res://scripts/world/city_batch.gd")
 
 const TRAILER = Vector2(-4775, 2549)
@@ -79,6 +81,7 @@ static func _build_site(host: Node3D, center: Vector2, region: Node3D) -> void:
 		for side in [-1.0, 1.0]:
 			B.add(metal, origin + Vector3(x, size.y - .76, side * (size.z / 2 + .15)), Vector3(.13, 1.2, .2), TEAL)
 	if garage:
+		ROADSIDE.salvage(frame,region.drive_ground)
 		_piece(frame, metal, origin + Vector3(1.6, .63, -4.9), Vector3(2.7, 1.26, .85), TEAL)
 		B.add(details, origin + Vector3(-5, .11, 0), Vector3(3.6, .22, 6.6), CHARCOAL)
 		for side in [-1.0, 1.0]:

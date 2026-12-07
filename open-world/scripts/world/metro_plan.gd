@@ -90,6 +90,9 @@ const PINS: = {
 	"GW": [Vector2(415,5015),Color("#91d2d1"),"GLASSWATER LAKE"],
 	"WD": [Vector2(-5396,4023),Color("#9eb981"),"WESTWOOD FOREST"],
 	"MW": [Vector2(-487,3970),Color("#93bfa8"),"MILL CREEK WETLANDS"],
+	"PO": [Vector2(-4490,3835),Color("#bac597"),"PRAIRIE ORCHARD STAND"],
+	"QH": [Vector2(-3354,4265),Color("#d8bd8b"),"QUARRY HILLS SCALE"],
+	"DT": [Vector2(2566,3565),Color("#e3ad7d"),"RED DUNE TRAVEL STOP"],
 	"RD": [Vector2(2580,3760),Color("#e7ad79"),"RED DUNE COUNTRY"]
 }
 static func extension(p: Vector2) -> float:

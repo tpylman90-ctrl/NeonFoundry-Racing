@@ -1,6 +1,7 @@
 extends RefCounted
 const P := preload("res://scripts/world/metro_plan.gd")
 const B := preload("res://scripts/world/city_batch.gd")
+const ROADSIDE := preload("res://scripts/world/hollow_creek_roadside.gd")
 const SIGN_COLOR := Color("#e3d2ac")
 const HOUSE := [Color("#d8c3a0"),Color("#b9bbad"),Color("#a89c79"),Color("#87a3a0"),Color("#c8ac92"),Color("#aeb3ab")]
 const TRIM := [Color("#6b7664"),Color("#435c63"),Color("#8e6554"),Color("#454f53")]
@@ -167,6 +168,9 @@ static func entrance(host:Node3D,park:Dictionary,metro:Node3D)->void:
     var dir:=line[3].direction_to(line[5])
     var right:=Vector2(dir.y,-dir.x)
     p+=right*12.5
+    if park.code == "HC":
+        ROADSIDE.entrance(host, p, p.direction_to(line[4]), metro.land_source.drive_ground)
+        return
     var y:float=metro.land_source.drive_ground(p)
     var pos:=Vector3(p.x,y,p.y)
     var shapes:Array=[]

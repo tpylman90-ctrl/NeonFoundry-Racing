@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="./rolling_tool_chest.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Cabinet"]
+size = Vector3(1.07, 0.853, 0.61)
+
+[sub_resource type="BoxShape3D" id="Box_CastorBase"]
+size = Vector3(0.977, 0.176, 0.52)
+
+[node name="rolling_tool_chest" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Cabinet" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.553, 0)
+shape = SubResource("Box_Cabinet")
+
+[node name="CastorBase" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.088, 0)
+shape = SubResource("Box_CastorBase")

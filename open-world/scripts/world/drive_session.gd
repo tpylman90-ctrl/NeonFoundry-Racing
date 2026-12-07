@@ -15,6 +15,7 @@ const CITY_PLAN: = preload("res://scripts/world/city_layout.gd")
 const MAP: = preload("res://scripts/world/practice_world.gd")
 const CATALOG: = preload("res://scripts/market/catalog.gd")
 const PROFILE: = preload("res://scripts/market/progress.gd")
+const SERVICE := preload("res://scripts/market/service_jobs.gd")
 const CONTRACT: = preload("res://scripts/market/courier.gd")
 const SHOP: = preload("res://scripts/market/shop_panel.gd")
 const SHOP_WORLD: = preload("res://scripts/market/street_shops.gd")
@@ -59,6 +60,8 @@ var brake_pad: Button
 var steer_pad: Button
 var profile
 var courier: = CONTRACT.new()
+var service := SERVICE.new()
+var scenic_park := ""
 var shop_panel: CanvasLayer
 var shop_street: Node3D
 var furniture: Node3D
@@ -718,6 +721,7 @@ func _make_display() -> void :
 	market_button = _button("Decorate garage", Vector2(0, 162), Vector2(232, 48))
 	market_button.pressed.connect(_market_action)
 	minimap = MINIMAP.new()
+	service.index(world.region.metro.destination_lanes)
 	minimap.metro_destinations = world.region.metro.landmarks
 	minimap.anchor_left = 1
 	minimap.anchor_right = 1
@@ -923,6 +927,10 @@ func _market_target() -> String:
 	if courier.running or trial.running or not street_feed.id.is_empty() or absf(speed) > 2.6:
 		return ""
 	var pos: = Vector2(craft.position.x, craft.position.z)
+	if not exotic_free_drive and not flight_lab and not country_tour:
+		var service_target := service.target(pos,profile.craft)
+		if not service_target.is_empty(): return service_target
+		if service.carrying: return ""
 	if pos.distance_to(REGION.START) < 19.0:
 		return "redline"
 	if pos.distance_to(CATALOG.PLACES.courier.position) < 15.0:
@@ -941,6 +949,10 @@ func _market_action() -> void :
 		return
 	if target.begins_with("salvage:"):
 		_career_action(target)
+		return
+	if target.begins_with("service:"):
+		notice = service.apply(target,Vector2(craft.position.x,craft.position.z),profile)
+		notice_time = 6.0
 		return
 	if target.begins_with("home:"):
 		_home_action(target)
@@ -1126,6 +1138,13 @@ func _refresh_market_hud() -> void :
 	if target.begins_with("salvage:"):
 		var key = target.get_slice(":", 1)
 		market_button.text = "Rebuild FORGE 07" if key == "bench" else "Salvage " + FORGE_SITES.PARTS[key.to_int()][1]
+	elif target.begins_with("service:"):
+		market_button.text = {
+			"service:brief":"Parts haul • Utility craft",
+			"service:start":"Load pump seals",
+			"service:finish":"Unload • 260 CR",
+			"service:cancel":"Return shipment"
+		}.get(target,"Service job")
 	elif target == "garage":
 		market_button.text = "Garage & fleet"
 	elif target == "redline":
@@ -1155,6 +1174,8 @@ func _refresh_market_hud() -> void :
 		line += "   ·   Redline %.1fs   ·   Gate %d/%d" % [trial.seconds, trial.stage + 1, trial.gates.size()]
 	elif notice_time > 0.0:
 		line += "   ·   " + notice
+	elif service.carrying:
+		line += "   ·   Pump seals aboard → Quarry Hills Scale"
 	elif not street_feed.id.is_empty():
 		line += "   ·   " + street_feed.text()
 	elif target == "redline" and profile.redline_best > 0.0:
@@ -1166,7 +1187,7 @@ func _refresh_market_hud() -> void :
 				line += "   ·   " + ("Slow down to start Ion Courier" if id == "courier"
 					else "Pull into the gold bay: " + CATALOG.PLACES[id].name)
 				break
-	if career and notice_time <= 0.0 and not courier.running and not trial.running and street_feed.id.is_empty():
+	if career and notice_time <= 0.0 and not courier.running and not trial.running and not service.carrying and street_feed.id.is_empty():
 		var objective = _career_objective()
 		if not objective.is_empty():
 			line += "   ·   " + objective
@@ -1205,7 +1226,15 @@ func _move_hover_height(delta: float, regional: bool) -> void :
 		return
 	craft.position.y = move_toward(p.y, ride, rate * delta)
 
+func _scenic_parking() -> String:
+	if flight_lab or country_tour or flight.airborne or flight.landing or absf(speed)>=1.05:
+		return ""
+	if trial.running or courier.running or not street_feed.id.is_empty():
+		return ""
+	return service.nearby(Vector2(craft.position.x,craft.position.z))
+
 func _can_park() -> bool:
+	if not _scenic_parking().is_empty(): return true
 	if career:
 		var p = Vector2(craft.position.x, craft.position.z)
 		return not flight.airborne and absf(speed) < 1.05 and p.distance_to(FORGE_SITES.BAY) < 3.2
@@ -1213,6 +1242,21 @@ func _can_park() -> bool:
 
 func _interact() -> void :
 	if career and profile.salvage < 8:
+		return
+	var pullout := _scenic_parking() if driving else ""
+	if not pullout.is_empty():
+		var bay: Dictionary = service.bays[pullout]
+		var at: Vector2 = bay.at
+		var side: Vector2 = bay.side
+		var walk := at + side*2.06
+		var inward := Vector2(side.y,-side.x)
+		scenic_park = pullout
+		_reset_flight()
+		speed = 0.0
+		craft.velocity = Vector3.ZERO
+		craft.position = _career_position(at,.65)
+		craft.rotation.y = atan2(-inward.x,-inward.y)
+		_put_player_on_foot(_career_position(walk,.95),atan2(-inward.x,-inward.y))
 		return
 	if career and driving and _can_park():
 		_reset_flight()
@@ -1225,6 +1269,7 @@ func _interact() -> void :
 	if not driving and inside_shop.is_empty() and inside_home.is_empty() and not home_panel.showing() and player.position.distance_to(craft.position) < 2.65:
 		parked_shop = ""
 		home_parked = ""
+		scenic_park = ""
 		_reset_flight()
 		driving = true
 		player.set_physics_process(false)
@@ -1367,6 +1412,10 @@ func _return_to_garage() -> void :
 		return
 	if trial.running:
 		trial.abort()
+	if service.carrying:
+		service.carrying = false
+		notice = "Parts haul canceled on garage return."
+		notice_time = 4.0
 	street_feed.clear()
 	_reset_flight()
 
@@ -1429,6 +1478,14 @@ func _physics_process(delta: float) -> void :
 			_begin_shop_entry(parked_shop)
 			return
 		message.text = "" if near_craft else ("Walk to the front door or go back to your craft" if not home_parked.is_empty() else ("Walk through the lit doorway to enter" if not parked_shop.is_empty() else "Approach the craft to board"))
+		if not scenic_park.is_empty():
+			message.text = scenic_park + (" · Parked" if near_craft else " · Return to your craft to board")
+			# Elsewhere in the Metro, hover uses an analytical surface rather
+			# than full terrain colliders. Never let a walker fall through it.
+			var floor_y: float = world.elevation(player.position)
+			if player.position.y<floor_y-.65:
+				player.position.y=floor_y+.82
+				player.velocity.y=0.0
 		if career and profile.salvage < 8:
 			message.text = ""
 		world.update_streaming(player.position, Vector3.ZERO)
@@ -1545,7 +1602,8 @@ func _physics_process(delta: float) -> void :
 	elif flight_locked and lift and flight.ceiling > 0.0:
 		message.text = "Lift locked here · leave the garage or finish the ground event"
 	elif action.visible:
-		message.text = "Free Drive · explore any road"
+		var stop := _scenic_parking()
+		message.text = "Free Drive · explore any road" if stop.is_empty() else stop + " · Park & explore"
 	elif craft.position.z < 17.0:
 		message.text = "Exit the garage and choose your route"
 	else:
@@ -1654,6 +1712,7 @@ func _process(delta: float) -> void :
 func _active_gate() -> Vector2:
 	if trial.running: return trial.target()
 	if courier.running: return courier.target()
+	if service.carrying: return service.gate()
 	if not street_feed.id.is_empty():
 		return street_feed.next()
 	if career:
@@ -1675,7 +1734,7 @@ func _housing_target() -> String:
 		var door: Vector2 = HOME.HOMES[home_parked].door
 		var here: = Vector2(player.position.x, player.position.z)
 		return "home:visit" if here.distance_to(door) < 2.57 else ""
-	if trial.running or courier.running or absf(speed) > 2.45 or flight.airborne: return ""
+	if trial.running or courier.running or service.carrying or absf(speed) > 2.45 or flight.airborne: return ""
 	var point: = Vector2(craft.position.x, craft.position.z)
 	if street_feed.running: return "home:cancel"
 	for id: String in HOME.HOMES:
@@ -1888,6 +1947,10 @@ func _home_selection(key: String) -> void :
 		_post_run(key.get_slice(":", 1))
 
 func _post_run(id: String) -> void :
+	if service.carrying:
+		notice = "Unload or return your shipment before racing."
+		notice_time = 4.0
+		return
 	if career and id == "forge_benchmark" and not profile.homes.has("prairie_house"):
 		notice = "FORGE trials are invite only. Finish the underground chapter first."
 		notice_time = 5.0

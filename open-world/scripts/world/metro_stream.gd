@@ -627,10 +627,10 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 					if Vector2(a.x - q.x, a.z - q.z).length_squared() < pow(r + 0.72, 2.0):
 						return false
 				return true)
-			fixtures=fixtures.filter(func(item:Dictionary)->bool: return not _art_reserved(Vector2(item.p.x,item.p.z)))
+			fixtures=fixtures.filter(func(item:Dictionary)->bool: return not _art_reserved(Vector2(item.p.x,item.p.z)) and not _roadside_reserved(Vector2(item.p.x,item.p.z)))
 			plants.oak_full=plants.oak_full.filter(func(item:Array)->bool:
 				var at:Vector3=item[0].origin
-				return not _art_reserved(Vector2(at.x,at.z)))
+				return not _art_reserved(Vector2(at.x,at.z)) and not _roadside_reserved(Vector2(at.x,at.z)))
 			var placed: = PROP_KIT.mount(host, fixtures)
 			if not placed.is_empty(): host.set_meta("prop_sites", placed)
 			state.placed = placed
@@ -640,6 +640,9 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 				if SCENIC_SITES.ELM.is_site(route.name):
 					exclusions.append_array(SCENIC_SITES.ELM.site_footprints())
 					break
+			for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
+				var footprint := SCENIC_SITES.ROADSIDE.footprint(row[0])
+				if footprint.intersects(bounds): exclusions.append(footprint)
 			exclusions.append_array(host.get_meta("neighborhood_yards", []))
 			for id: String in HOME.HOMES:
 				var frontage: = HOME.bounds(id)
@@ -670,6 +673,12 @@ func _art_ground(at:Vector2)->float:
 
 func _art_walk_ground(at:Vector2)->float:
 	return land_source.drive_ground(at)+.279
+
+func _roadside_reserved(point: Vector2) -> bool:
+	for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
+		if SCENIC_SITES.ROADSIDE.footprint(row[0]).has_point(point):
+			return true
+	return false
 
 func _art_reserved(point:Vector2)->bool:
 	if ART_WALK.grow(1.7).has_point(point):return true
@@ -811,7 +820,13 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 				var a: = z * (GRID + 1) + x
 				i.append_array([a, a + 1, a + GRID + 1, a + 1, a + GRID + 2, a + GRID + 1])
 	_mesh(host, "Prairie terrain", v, n, i, c, metro_grass)
-	if host.name.begins_with("Metro tile") and r.intersects(Rect2(-4950, 2410, 360, 240)):
+	var walkable := r.intersects(Rect2(-4950, 2410, 360, 240))
+	if not walkable:
+		for row: Array in SCENIC_SITES.ROADSIDE.STOPS.values():
+			if r.intersects(SCENIC_SITES.ROADSIDE.footprint(row[0]).grow(32.)):
+				walkable = true
+				break
+	if host.name.begins_with("Metro tile") and walkable:
 		var terrain = host.get_child(-1) as MeshInstance3D
 		if terrain != null:
 			terrain.create_trimesh_collision()
@@ -935,7 +950,7 @@ func _roads(host: Node3D, rows: Array, plants: Dictionary, lanes: Array, spots: 
 	_mesh(host, "Metro sidewalks and shoulders", geo[0], geo[1], geo[2], geo[3], VERGE.surface(), true)
 	var fittings:Array=street[1].filter(func(row:Array)->bool:
 		var q:Vector3=(row[0] as Transform3D).origin
-		return not _art_reserved(Vector2(q.x,q.z)) and not FORGE_SITES.CAMPUS.PAD.has_point(Vector2(q.x,q.z)))
+		return not _art_reserved(Vector2(q.x,q.z)) and not _roadside_reserved(Vector2(q.x,q.z)) and not FORGE_SITES.CAMPUS.PAD.has_point(Vector2(q.x,q.z)))
 	var fixtures: = B.build(host, fittings, "Metro planted verges and fixtures")
 	if fixtures != null: fixtures.visibility_range_end = 385.0
 	host.set_meta("street_detail", street[2])

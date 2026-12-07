@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="./mailbox_cluster.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_RackPostL"]
+size = Vector3(0.135, 0.82, 0.135)
+
+[sub_resource type="BoxShape3D" id="Box_RackPostR"]
+size = Vector3(0.135, 0.82, 0.135)
+
+[sub_resource type="BoxShape3D" id="Box_MailboxRack"]
+size = Vector3(1.78, 0.365, 0.52)
+
+[node name="mailbox_cluster" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="RackPostL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.69, 0.41, -0.04)
+shape = SubResource("Box_RackPostL")
+
+[node name="RackPostR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.69, 0.41, -0.04)
+shape = SubResource("Box_RackPostR")
+
+[node name="MailboxRack" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.012, 0)
+shape = SubResource("Box_MailboxRack")

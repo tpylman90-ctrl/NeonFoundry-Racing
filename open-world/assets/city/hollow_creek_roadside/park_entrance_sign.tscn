@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="./park_entrance_sign.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_PostL"]
+size = Vector3(0.22, 2.22, 0.21)
+
+[sub_resource type="BoxShape3D" id="Box_PostR"]
+size = Vector3(0.22, 2.22, 0.21)
+
+[sub_resource type="BoxShape3D" id="Box_Signboard"]
+size = Vector3(3, 0.98, 0.147)
+
+[node name="park_entrance_sign" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="PostL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.24, 1.11, -0.04)
+shape = SubResource("Box_PostL")
+
+[node name="PostR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.24, 1.11, -0.04)
+shape = SubResource("Box_PostR")
+
+[node name="Signboard" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.674, 0.065)
+shape = SubResource("Box_Signboard")

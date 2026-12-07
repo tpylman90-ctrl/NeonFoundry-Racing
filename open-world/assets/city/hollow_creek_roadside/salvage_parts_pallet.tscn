@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="./salvage_parts_pallet.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Box_Deck"]
+size = Vector3(1.22, 0.23, 1.03)
+
+[sub_resource type="BoxShape3D" id="Box_CoreCrate"]
+size = Vector3(0.56, 0.443, 0.61)
+
+[sub_resource type="BoxShape3D" id="Box_Regulator"]
+size = Vector3(0.37, 0.318, 0.64)
+
+[node name="salvage_parts_pallet" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Deck" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.115, 0)
+shape = SubResource("Box_Deck")
+
+[node name="CoreCrate" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.212, 0.451, 0.08)
+shape = SubResource("Box_CoreCrate")
+
+[node name="Regulator" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.327, 0.395, -0.038)
+shape = SubResource("Box_Regulator")
