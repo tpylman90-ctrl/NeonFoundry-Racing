@@ -125,6 +125,7 @@ var career = false
 var career_markers: Array[Label3D] = []
 var flight_lab: = false
 var exotic_free_drive := false
+var clean_free_drive := false
 const BLOCK_BENCH := preload("res://scripts/world/block_benchmark.gd")
 var auto_benchmark: Node
 var auto_benchmark_throttle := false
@@ -167,7 +168,8 @@ func _ready() -> void :
 	var test_variant: = str(get_tree().get_meta("nfr_graphics_test", ""))
 	career = test_variant == "career"
 	flight_lab = test_variant == "flight_lab"
-	exotic_free_drive = test_variant in ["free_drive_exotic","block_benchmark"]
+	exotic_free_drive = test_variant in ["free_drive_exotic","free_drive_tuning","block_benchmark"]
+	clean_free_drive = test_variant == "free_drive_exotic"
 	river_tour = test_variant == "river_tour"
 	trinity_materials=test_variant=="trinity_materials"
 	west_hollow_fronts=test_variant=="west_hollow_fronts"
@@ -290,7 +292,7 @@ func _ready() -> void :
 			spawn = line[2]
 			var forward: = line[2].direction_to(line[3])
 			yaw = atan2( - forward.x, - forward.y)
-		if exotic_free_drive and get_tree().has_meta("nfr_depot_restart"):
+		if exotic_free_drive and not clean_free_drive and get_tree().has_meta("nfr_depot_restart"):
 			var lab: Dictionary = get_tree().get_meta("nfr_depot_restart")
 			get_tree().remove_meta("nfr_depot_restart")
 			var sign_: int = lab.direction
@@ -463,15 +465,17 @@ func _set_look(on: bool) -> void :
 	_restart_frame_diagnostics()
 
 func _toggle_look() -> void :
+	if clean_free_drive: return
 	_set_look( not dusk_on)
 
 func _toggle_sidewalk() -> void :
+	if clean_free_drive: return
 	world.set_urban_visible( not world.urban_visible)
 	sidewalk_button.text = "City Kit: On" if world.urban_visible else "City Kit: Off"
 	_restart_frame_diagnostics()
 
 func _toggle_detail_ranges() -> void:
-	if not exotic_free_drive or not driving: return
+	if clean_free_drive or not exotic_free_drive or not driving: return
 	var metro = world.region.metro
 	metro.set_adaptive_detail(not metro.adaptive_detail, craft.position.y - world.elevation(craft.position), flight.airborne)
 	visibility_button.text = "Detail: Adaptive" if metro.adaptive_detail else "Detail: Stock"
@@ -484,7 +488,7 @@ func _apply_shadow_range() -> void:
 	shadow_button.text = "Shadows: Near" if near_shadow_range else "Shadows: Stock"
 
 func _toggle_shadow_range() -> void:
-	if not exotic_free_drive or not driving: return
+	if clean_free_drive or not exotic_free_drive or not driving: return
 	near_shadow_range = not near_shadow_range
 	_apply_shadow_range()
 	_restart_frame_diagnostics()
@@ -494,7 +498,7 @@ func _update_depot_stream_button() -> void:
 	stream_button.text = "Stream: Baked" if metro.feed_enabled else ("Stream: Sliced" if metro.depot_sliced else ("Stream: Staged" if metro.depot_staged else "Stream: Stock"))
 
 func _toggle_depot_stream() -> void:
-	if not exotic_free_drive or not driving: return
+	if clean_free_drive or not exotic_free_drive or not driving: return
 	var metro = world.region.metro
 	if metro.feed_enabled:
 		metro.set_depot_staged(false)
@@ -508,7 +512,7 @@ func _toggle_depot_stream() -> void:
 	_restart_frame_diagnostics()
 
 func _toggle_block_meshes() -> void:
-	if not exotic_free_drive or not driving or route_reset_active: return
+	if clean_free_drive or not exotic_free_drive or not driving or route_reset_active: return
 	merge_blocks_requested = not merge_blocks_requested
 	block_button.text = "Blocks: Merged" if merge_blocks_requested else "Blocks: Original"
 	notice = "Use Stream: Baked, then tap Route to apply"
@@ -518,7 +522,7 @@ func _restart_at_depot() -> void:
 	_restart_stream_route(false)
 
 func _restart_stream_route(full_route: bool) -> void:
-	if not exotic_free_drive or not driving or route_reset_active: return
+	if clean_free_drive or not exotic_free_drive or not driving or route_reset_active: return
 	route_reset_active = true
 	route_reset_cover.show()
 	route_reset_status.text = "Preparing route…"
@@ -677,7 +681,7 @@ func _make_display() -> void :
 	shadow_button.offset_left += 182
 	shadow_button.offset_right += 182
 	shadow_button.pressed.connect(_toggle_shadow_range)
-	if exotic_free_drive:
+	if exotic_free_drive and not clean_free_drive:
 		look_button.offset_top = 121
 		look_button.offset_bottom = 163
 		message.position.y = 172
@@ -1311,7 +1315,7 @@ func _switch_camera() -> void :
 		cockpit.make_current()
 
 func _toggle_smooth_chase() -> void:
-	if not exotic_free_drive or not driving or route_reset_active or is_instance_valid(auto_benchmark): return
+	if clean_free_drive or not exotic_free_drive or not driving or route_reset_active or is_instance_valid(auto_benchmark): return
 	smooth_chase_enabled = not smooth_chase_enabled
 	chase_mode_button.text = "Chase: Smooth" if smooth_chase_enabled else "Chase: Stock"
 	_make_chase_current()
@@ -1384,7 +1388,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	touch_steer = 0.0
 	for button in [view, steer_pad, brake_pad, throttle_pad]:
 		button.visible = enabled
-	chase_mode_button.visible = enabled and exotic_free_drive
+	chase_mode_button.visible = enabled and exotic_free_drive and not clean_free_drive
 	action.text = "Park & Exit" if enabled else "Enter Cockpit"
 	action.offset_top = -90 if enabled or not walk_controls.touch_mode else -168
 	action.offset_bottom = action.offset_top + 59
@@ -1393,14 +1397,14 @@ func _set_drive_ui(enabled: bool) -> void :
 	_set_flight_ui()
 	minimap.visible = enabled
 	return_button.visible = enabled
-	look_button.visible = enabled
-	sidewalk_button.visible = enabled
-	visibility_button.visible = enabled and exotic_free_drive
-	shadow_button.visible = enabled and exotic_free_drive
-	stream_button.visible = enabled and exotic_free_drive
-	depot_button.visible = enabled and exotic_free_drive
-	feed_route_button.visible = enabled and exotic_free_drive
-	block_button.visible = enabled and exotic_free_drive
+	look_button.visible = enabled and not clean_free_drive
+	sidewalk_button.visible = enabled and not clean_free_drive
+	visibility_button.visible = enabled and exotic_free_drive and not clean_free_drive
+	shadow_button.visible = enabled and exotic_free_drive and not clean_free_drive
+	stream_button.visible = enabled and exotic_free_drive and not clean_free_drive
+	depot_button.visible = enabled and exotic_free_drive and not clean_free_drive
+	feed_route_button.visible = enabled and exotic_free_drive and not clean_free_drive
+	block_button.visible = enabled and exotic_free_drive and not clean_free_drive
 	if not enabled:
 		message.text = ""
 
@@ -1659,7 +1663,7 @@ func _process(delta: float) -> void :
 		world.region.metro.update_detail_altitude(agl, flight.airborne)
 	var now := Time.get_ticks_usec()
 	frame_diagnostics.sample_at(now)
-	if exotic_free_drive and not is_instance_valid(auto_benchmark): _sample_feed_route(now)
+	if exotic_free_drive and not clean_free_drive and not is_instance_valid(auto_benchmark): _sample_feed_route(now)
 	if exotic_free_drive:
 		var offset := absf(craft.position.z - 3328.0)
 		var on_avenue := absf(craft.position.x - 1050.0) < 22.0
@@ -1707,7 +1711,7 @@ func _process(delta: float) -> void :
 		var destination = _active_gate()
 		minimap.show_gate(destination, destination != Vector2.ZERO)
 		metrics.text = "%s   ·   %d km/h   ·   %d FPS\n%s" % [
-			world.district(craft.position), roundi(absf(speed) * 3.6), Engine.get_frames_per_second(), frame_caption]
+			world.district(craft.position), roundi(absf(speed) * 3.6), Engine.get_frames_per_second(), "" if clean_free_drive else frame_caption]
 
 func _active_gate() -> Vector2:
 	if trial.running: return trial.target()

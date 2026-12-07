@@ -41,7 +41,7 @@ func run()->void:
 	var tests:PopupMenu=launch.get_node("GraphicsTestsPicker")
 	launch.graphics_button.pressed.emit()
 	await frames(2)
-	verify(tests.visible and tests.item_count==9,"Graphics Tests opens comparisons, previews, and credits.")
+	verify(tests.visible and tests.item_count==10 and tests.get_item_text(9)=="Open World Tuning","Graphics Tests opens comparisons, previews, and credits.")
 	for i in 3:
 		verify(tests.get_item_text(i)==["Daylight","Night","v33 Baseline"][i],"Core graphic comparisons retained.")
 	tests.hide()
@@ -57,6 +57,12 @@ func run()->void:
 		return
 	await frames(6)
 	verify(play.exotic_free_drive and play.driving and play.chase.current,"Free Drive starts directly behind the wheel.")
+	verify(play.clean_free_drive and play.view.visible and play.minimap.visible and play.return_button.visible,"Free Drive keeps Camera, map and exit.")
+	for button:Button in [play.look_button,play.sidewalk_button,play.chase_mode_button,play.visibility_button,play.shadow_button,play.stream_button,play.depot_button,play.feed_route_button,play.block_button]:
+		verify(not button.visible,"Free Drive displays a graphics tuning button.")
+	play._toggle_look()
+	play._toggle_detail_ranges()
+	verify(not play.dusk_on and not play.world.region.metro.detail_ranges_enabled,"Hidden tuning cannot mutate Free Drive from hotkeys.")
 	verify(play.profile.craft=="axiom_codex_helix" and play.profile.path.is_empty() and not play.career,"Fresh in-memory Exotic loaner.")
 	verify(play.craft_visual.has_meta("hull") and play.craft_visual.get_meta("owned_craft")=="axiom_codex_helix","The actual Codex Helix loaded, not the Yardbird fallback.")
 	verify(play.flight.rank=="Exotic" and play.flight.ceiling>100 and play.lift_pad.visible,"Full Exotic flight and touch lift are available.")
@@ -81,6 +87,18 @@ func run()->void:
 	if play!=null:
 		verify(play.get_node_or_null("GraphicsTest")!=null and play.dusk_on,"Night comparison still opens.")
 		verify(play.profile.craft=="yardbird" and not play.exotic_free_drive,"Graphics comparison uses its own non-Exotic test profile.")
+	if play!=null:
+		change_scene_to_file(FRONT)
+		launch=await await_scene(FRONT)
+		if launch!=null:
+			await frames(76)
+			tests=launch.get_node("GraphicsTestsPicker")
+			tests.id_pressed.emit(9)
+			play=await await_scene(garage)
+			if play!=null:
+				verify(play.exotic_free_drive and not play.clean_free_drive,"Tuning uses the Exotic test route.")
+				for button:Button in [play.look_button,play.sidewalk_button,play.chase_mode_button,play.visibility_button,play.shadow_button,play.stream_button,play.depot_button,play.feed_route_button,play.block_button]:
+					verify(button.visible,"Open World Tuning lost a settings button.")
 	verify(FileAccess.get_file_as_bytes(test_save)==before,"Save unchanged after returning to main menu.")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save))
 	print("EXOTIC_MENU_SMOKE: ", "PASS" if failures==0 else "FAIL", " | failures=",failures)

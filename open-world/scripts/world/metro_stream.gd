@@ -98,6 +98,7 @@ var destination_lanes: Array = []
 var home_approaches: Array = HOME.connectors()
 var arrival_cells: Dictionary = {}
 var scenic_arrivals: Dictionary = {}
+var greenway_profiles: Array[Dictionary] = []
 var buckets: = {}
 var junctions: = {}
 var residents: = {}
@@ -400,6 +401,7 @@ func setup(owner_region: Node3D) -> void :
 		if not arrival_cells.has(id): arrival_cells[id] = []
 		arrival_cells[id].append(route)
 	for route: Dictionary in SCENIC_SITES.outpost_paths(self):
+		if route.has("greenway_profile"): greenway_profiles.append(route.greenway_profile)
 		var id: Vector2i = route.owner
 		if not arrival_cells.has(id): arrival_cells[id] = []
 		if not scenic_arrivals.has(id): scenic_arrivals[id] = []
@@ -646,6 +648,8 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			for row: Array in SCENIC_SITES.TOWN.SITES.values():
 				var footprint := SCENIC_SITES.TOWN.reserve(row[0])
 				if footprint.intersects(bounds): exclusions.append(footprint)
+			for profile: Dictionary in greenway_profiles:
+				exclusions.append_array(SCENIC_SITES.GREEN.exclusions(profile,bounds))
 			exclusions.append_array(host.get_meta("neighborhood_yards", []))
 			for id: String in HOME.HOMES:
 				var frontage: = HOME.bounds(id)
@@ -678,6 +682,9 @@ func _art_walk_ground(at:Vector2)->float:
 	return land_source.drive_ground(at)+.279
 
 func _roadside_reserved(point: Vector2) -> bool:
+	for row: Array in SCENIC_SITES.GREEN.SITE.values():
+		if point.distance_squared_to(row[0])<1024.:
+			return true
 	for row: Array in SCENIC_SITES.TOWN.SITES.values():
 		if SCENIC_SITES.TOWN.reserve(row[0]).has_point(point):
 			return true
@@ -835,6 +842,11 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 	if not walkable:
 		for row: Array in SCENIC_SITES.TOWN.SITES.values():
 			if r.intersects(SCENIC_SITES.TOWN.reserve(row[0])):
+				walkable = true
+				break
+	if not walkable:
+		for row: Array in SCENIC_SITES.GREEN.SITE.values():
+			if r.intersects(SCENIC_SITES.GREEN.bounds(row[0])):
 				walkable = true
 				break
 	if host.name.begins_with("Metro tile") and walkable:

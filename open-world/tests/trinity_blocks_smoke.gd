@@ -67,7 +67,7 @@ func payloads() -> Dictionary:
 
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	set_meta("nfr_graphics_test","free_drive_exotic")
+	set_meta("nfr_graphics_test","free_drive_tuning")
 	change_scene_to_file(SCENE)
 	await process_frame
 	await process_frame

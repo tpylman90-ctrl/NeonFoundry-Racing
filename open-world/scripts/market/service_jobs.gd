@@ -1,6 +1,7 @@
 extends RefCounted
 ## Untimed local work, separate from races and the original timed courier.
 const SITES := preload("res://scripts/world/roadside_districts.gd")
+const GREEN := preload("res://scripts/world/greenways.gd")
 const TOWN := preload("res://scripts/world/townships.gd")
 const VEHICLES := ["dunbar_yard_tug","dock_runner","shift_boss"]
 const PICKUP := SITES.ORCHARD
@@ -14,7 +15,7 @@ var bays: Dictionary = {}
 func index(lanes: Array) -> void:
 	bays.clear()
 	for row: Dictionary in lanes:
-		if not SITES.STOPS.has(row.name) and not TOWN.SITES.has(row.name): continue
+		if not SITES.STOPS.has(row.name) and not TOWN.SITES.has(row.name) and not GREEN.SITE.has(row.name): continue
 		var line: PackedVector2Array = row.line
 		var end := line[-1]
 		var outward: Vector2 = (row.site as Vector2).direction_to(end)

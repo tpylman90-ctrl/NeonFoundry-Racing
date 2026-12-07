@@ -67,7 +67,7 @@ func run() -> void:
 	for direction: int in [1,-1]:
 		var original_end := Vector3.ZERO
 		for baked: bool in [false,true]:
-			set_meta("nfr_graphics_test","free_drive_exotic")
+			set_meta("nfr_graphics_test","free_drive_tuning")
 			set_meta("nfr_depot_restart",{"direction":direction,"staged":true,"sliced":true,"baked":baked,
 				"adaptive":true,"near_shadow":true,"night":false,"route":true})
 			change_scene_to_file(GARAGE)

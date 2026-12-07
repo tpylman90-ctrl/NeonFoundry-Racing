@@ -22,7 +22,7 @@ func run() -> void:
 	var baseline: Array = []
 	var report: Array = []
 	for use_smooth: bool in [false,true]:
-		set_meta("nfr_graphics_test","free_drive_exotic")
+		set_meta("nfr_graphics_test","free_drive_tuning")
 		change_scene_to_file(SCENE)
 		await process_frame
 		await process_frame
