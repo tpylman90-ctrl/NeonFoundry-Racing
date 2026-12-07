@@ -41,7 +41,7 @@ func run()->void:
 	var tests:PopupMenu=launch.get_node("GraphicsTestsPicker")
 	launch.graphics_button.pressed.emit()
 	await frames(2)
-	verify(tests.visible and tests.item_count==10 and tests.get_item_text(9)=="Open World Tuning","Graphics Tests opens comparisons, previews, and credits.")
+	verify(tests.visible and tests.item_count==11 and tests.get_item_text(9)=="Open World Tuning" and tests.get_item_text(10)=="Dunbar Off-Trail Drive","Graphics Tests opens comparisons, previews, and credits.")
 	for i in 3:
 		verify(tests.get_item_text(i)==["Daylight","Night","v33 Baseline"][i],"Core graphic comparisons retained.")
 	tests.hide()

@@ -2,6 +2,8 @@ extends Node3D
 
 const FORGE_SITES = preload("res://scripts/world/forge_sites.gd")
 const FLIGHT: = preload("res://scripts/world/hover_flight.gd")
+const OFFTRAIL := preload("res://scripts/world/offtrail_gear.gd")
+const DUNBAR := "dunbar_fieldhand_c3"
 const FRONT_MENU: = "res://scenes/menu/LaunchMenu.tscn"
 const B2_FREE_DRIVE_CRAFT := "b2_terrain"
 const EXOTIC_TEST_CRAFT := "axiom_codex_helix"
@@ -126,6 +128,8 @@ var minimap: Control
 var driving: = false
 var near_craft: = false
 var flight: = FLIGHT.new()
+var gear := OFFTRAIL.new()
+var offtrail_walk := false
 var career = false
 var career_markers: Array[Label3D] = []
 var flight_lab: = false
@@ -175,8 +179,8 @@ func _ready() -> void :
 	flight_lab = test_variant == "flight_lab"
 	# The historical flag gates the in-memory sandbox; tuning and benchmark
 	# runs retain their Exotic loaner so comparisons are still like-for-like.
-	exotic_free_drive = test_variant in ["free_drive_b2","free_drive_exotic","free_drive_tuning","block_benchmark"]
-	clean_free_drive = test_variant in ["free_drive_b2","free_drive_exotic"]
+	exotic_free_drive = test_variant in ["free_drive_b2","free_drive_dunbar","free_drive_exotic","free_drive_tuning","block_benchmark"]
+	clean_free_drive = test_variant in ["free_drive_b2","free_drive_dunbar","free_drive_exotic"]
 	river_tour = test_variant == "river_tour"
 	trinity_materials=test_variant=="trinity_materials"
 	west_hollow_fronts=test_variant=="west_hollow_fronts"
@@ -192,7 +196,7 @@ func _ready() -> void :
 	var test_path: = OS.get_environment("FOUNDRY_SAVE_PATH")
 	if exotic_free_drive:
 		profile = PROFILE.new("")
-		var loaner := B2_FREE_DRIVE_CRAFT if test_variant == "free_drive_b2" else EXOTIC_TEST_CRAFT
+		var loaner := DUNBAR if test_variant == "free_drive_dunbar" else (B2_FREE_DRIVE_CRAFT if test_variant == "free_drive_b2" else EXOTIC_TEST_CRAFT)
 		profile.craft = loaner
 		profile.owns[loaner] = true
 	elif career:
@@ -640,6 +644,8 @@ func _apply_craft() -> void :
 	visual.set_meta("owned_craft", profile.craft)
 	craft.add_child(visual)
 	craft_visual = visual
+	gear.attach(visual,str(item.get("landing_rig","")))
+	offtrail_walk = false
 	_reset_view_lean()
 	if is_instance_valid(lift_pad):
 		_set_flight_ui()
@@ -1294,6 +1300,40 @@ func _move_hover_height(delta: float, regional: bool) -> void :
 		return
 	craft.position.y = move_toward(p.y, ride, rate * delta)
 
+func _offtrail_surface(ground: float, hover_y: float) -> float:
+	# Only sampled once at the end of approach, never in normal driving/flight.
+	var heights := PackedFloat32Array()
+	var highest := -INF
+	var excludes: Array[RID] = [craft.get_rid(),player.get_rid()]
+	for offset: Vector2 in OFFTRAIL.CORNERS:
+		var p: Vector3 = craft.position + craft.basis * Vector3(offset.x,0,offset.y)
+		var g: float = world.elevation(p)
+		if g < -.34 and METRO.water(Vector2(p.x,p.z)): return INF
+		var query := PhysicsRayQueryParameters3D.create(Vector3(p.x,hover_y+1.35,p.z),Vector3(p.x,g-.26,p.z),1,excludes)
+		query.hit_from_inside = true
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty() and (hit.position.y > g+.21 or hit.normal.length_squared() < .5): return INF
+		heights.append(g)
+		highest = maxf(highest,g)
+	if not OFFTRAIL.terrain_ok(heights): return INF
+	# Fitted road-base is also the deployed foot plane, both assets authored floor-zero.
+	return maxf(highest,ground) - LIBRARY_CRAFT.ROAD_BASE + OFFTRAIL.SOLE_CLEARANCE
+
+func _offtrail_exit() -> Vector3:
+	for sign_x: float in [-1.0,1.0]:
+		var p: Vector3 = craft.position + craft.basis.x*sign_x*1.85
+		var g: float = world.elevation(p)
+		if absf(g-world.elevation(craft.position)) > .45 or (g < -.34 and METRO.water(Vector2(p.x,p.z))):
+			continue
+		var excludes: Array[RID] = [craft.get_rid(),player.get_rid()]
+		var from := Vector3(craft.position.x,g+.94,craft.position.z)
+		var to := Vector3(p.x,g+.94,p.z)
+		var query := PhysicsRayQueryParameters3D.create(from,to,1,excludes)
+		query.hit_from_inside = true
+		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty(): continue
+		return Vector3(p.x,g+.91,p.z)
+	return Vector3.INF
+
 func _scenic_parking() -> String:
 	if flight_lab or country_tour or flight.airborne or flight.landing or absf(speed)>=1.05:
 		return ""
@@ -1302,6 +1342,7 @@ func _scenic_parking() -> String:
 	return service.nearby(Vector2(craft.position.x,craft.position.z))
 
 func _can_park() -> bool:
+	if gear.state == OFFTRAIL.LANDED: return true
 	if not _scenic_parking().is_empty(): return true
 	if career:
 		var p = Vector2(craft.position.x, craft.position.z)
@@ -1310,6 +1351,15 @@ func _can_park() -> bool:
 
 func _interact() -> void :
 	if career and profile.salvage < 8:
+		return
+	if driving and gear.state == OFFTRAIL.LANDED:
+		var side := _offtrail_exit()
+		if side == Vector3.INF:
+			gear.refusal = "No safe space beside the craft"
+			gear.refusal_time = 3.0
+			return
+		offtrail_walk = true
+		_put_player_on_foot(side,craft.rotation.y)
 		return
 	var pullout := _scenic_parking() if driving else ""
 	if not pullout.is_empty():
@@ -1338,7 +1388,8 @@ func _interact() -> void :
 		parked_shop = ""
 		home_parked = ""
 		scenic_park = ""
-		_reset_flight()
+		if not offtrail_walk: _reset_flight()
+		offtrail_walk = false
 		driving = true
 		player.set_physics_process(false)
 		player.set_process_unhandled_input(false)
@@ -1433,6 +1484,8 @@ func _reset_view_lean() -> void :
 
 func _reset_flight() -> void :
 	flight.reset()
+	gear.reset()
+	offtrail_walk = false
 	lift_finger = -1
 	lower_finger = -1
 	_reset_view_lean()
@@ -1441,6 +1494,7 @@ func _set_flight_ui() -> void :
 	var show_pads: bool = driving and walk_controls.touch_mode and flight.ceiling > 0.0 and not courier.running and not trial.running
 	lift_pad.visible = show_pads
 	lower_pad.visible = show_pads
+	lower_pad.text = "↓ Land" if gear.ready else "↓ Lower"
 	flight_status.visible = driving
 
 func _set_drive_ui(enabled: bool) -> void :
@@ -1551,8 +1605,9 @@ func _physics_process(delta: float) -> void :
 			message.text = scenic_park + (" · Parked" if near_craft else " · Return to your craft to board")
 			# Elsewhere in the Metro, hover uses an analytical surface rather
 			# than full terrain colliders. Never let a walker fall through it.
+		if offtrail_walk or not scenic_park.is_empty():
 			var floor_y: float = world.elevation(player.position)
-			if player.position.y<floor_y-.65:
+			if player.position.y<floor_y-.35:
 				player.position.y=floor_y+.82
 				player.velocity.y=0.0
 		if career and profile.salvage < 8:
@@ -1579,13 +1634,50 @@ func _physics_process(delta: float) -> void :
 		lift = false
 		lower = false
 	var floor_y: float = ground + 0.65 + _cradle_clearance(craft.position)
-	var vy: = flight.step(craft.position.y, ground, floor_y, lift, lower, flight_locked, delta)
+	var vy: float
+	if gear.ready:
+		var tapped := lower and not gear.held
+		gear.held = lower
+		if gear.state != OFFTRAIL.NONE and (lift or throttle or flight_locked):
+			if gear.state >= OFFTRAIL.SETTLE: flight.reset()
+			gear.state = OFFTRAIL.NONE
+		if tapped and not lift and not throttle and not flight_locked and gear.state == OFFTRAIL.NONE:
+			if ground < -.34 and METRO.water(point):
+				gear.reject("Landing refused · water below")
+			else:
+				gear.state = OFFTRAIL.APPROACH
+				gear.refusal_time = 0.0
+		gear.tick_visual(delta)
+		if gear.state == OFFTRAIL.APPROACH and absf(speed) < OFFTRAIL.REJECT_SPEED and craft.position.y <= floor_y + .25:
+			var seat := _offtrail_surface(ground, floor_y)
+			if is_inf(seat):
+				gear.reject("Landing refused · find dry, level ground")
+			else:
+				gear.seat_y = seat
+				gear.state = OFFTRAIL.SETTLE
+				flight.airborne = true
+		if gear.state == OFFTRAIL.SETTLE:
+			# Extend the gear at hover height before the final contact descent.
+			if gear.down >= .999:
+				vy = clampf((gear.seat_y-craft.position.y)*5.0,-.52,.33)
+				if absf(gear.seat_y-craft.position.y) < .024:
+					gear.state = OFFTRAIL.LANDED
+					flight.reset()
+					vy = 0.0
+		elif gear.state == OFFTRAIL.NONE and not tapped and not flight.airborne:
+			vy = flight.step(craft.position.y,ground,floor_y,lift,false,flight_locked,delta)
+		elif gear.state < OFFTRAIL.SETTLE:
+			vy = flight.step(craft.position.y,ground,floor_y,lift,gear.state == OFFTRAIL.APPROACH,flight_locked,delta)
+	else:
+		vy = flight.step(craft.position.y,ground,floor_y,lift,lower,flight_locked,delta)
 	var prior_speed: = speed
 	var speed_limit: float = 10.0 if craft.position.z < 17 and absf(craft.position.x) < 10 else TOP_SPEED * profile.speed_factor() * craft_pace.x
 	if regional and not flight.airborne and not world.region.on_road(point, 2.0):
 		speed_limit = minf(speed_limit, 16.0)
 	speed_limit = minf(speed_limit,auto_pace)
-	if brake:
+	if gear.state != OFFTRAIL.NONE:
+		speed = move_toward(speed,0.0,13.0*delta) if gear.state == OFFTRAIL.APPROACH else 0.0
+	elif brake:
 		speed = move_toward(speed, -7.0, (28.0 if speed > 0.0 else 6.5) * delta)
 	elif throttle:
 		speed = move_toward(speed, speed_limit, 11.0 * profile.acceleration_factor() * craft_pace.y * delta)
@@ -1598,7 +1690,7 @@ func _physics_process(delta: float) -> void :
 		var steer_power: = flight.smoothed_steer if flight.airborne else clampf(steer, -1, 1)
 		var air_turn: = lerpf(0.63, 1.04, smoothstep(4.0, 27.0, absf(speed))) if flight.airborne else 1.0
 		craft.rotate_y( - steer_power * clampf(absf(speed) * 0.22, 0.16, 1.48) * profile.steering_factor() * craft_pace.z * signf(speed) * air_turn * delta)
-	if not flight.airborne:
+	if not flight.airborne and gear.state < OFFTRAIL.SETTLE:
 		_move_hover_height(delta, regional)
 	var travel: = - craft.basis.z * speed
 	var last: = Vector3(craft.velocity.x, 0.0, craft.velocity.z)
@@ -1612,12 +1704,17 @@ func _physics_process(delta: float) -> void :
 		var intended: = travel.normalized()
 		if prior_direction.dot(intended) > 0.65:
 			travel = prior_direction.lerp(intended, 1.0 - exp(-14.0 * delta)).normalized() * absf(speed)
+	if gear.state >= OFFTRAIL.SETTLE: travel = Vector3.ZERO
 	craft.velocity = Vector3(travel.x, vy if flight.airborne else 0.0, travel.z)
 	if craft.move_and_slide():
 		var wall: = false
 		for i in craft.get_slide_collision_count():
 			var normal: = craft.get_slide_collision(i).get_normal()
-			if flight.airborne:
+			if gear.state in [OFFTRAIL.APPROACH,OFFTRAIL.SETTLE] and vy < -.05 and (normal.y > .45 or absf(normal.y) < .35):
+				gear.reject("Landing blocked · move clear of the obstacle")
+				flight.vertical_speed = 0.0
+				flight.target_y = maxf(craft.position.y,floor_y)
+			elif flight.airborne:
 				flight.impact(normal, craft.position.y)
 			if absf(normal.y) < 0.55:
 				wall = true
@@ -1654,6 +1751,7 @@ func _physics_process(delta: float) -> void :
 	world.update_streaming(craft.position, Vector3(craft.velocity.x, 0.0, craft.velocity.z))
 	_set_flight_ui()
 	action.visible = _can_park()
+	action.text = "Exit Craft" if gear.state == OFFTRAIL.LANDED else "Park & Exit"
 	if exotic_free_drive and not action.visible and not flight_locked:
 		var listing: Dictionary = CATALOG.ITEMS[profile.craft]
 		message.text = "Free Drive · %s · Class %s" % [listing.name,listing.get("vehicle_class","E")]
@@ -1767,7 +1865,15 @@ func _process(delta: float) -> void :
 	if display_timer >= 0.18:
 		display_timer = 0.0
 		var alt := agl
-		if flight.airborne:
+		if gear.refusal_time > 0.0:
+			flight_status.text = gear.refusal
+		elif gear.state == OFFTRAIL.LANDED:
+			flight_status.text = "On skids · Lift to take off" if walk_controls.touch_mode else "On skids · Q to take off"
+		elif gear.state == OFFTRAIL.SETTLE:
+			flight_status.text = "Extending landing gear" if gear.down < .999 else "Settling onto skids"
+		elif gear.state == OFFTRAIL.APPROACH:
+			flight_status.text = "Landing approach · %.1f m above ground" % alt
+		elif flight.airborne:
 			flight_status.text = "%s  ·  %.1f m above ground  ·  %+.1f m/s" % [
 				("Landing" if flight.landing else ("Skimming" if flight.rank == "C" else "Flight")), alt, flight.vertical_speed]
 		elif flight.ceiling > 0.0:

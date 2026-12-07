@@ -71,7 +71,7 @@ func _ready() -> void :
 	free_drive_button.pressed.connect(func(): _enter_graphics_test("free_drive_b2"))
 
 	var tests := _picker("GraphicsTestsPicker")
-	_fill_picker(tests, ["Daylight","Night","v33 Baseline","Flight Lab","Country Tour","River Tour","Scenic Drives…","Homes Preview…","Asset credits","Open World Tuning"])
+	_fill_picker(tests, ["Daylight","Night","v33 Baseline","Flight Lab","Country Tour","River Tour","Scenic Drives…","Homes Preview…","Asset credits","Open World Tuning","Dunbar Off-Trail Drive"])
 	tests.add_theme_constant_override("v_separation", 12)
 	graphics_button.pressed.connect(func(): tests.popup_centered(Vector2i(335, 0)))
 
@@ -98,7 +98,9 @@ func _ready() -> void :
 		elif id==8:
 			asset_credits.call_deferred("popup_centered",Vector2i(580,260))
 		elif id==9:
-			_enter_graphics_test("free_drive_tuning"))
+			_enter_graphics_test("free_drive_tuning")
+		elif id==10:
+			_enter_graphics_test("free_drive_dunbar"))
 
 	var splash: = ColorRect.new()
 	splash.color = INK

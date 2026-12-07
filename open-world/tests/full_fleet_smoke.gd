@@ -5,7 +5,7 @@ const PROFILE := preload("res://scripts/market/progress.gd")
 const ROOM := preload("res://scripts/market/shop_interior.gd")
 const OLD_IDS := ["yardbird","kite","violet","forge07","codex","dunbar_yard_tug","slipstream_d2","breakwater_d2","kestrel_k21","axiom_x4"]
 const OLD_PRICES := [0,420,560,640,540,380,930,980,1480,2650]
-const COUNTS := {"E":10,"D":10,"C":10,"B":9,"A":7,"Exotic":6}
+const COUNTS := {"E":10,"D":10,"C":11,"B":9,"A":7,"Exotic":6}
 var failed := false
 var game: Node
 var save := ""
@@ -77,7 +77,7 @@ func run() -> void:
         if not OLD_IDS.has(id):
             added.append(id)
             check(not ResourceLoader.has_cached(DATA.ITEMS[id].model),"Preloaded fleet asset "+id)
-    check(found.size()==53 and added.size()==43,"52 paid craft plus starter; 43 fleet and terrain models")
+    check(found.size()==54 and added.size()==44,"53 paid craft plus starter; 44 fleet and terrain models")
     var class_counts := {}
     for id: String in found:
         if id!="yardbird":
@@ -125,7 +125,7 @@ func run() -> void:
     var room := ROOM.new()
     root.add_child(room)
     room.build("craft")
-    check(room.showcase_stock.size()==52,"Single rotating pad indexes every sellable craft")
+    check(room.showcase_stock.size()==53,"Single rotating pad indexes every sellable craft")
     for id in added:
         check(room.showcase_model(id),"Can rotate to "+id)
         check(room.showcase.get_child_count()==1,"Always one mounted display craft")
@@ -159,5 +159,5 @@ func run() -> void:
         touch(throttle,false)
         check(game.craft.position.z>19. and game.speed>0.,"Garages and accelerates from cradle for "+id)
     DirAccess.remove_absolute(ProjectSettings.globalize_path(save))
-    print("FULL_FLEET_SMOKE: %s | 53 live roster IDs, 43 new touch purchases & road passes, exact geometry, save compatibility, class filters, single showcase pad"%("FAIL" if failed else "PASS"))
+    print("FULL_FLEET_SMOKE: %s | 54 live roster IDs, 44 new touch purchases & road passes, exact geometry, save compatibility, class filters, single showcase pad"%("FAIL" if failed else "PASS"))
     quit(1 if failed else 0)

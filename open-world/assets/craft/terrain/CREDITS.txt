@@ -6,3 +6,7 @@ embedded textures, 12,576 triangles, and landing gear in the deployed pose.
 Game fit and cockpit mount are set by catalog.gd and library_craft.gd.
 
 SHA-256: b1fe58693cca3088de12e3bf2162c98dfc1fe654b8f9498ecf8061532830dae4
+
+Dunbar-Fieldhand-C3-R4.glb: original Neon Foundry Racing pickup body, materials,
+and four telescoping skids, authored for Tim Pylman. Embedded textures and
+LandingGear_Stow animation. No external model, texture, or vehicle branding.
