@@ -10,6 +10,7 @@ var enter_button: Button
 var status: Label
 var graphics_button: Button
 var free_drive_button: Button
+var block_benchmark_button: Button
 var menu: Control
 var loading: = false
 
@@ -62,8 +63,11 @@ func _ready() -> void :
 	stack.add_child(bench)
 	free_drive_button = _testing_button("FreeDriveButton", "Free Drive")
 	graphics_button = _testing_button("GraphicsTestButton", "Graphics Tests")
+	block_benchmark_button = _testing_button("BlockBenchmarkButton", "Block Benchmark")
 	bench.add_child(free_drive_button)
 	bench.add_child(graphics_button)
+	bench.add_child(block_benchmark_button)
+	block_benchmark_button.pressed.connect(func(): _enter_graphics_test("block_benchmark"))
 	free_drive_button.pressed.connect(func(): _enter_graphics_test("free_drive_exotic"))
 
 	var tests := _picker("GraphicsTestsPicker")
@@ -111,6 +115,7 @@ func _ready() -> void :
 	enter_button.disabled = true
 	graphics_button.disabled = true
 	free_drive_button.disabled = true
+	block_benchmark_button.disabled = true
 	await get_tree().create_timer(0.8).timeout
 	var fade: = create_tween()
 	fade.tween_property(splash, "modulate:a", 0.0, 0.26)
@@ -119,6 +124,7 @@ func _ready() -> void :
 	enter_button.disabled = false
 	graphics_button.disabled = false
 	free_drive_button.disabled = false
+	block_benchmark_button.disabled = false
 	if not OS.has_feature("mobile"):
 		enter_button.grab_focus()
 
@@ -177,6 +183,7 @@ func _enter_garage() -> void :
 	enter_button.disabled = true
 	graphics_button.disabled = true
 	free_drive_button.disabled = true
+	block_benchmark_button.disabled = true
 	status.text = "Loading garage…"
 	set_process(true)
 
@@ -197,5 +204,6 @@ func _garage_load_failed() -> void :
 	enter_button.disabled = false
 	graphics_button.disabled = false
 	free_drive_button.disabled = false
+	block_benchmark_button.disabled = false
 	get_tree().remove_meta("nfr_graphics_test")
 	status.text = "Garage could not open. Try again."

@@ -126,6 +126,7 @@ var feed_pages := 0
 var feed_fallbacks := 0
 var feed_requests := {}
 var feed_wanted := {}
+var lab_retiring: Array = []
 var depot_pacer: BuildPacer
 var depot_prepared: Dictionary = {}
 var depot_pending: Dictionary = {}
@@ -161,7 +162,7 @@ func clear_lab_tiles() -> void:
 	# duplicate or tear down the full world, craft, cameras, or UI.
 	_clear_depot_stage()
 	_reset_run_counters()
-	var retiring: Array = residents.values()+horizon.values()+near_cache.entries.values()+horizon_cache.entries.values()
+	lab_retiring = residents.values()+horizon.values()+near_cache.entries.values()+horizon_cache.entries.values()
 	residents.clear()
 	horizon.clear()
 	for pool in [near_cache,horizon_cache]:
@@ -172,12 +173,13 @@ func clear_lab_tiles() -> void:
 	last_lead = last_key
 	next_keys.clear()
 	horizon_keys.clear()
-	for i in retiring.size():
-		var tile: Node3D = retiring[i]
+	for i in lab_retiring.size():
+		var tile: Node3D = lab_retiring[i]
 		if is_instance_valid(tile):
 			if tile.get_parent() == self: remove_child(tile)
 			tile.free()
 		if i % 3 == 2: await get_tree().process_frame
+	lab_retiring.clear()
 	allocated = 0
 	peak = 0
 	peak_horizon = 0
@@ -692,6 +694,12 @@ func visual_ground(p: Vector2, bounds: Rect2) -> float:
 	return land_source.ground_y(p) - 0.105
 
 func _exit_tree() -> void :
+	# A covered test reset can be interrupted by Android quitting the scene.
+	# Attached children will be freed by this Node; detached cache entries
+	# still require explicit release.
+	for node in lab_retiring:
+		if is_instance_valid(node) and node.get_parent() == null: node.free()
+	lab_retiring.clear()
 	_clear_depot_stage()
 	_exit_feed()
 	near_cache.purge()

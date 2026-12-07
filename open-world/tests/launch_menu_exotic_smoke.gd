@@ -36,7 +36,7 @@ func run()->void:
 	var launch:=current_scene
 	await frames(76)
 	var bottom:HBoxContainer=launch.find_child("TestingButtons",true,false)
-	verify(bottom.get_child_count()==2 and bottom.get_child(0).text=="Free Drive" and bottom.get_child(1).text=="Graphics Tests","Only two visible footer controls.")
+	verify(bottom.get_child_count()==3 and bottom.get_child(0).text=="Free Drive" and bottom.get_child(1).text=="Graphics Tests" and bottom.get_child(2).text=="Block Benchmark","Preview footer controls are visible.")
 	verify(launch.enter_button.text=="Hollow Creek Story" and not launch.enter_button.disabled,"Story remains available.")
 	var tests:PopupMenu=launch.get_node("GraphicsTestsPicker")
 	launch.graphics_button.pressed.emit()

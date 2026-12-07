@@ -117,6 +117,9 @@ var career = false
 var career_markers: Array[Label3D] = []
 var flight_lab: = false
 var exotic_free_drive := false
+const BLOCK_BENCH := preload("res://scripts/world/block_benchmark.gd")
+var auto_benchmark: Node
+var auto_benchmark_throttle := false
 var country_tour: = false
 var river_tour: = false
 var trinity_materials:=false
@@ -156,7 +159,7 @@ func _ready() -> void :
 	var test_variant: = str(get_tree().get_meta("nfr_graphics_test", ""))
 	career = test_variant == "career"
 	flight_lab = test_variant == "flight_lab"
-	exotic_free_drive = test_variant == "free_drive_exotic"
+	exotic_free_drive = test_variant in ["free_drive_exotic","block_benchmark"]
 	river_tour = test_variant == "river_tour"
 	trinity_materials=test_variant=="trinity_materials"
 	west_hollow_fronts=test_variant=="west_hollow_fronts"
@@ -306,6 +309,11 @@ func _ready() -> void :
 		world.update_streaming(craft.position, Vector3.ZERO)
 		chase.make_current()
 		return_button.text = "Back to menu"
+		if test_variant == "block_benchmark":
+			auto_benchmark = BLOCK_BENCH.new()
+			auto_benchmark.name = "BlockBenchmark"
+			add_child(auto_benchmark)
+			auto_benchmark.start(self)
 	elif not home_preview.is_empty():
 		get_tree().remove_meta("nfr_graphics_test")
 		player.position = EXIT
@@ -758,6 +766,9 @@ func is_board_button_at(point: Vector2) -> bool:
 		is_instance_valid(market_button) and market_button.visible and market_button.get_global_rect().has_point(point))
 
 func _input(event: InputEvent) -> void :
+	if is_instance_valid(auto_benchmark):
+		if auto_benchmark.consume(event): get_viewport().set_input_as_handled()
+		return
 	if route_reset_active:
 		get_viewport().set_input_as_handled()
 		return
@@ -1333,7 +1344,7 @@ func _sync_garage_lights() -> void :
 			bulb.visible = enabled
 
 func _physics_process(delta: float) -> void :
-	if route_reset_active: return
+	if route_reset_active or (is_instance_valid(auto_benchmark) and not auto_benchmark_throttle): return
 	_sync_garage_lights()
 	if not entering_shop.is_empty() or shop_panel.showing() or home_panel.showing():
 		return
@@ -1368,6 +1379,12 @@ func _physics_process(delta: float) -> void :
 	var flight_locked: bool = trial.running or courier.running or not street_feed.id.is_empty() or (craft.position.z < 22.0 and absf(craft.position.x) < 17.0)
 	var lift: = lift_finger >= 0 or Input.is_physical_key_pressed(KEY_Q)
 	var lower: = lower_finger >= 0 or Input.is_physical_key_pressed(KEY_Z)
+	if is_instance_valid(auto_benchmark):
+		throttle = auto_benchmark_throttle
+		brake = false
+		steer = 0.0
+		lift = false
+		lower = false
 	var floor_y: float = ground + 0.65 + _cradle_clearance(craft.position)
 	var vy: = flight.step(craft.position.y, ground, floor_y, lift, lower, flight_locked, delta)
 	var prior_speed: = speed
@@ -1512,7 +1529,7 @@ func _process(delta: float) -> void :
 		world.region.metro.update_detail_altitude(agl, flight.airborne)
 	var now := Time.get_ticks_usec()
 	frame_diagnostics.sample_at(now)
-	if exotic_free_drive: _sample_feed_route(now)
+	if exotic_free_drive and not is_instance_valid(auto_benchmark): _sample_feed_route(now)
 	if exotic_free_drive:
 		var offset := absf(craft.position.z - 3328.0)
 		var on_avenue := absf(craft.position.x - 1050.0) < 22.0
