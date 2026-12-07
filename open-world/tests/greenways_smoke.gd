@@ -12,6 +12,7 @@ func run()->void:
 	await process_frame
 	var game:=current_scene
 	check(game.clean_free_drive and game.driving,"Greenway check needs clean Exotic Free Drive.")
+	for i in 100: await physics_frame
 	var used:=0
 	var throttle:Vector2=game.throttle_pad.get_global_rect().get_center()
 	var metro:Node3D=game.world.region.metro
@@ -20,6 +21,8 @@ func run()->void:
 		var title:String=lane.name
 		var path:PackedVector3Array=lane.greenway_profile.floor
 		check(path.size()>40,title+" trail too short")
+		if title==GREEN.COPPER:
+			check(path[-1].x<2540.,"Copper Basin trail does not reach the dunes")
 		check(path[0].y-game.world.elevation(path[0])<.43,"Trailhead step too tall")
 		await drive(game,throttle,lane.line,title,10.)
 		game.speed=0.
@@ -34,6 +37,8 @@ func run()->void:
 		if host!=null:
 			check(host.get_meta("greenway_name","")==title and host.has_node("Greenway walking deck"),title+" missing deck")
 			check(int(host.get_meta("greenway_plant_count",0))>=20,title+" missing trail planting")
+			if title==GREEN.COPPER:
+				check(host.get_meta("copper_station",false),"Missing the wind station")
 		var meters:=0.
 		var shortest_grade:=0.
 		for i in range(1,path.size()):

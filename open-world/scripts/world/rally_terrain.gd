@@ -31,6 +31,11 @@ static func terrace(height:float,step:float)->float:
 	var units:=height/step
 	return (floorf(units)+smoothstep(.23,.84,units-floorf(units)))*step
 
+# Ephemeral streambed through the middle of Copper Basin. Keep its edge
+# loose: wind fills the upper banks while the stony center remains visible.
+static func copper_wash(d:Vector2)->float:
+	return -56.+.14*d.y+17.*sin(d.y*.023)+6.*cos(d.y*.066)
+
 static func relief(p:Vector2,road_gap:float)->float:
 	# Road centerline and full shoulders are identical to v68.
 	if road_gap<=10. or p.y<2850. or p.y>4650.:return 0.
@@ -62,7 +67,11 @@ static func relief(p:Vector2,road_gap:float)->float:
 		var drift:=pow(.5+.5*sin(phase*.54+.74),1.68)
 		var basin:=exp(-Vector2((d.x+28.)/74.,(d.y-59.)/116.).length_squared())
 		shape=2.1 + crest*8.9+drift*4.1 - basin*7.5
-		shape+=sin(d.x*.17+d.y*.146)*.30
+		var offset:=d.x-copper_wash(d)
+		var channel:=exp(-pow(offset/11.4,2.))
+		var gravel_fan:=exp(-Vector2(offset/34.,(d.y+71.)/118.).length_squared())
+		shape-=channel*(2.2+1.4*sin(d.y*.012+.9))+gravel_fan*1.15
+		shape+=sin(d.x*.17+d.y*.146)*.30*(1.-channel*.7)
 	else:
 		# Low grass shelves broken by a cut that wanders across the slope.
 		var trough:=d.x + d.y*.27 + 26.*sin(d.y*.018)
@@ -84,6 +93,10 @@ static func shade(p:Vector2,road_gap:float,n:Vector3,original:Color)->Color:
 		var marks:=.5+.5*sin(p.x*.058+p.y*.031+sin(p.y*.084))
 		var grit:=smoothstep(.035,.29,1.-n.y)
 		var rock:=Color("#5e5c55") if i==0 else Color("#936244") if i==1 else Color("#a9a283")
+		if i==1:
+			var bank:=1.-smoothstep(3.5,24.+4.5*sin(d.y*.09),absf(d.x-copper_wash(d)))
+			var gravel:=Color("#92745e").lerp(Color("#c8a685"),.32+.25*sin(d.x*.25+d.y*.16))
+			tint=tint.lerp(gravel,bank*.87)
 		return original.lerp(tint.lightened(marks*.14).lerp(rock,grit*.57),a*.89)
 	return original
 

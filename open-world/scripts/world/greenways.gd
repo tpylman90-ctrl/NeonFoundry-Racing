@@ -3,7 +3,10 @@ extends RefCounted
 const B := preload("res://scripts/world/city_batch.gd")
 const TREE := preload("res://scripts/world/landscape_assets.gd")
 const METRO := preload("res://scripts/world/metro_plan.gd")
+const COPPER := "Copper Basin Wind Station"
+const WIND := preload("res://scripts/world/copper_wind_station.gd")
 const SITE := {
+	COPPER:[Vector2(2597,3786),"Red Dune Scenic Loop","WS",Color("#a85e39"),Vector2(16,14)],
 	"Juniper Trailhead":[Vector2(-1045,3230),"Meadow Run","JT",Color("#5c7c60"),Vector2(16,14)],
 	"Prairie Ridge Walk":[Vector2(-4012,4019),"Prairie Ridge Byway","PW",Color("#a28a58"),Vector2(16,14)],
 	"Sunbreak Dune Walk":[Vector2(2490,4764),"Sunbreak Coast Road","DW",Color("#5f8483"),Vector2(18,15)],
@@ -57,6 +60,8 @@ static func plan(metro:Node3D,lane:Dictionary)->Dictionary:
 		recipe=[Vector2(2,0),Vector2(9,13),Vector2(19,24),Vector2(18,39),Vector2(10,53),Vector2(2,67),Vector2(0,81)]
 	if lane.name=="Prairie Ridge Walk":
 		recipe=[Vector2(2,0),Vector2(-2,13),Vector2(-11,27),Vector2(-18,40),Vector2(-13,54),Vector2(3,63),Vector2(13,78)]
+	if lane.name==COPPER:
+		recipe=[Vector2(1,0),Vector2(9,10),Vector2(17,25),Vector2(20,38),Vector2(8,53),Vector2(1,67),Vector2(4,84)]
 	var path:=PackedVector2Array()
 	for flip in [1.0,-1.0]:
 		var points:=PackedVector2Array([start])
@@ -177,6 +182,7 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 	var tint:Color=SITE[lane.name][3]
 	var coastal:bool=lane.name=="Sunbreak Dune Walk"
 	var prairie:bool=lane.name=="Prairie Ridge Walk"
+	var copper:bool=lane.name==COPPER
 	var board:Array=[]
 	var structure:Array=[]
 	var ground:Array=[]
@@ -198,7 +204,7 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 		for sign_:float in [-1.,1.]:
 			var limit:=q+frame*widths[i]*sign_
 			var last:=p+frame0*widths[i-2]*sign_
-			var rail:bool=i>7 and (coastal or prairie or i>floori(a.size()*.46))
+			var rail:bool=i>7 and (coastal or prairie or copper or i>floori(a.size()*.46))
 			if rail:
 				var foot:=visual(metro,Vector2(limit.x,limit.z))-.11
 				var top:=limit.y+.79
@@ -225,7 +231,8 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 			if close_to_trail: continue
 			var y:=visual(metro,q)
 			var id: String
-			if coastal: id=["yucca","juniper","rock"][(i/2)%3]
+			if copper: id=["yucca","scree","rock","juniper"][(i/2)%4]
+			elif coastal: id=["yucca","juniper","rock"][(i/2)%3]
 			elif prairie: id=["juniper","rock","oak_split","scree"][(i/2)%4]
 			else:id=["oak_full","juniper","scree","oak_split"][(i/2)%4]
 			if far:
@@ -245,8 +252,9 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 	B.add(structure,sign_pos+Vector3.UP*2.47,Vector3(4.33,.16,.33),LIGHT,basis)
 	if not far:
 		_label(host,sign_pos+Vector3.UP*2.03+basis.z*.12,out,lane.name.to_upper(),.009)
-		_label(host,sign_pos+Vector3.UP*1.69+basis.z*.12,out,"FOOTPATH  /  KEEP TO THE DECK",.0052)
-	_overlook(host,metro,data,lane,structure,board,far)
+		_label(host,sign_pos+Vector3.UP*1.69+basis.z*.12,out,"COUNTY ENVIRONMENTAL MONITORING" if copper else "FOOTPATH  /  KEEP TO THE DECK",.0052)
+	if copper: WIND.mount(host,metro,data,structure,board,far)
+	else: _overlook(host,metro,data,lane,structure,board,far)
 	B.build(host,structure,"Greenway shelter and information boards",false,"masonry")
 	B.build(host,board,"Greenway poles and guardrails",false,"flat")
 	B.build(host,ground,"Greenway distant tree canopy")

@@ -106,7 +106,7 @@ const PINS: = {
 	"IC": [Vector2(-3750,4380),Color("#c6b9a4"),"IRONCAP ESCARPMENT"],
 	"CB": [Vector2(2415,3775),Color("#e2a371"),"COPPER BASIN"],
 	"JH": [Vector2(-1440,3170),Color("#c0c0a0"),"JUNIPER CHALK HILLS"],
-	"RD": [Vector2(2580,3760),Color("#e7ad79"),"RED DUNE COUNTRY"]
+	"WS": [Vector2(2597,3786),Color("#efd5a1"),"COPPER BASIN WIND STATION"]
 }
 static func extension(p: Vector2) -> float:
 	return maxf(maxf(BASE_W - p.x, p.y - BASE_N), p.x - BASE_E if p.y >= 1125.0 else 0.0)
