@@ -44,6 +44,11 @@ var world: Node3D
 var craft: = CharacterBody3D.new()
 var cockpit: = Camera3D.new()
 var chase: = Camera3D.new()
+var smooth_chase: Camera3D
+var smooth_chase_enabled := false
+var chase_previous := Transform3D.IDENTITY
+var chase_latest := Transform3D.IDENTITY
+var chase_mode_button: Button
 var display: CanvasLayer
 var message: Label
 var metrics: Label
@@ -307,7 +312,7 @@ func _ready() -> void :
 		craft.position = Vector3(spawn.x, 0.65 + world.elevation(Vector3(spawn.x, 0, spawn.y)), spawn.y)
 		craft.rotation.y = yaw
 		world.update_streaming(craft.position, Vector3.ZERO)
-		chase.make_current()
+		_make_chase_current()
 		return_button.text = "Back to menu"
 		if test_variant == "block_benchmark":
 			auto_benchmark = BLOCK_BENCH.new()
@@ -325,7 +330,7 @@ func _ready() -> void :
 		craft.position = p + Vector3.UP * (world.elevation(p) + 0.65)
 		craft.rotation.y = atan2(bay.x - outside.x, bay.y - outside.y)
 		world.update_streaming(craft.position, Vector3.ZERO)
-		chase.make_current()
+		_make_chase_current()
 		return_button.text = "Back to menu"
 	elif get_tree().has_meta("nfr_graphics_test"):
 		get_tree().remove_meta("nfr_graphics_test")
@@ -545,7 +550,7 @@ func _reposition_for_test(full_route: bool) -> void:
 	craft.position = point + Vector3.UP*(world.elevation(point)+0.65)
 	craft.rotation.y = PI if sign_ == 1 else 0.0
 	craft.reset_physics_interpolation()
-	chase.make_current()
+	_make_chase_current()
 	route_reset_status.text = "Loading the test stretch…"
 	for i in 64:
 		world.update_streaming(craft.position,Vector3.ZERO)
@@ -657,6 +662,10 @@ func _make_display() -> void :
 	action.pressed.connect(_interact)
 	view = _button("Camera", Vector2(2, 12), Vector2(132, 50))
 	view.pressed.connect(_switch_camera)
+	chase_mode_button = _button("Chase: Stock", Vector2(2,12), Vector2(184,50))
+	chase_mode_button.offset_left -= 144
+	chase_mode_button.offset_right -= 144
+	chase_mode_button.pressed.connect(_toggle_smooth_chase)
 	return_button = _button("Return to Garage", Vector2(2, 212), Vector2(218, 42))
 	return_button.pressed.connect(_return_to_garage)
 	look_button = _button("Look: Dusk", Vector2(0, 84), Vector2(172, 42))
@@ -732,6 +741,7 @@ func _make_display() -> void :
 
 		action.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chase_mode_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		look_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		shadow_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -807,6 +817,8 @@ func _input(event: InputEvent) -> void :
 			_interact()
 		if event.physical_keycode == KEY_C and driving:
 			_switch_camera()
+		if event.physical_keycode == KEY_U:
+			_toggle_smooth_chase()
 		if event.physical_keycode == KEY_G and driving:
 			_toggle_look()
 		if event.physical_keycode == KEY_H and exotic_free_drive and driving:
@@ -827,6 +839,8 @@ func _input(event: InputEvent) -> void :
 		if event.pressed and not event.canceled:
 			if action.visible and action.get_global_rect().has_point(event.position):
 				_interact()
+			elif chase_mode_button.visible and chase_mode_button.get_global_rect().has_point(event.position):
+				_toggle_smooth_chase()
 			elif driving and view.get_global_rect().has_point(event.position):
 				_switch_camera()
 			elif driving and return_button.visible and return_button.get_global_rect().has_point(event.position):
@@ -1220,7 +1234,7 @@ func _interact() -> void :
 		walk_controls.hide()
 		$Controls.hide()
 		if profile.factory_livery():
-			chase.make_current()
+			_make_chase_current()
 		else:
 			cockpit.make_current()
 		_set_drive_ui(true)
@@ -1247,9 +1261,53 @@ func _interact() -> void :
 
 func _switch_camera() -> void :
 	if cockpit.current:
-		chase.make_current()
+		_make_chase_current()
 	else:
 		cockpit.make_current()
+
+func _toggle_smooth_chase() -> void:
+	if not exotic_free_drive or not driving or route_reset_active or is_instance_valid(auto_benchmark): return
+	smooth_chase_enabled = not smooth_chase_enabled
+	chase_mode_button.text = "Chase: Smooth" if smooth_chase_enabled else "Chase: Stock"
+	_make_chase_current()
+	_restart_frame_diagnostics()
+
+func _make_chase_current() -> void:
+	if not smooth_chase_enabled:
+		chase.make_current()
+		return
+	if not is_instance_valid(smooth_chase):
+		smooth_chase = Camera3D.new()
+		smooth_chase.name = "InterpolatedChase"
+		smooth_chase.top_level = true
+		smooth_chase.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		smooth_chase.fov = chase.fov
+		smooth_chase.near = chase.near
+		smooth_chase.far = chase.far
+		smooth_chase.keep_aspect = chase.keep_aspect
+		smooth_chase.cull_mask = chase.cull_mask
+		add_child(smooth_chase)
+	# Snap deliberately on camera switches and route resets, never lerp
+	# across a reposition. The raw chase remains attached to the craft.
+	_reset_chase_samples(chase.global_transform)
+	smooth_chase.global_transform = chase_latest
+	smooth_chase.make_current()
+
+func _reset_chase_samples(pose: Transform3D) -> void:
+	chase_previous = pose
+	chase_latest = pose
+
+func _push_chase_pose(pose: Transform3D) -> void:
+	# Shop/garage placement and other teleports must not sweep the camera.
+	if pose.origin.distance_squared_to(chase_latest.origin) > 64.0:
+		_reset_chase_samples(pose)
+	else:
+		chase_previous = chase_latest
+		chase_latest = pose
+
+func _render_chase(frac: float) -> void:
+	if smooth_chase_enabled and is_instance_valid(smooth_chase) and smooth_chase.current:
+		smooth_chase.global_transform = chase_previous.interpolate_with(chase_latest,clampf(frac,0.0,1.0))
 
 func _reset_view_lean() -> void :
 	if is_instance_valid(craft_visual):
@@ -1281,6 +1339,7 @@ func _set_drive_ui(enabled: bool) -> void :
 	touch_steer = 0.0
 	for button in [view, steer_pad, brake_pad, throttle_pad]:
 		button.visible = enabled
+	chase_mode_button.visible = enabled and exotic_free_drive
 	action.text = "Park & Exit" if enabled else "Enter Cockpit"
 	action.offset_top = -90 if enabled or not walk_controls.touch_mode else -168
 	action.offset_bottom = action.offset_top + 59
@@ -1464,6 +1523,8 @@ func _physics_process(delta: float) -> void :
 	var next_gate: = _active_gate()
 	shop_street.set_gate(next_gate, next_gate != Vector2.ZERO, world.elevation(Vector3(next_gate.x, 0, next_gate.y)))
 	world.street_life.courier_lane = courier.running
+	if smooth_chase_enabled and is_instance_valid(smooth_chase):
+		_push_chase_pose(chase.global_transform)
 	world.update_streaming(craft.position, Vector3(craft.velocity.x, 0.0, craft.velocity.z))
 	_set_flight_ui()
 	action.visible = _can_park()
@@ -1531,6 +1592,8 @@ func _process(delta: float) -> void :
 	if not driving:
 		frame_diagnostics.suspend()
 		return
+	if smooth_chase_enabled:
+		_render_chase(Engine.get_physics_interpolation_fraction())
 	var ground_y: float = world.elevation(craft.position)
 	var agl := maxf(0.0, craft.position.y - ground_y)
 	mood.set_craft_at(craft.position, craft.rotation.y, ground_y)
