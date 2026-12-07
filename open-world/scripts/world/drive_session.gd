@@ -537,6 +537,11 @@ func _reposition_for_test(full_route: bool) -> void:
 	metro.merge_block_meshes = full_route and merge_blocks_requested and metro.feed_enabled
 	metro.seed_lab_feed = full_route and metro.feed_enabled
 	var point := Vector3(metro.DEPOT_X,0,z)
+	if is_instance_valid(auto_benchmark):
+		var lap_start: Vector2 = auto_benchmark.lap_start()
+		point = Vector3(lap_start.x,0,lap_start.y)
+		metro.lab_pin_center = auto_benchmark.lap_center()
+		metro.lab_pin_active = true
 	craft.position = point + Vector3.UP*(world.elevation(point)+0.65)
 	craft.rotation.y = PI if sign_ == 1 else 0.0
 	craft.reset_physics_interpolation()
@@ -549,7 +554,7 @@ func _reposition_for_test(full_route: bool) -> void:
 	metro.seed_lab_feed = false
 	# Let the physics server register the new colliders before accepting input.
 	await get_tree().physics_frame
-	feed_route_direction = sign_ if full_route else 0
+	feed_route_direction = sign_ if full_route and not is_instance_valid(auto_benchmark) else 0
 	if full_route:
 		feed_next_direction = -sign_
 		feed_route_button.text = "Route: Face North" if feed_next_direction == 1 else "Route: Face South"
@@ -1379,10 +1384,13 @@ func _physics_process(delta: float) -> void :
 	var flight_locked: bool = trial.running or courier.running or not street_feed.id.is_empty() or (craft.position.z < 22.0 and absf(craft.position.x) < 17.0)
 	var lift: = lift_finger >= 0 or Input.is_physical_key_pressed(KEY_Q)
 	var lower: = lower_finger >= 0 or Input.is_physical_key_pressed(KEY_Z)
+	var auto_pace := INF
 	if is_instance_valid(auto_benchmark):
+		var command: Vector2 = auto_benchmark.drive_control(craft.position,-craft.basis.z,speed)
 		throttle = auto_benchmark_throttle
 		brake = false
-		steer = 0.0
+		steer = command.x
+		auto_pace = command.y
 		lift = false
 		lower = false
 	var floor_y: float = ground + 0.65 + _cradle_clearance(craft.position)
@@ -1391,6 +1399,7 @@ func _physics_process(delta: float) -> void :
 	var speed_limit: float = 10.0 if craft.position.z < 17 and absf(craft.position.x) < 10 else TOP_SPEED * profile.speed_factor() * craft_pace.x
 	if regional and not flight.airborne and not world.region.on_road(point, 2.0):
 		speed_limit = minf(speed_limit, 16.0)
+	speed_limit = minf(speed_limit,auto_pace)
 	if brake:
 		speed = move_toward(speed, -7.0, (28.0 if speed > 0.0 else 6.5) * delta)
 	elif throttle:

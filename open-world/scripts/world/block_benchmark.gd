@@ -2,6 +2,9 @@ extends Node
 ## Self-driving A/B on the actual Trinity route. Uses the same in-place reset
 ## for both passes. Sampling excludes loading and the parked settle interval.
 enum State { IDLE, PREPARING, DRIVING, RESULTS }
+const LAP := preload("res://scripts/world/benchmark_lap_path.gd")
+var lap := LAP.new()
+var contacts := 0
 var state := State.IDLE
 var game: Node
 var passes: Array[Dictionary] = []
@@ -61,27 +64,36 @@ func run() -> void:
 			return
 		await get_tree().create_timer(0.75).timeout
 		if token != generation: return
+		lap.reset()
+		contacts = 0
 		times.clear()
 		draws.clear()
 		last_frame = -1
 		sample_timer = 0.0
 		run_time = 0.0
-		progress.text = title+" · Driving 0%"
+		progress.text = title+" · Corner 0/4 · 0%"
 		state = State.DRIVING
 		game.auto_benchmark_throttle = true
-		while game.craft.position.z < metro.FEED_ROUTE_S and run_time < 50.0:
+		while not lap.finished and run_time < 70.0 and lap.worst_cross_track < 13.0:
 			await get_tree().process_frame
 			if token != generation: return
 		game.auto_benchmark_throttle = false
 		game.craft.velocity = Vector3.ZERO
 		game.speed = 0.0
-		if run_time >= 50.0 or times.size()<120 or absf(game.craft.position.x-metro.DEPOT_X)>2.0:
-			abort("The automatic run did not finish. Try again.")
+		if not lap.finished or times.size()<120 or contacts>0:
+			abort("The automatic lap did not finish cleanly. Try again.")
 			return
 		if not _finish_pass(merged,metro):
 			abort("The block modes were not loaded as expected.")
 			return
-	_show_results("Trinity · Northbound · Baked · Near shadows · Adaptive")
+	_show_results("Trinity · Four-corner lap · Baked · Near shadows · Adaptive")
+
+func lap_start() -> Vector2: return LAP.START
+func lap_center() -> Vector2: return LAP.CENTER
+
+func drive_control(at: Vector3, heading: Vector3, speed: float) -> Vector2:
+	contacts += game.craft.get_slide_collision_count()
+	return lap.control(at,heading,speed)
 
 func _process(delta: float) -> void:
 	if state != State.DRIVING: return
@@ -93,9 +105,8 @@ func _process(delta: float) -> void:
 	sample_timer += delta
 	if sample_timer >= 0.25:
 		sample_timer = 0.0
-		var metro: Node = game.world.region.metro
-		var percent := clampi(roundi(100.0*(game.craft.position.z-metro.FEED_ROUTE_N)/(metro.FEED_ROUTE_S-metro.FEED_ROUTE_N)),0,100)
-		progress.text = ("1/2 · Original" if passes.is_empty() else "2/2 · Merged")+" · Driving %d%%" % percent
+		var percent := clampi(roundi(100.0*lap.progress/lap.length()),0,100)
+		progress.text = ("1/2 · Original" if passes.is_empty() else "2/2 · Merged")+" · Corner %d/4 · %d%%" % [lap.corners_done(),percent]
 		if moving: draws.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 
 func _finish_pass(merged: bool, metro: Node) -> bool:
@@ -113,7 +124,8 @@ func _finish_pass(merged: bool, metro: Node) -> bool:
 		"fps":1000.0*times.size()/maxf(0.001,total),"p95":times[ceili(times.size()*0.95)-1],
 		"p99":times[ceili(times.size()*0.99)-1],"worst":times[-1],"hitches":hitches,
 		"draw_calls":draws[floori(draws.size()/2.0)] if not draws.is_empty() else 0,
-		"merged":metro.mounted_block_pages})
+		"merged":metro.mounted_block_pages,"corners":lap.corners_done(),"contacts":contacts,
+		"max_tracking_error_m":lap.worst_cross_track,"lap_seconds":run_time})
 	return true
 
 func abort(reason: String) -> void:
@@ -240,7 +252,7 @@ func _show_results(message: String) -> void:
 	report_text=""
 	if passes.size()==2:
 		var rows: Array = [
-			["TRINITY ROUTE","Original","Merged"],
+			["TRINITY BLOCK LAP","Original","Merged"],
 			["Average FPS","%.1f"%passes[0].fps,"%.1f"%passes[1].fps],
 			["95th-percentile frame","%.1f ms"%passes[0].p95,"%.1f ms"%passes[1].p95],
 			["99th-percentile frame","%.1f ms"%passes[0].p99,"%.1f ms"%passes[1].p99],

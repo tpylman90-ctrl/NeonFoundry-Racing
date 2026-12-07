@@ -25,3 +25,21 @@ benchmark is a separate Free Drive mode; it does not write campaign saves.
 The headless check opens the real menu option, finishes both runs, validates
 the report and tests cancel/return. A headless run is not Android performance
 data.
+
+## v61 four-corner lap
+
+The menu option now runs an approximately 0.88 km loop instead of the
+v60 straight shot. It starts on Arts & Tower District, turns onto Cross-Metro
+Tollway, Civic Avenue and Museum Row, and returns to the same starting
+line. Both laps steer, slow for corners, and accelerate on straights using
+the normal craft physics. Changing camera or piloting the craft remains
+disabled during this comparison. Allow roughly 1½ minutes for both laps.
+
+The Metro window is prepared once per lap and held around the block. This
+isolates the effects of changing the view as the craft turns, rather than
+comparing two different tile-loading events. Roads, physics, camera,
+lighting and the actual block geometry remain identical between the laps.
+Normal Free Drive and the manual Depot/Route tests keep their existing
+streaming behavior. Do not compare the lap numbers directly to the v60
+straight route. The test requires four corners, return to the start and no
+collisions before it publishes results.

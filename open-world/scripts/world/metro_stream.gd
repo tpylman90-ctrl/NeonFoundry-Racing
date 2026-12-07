@@ -119,6 +119,10 @@ var depot_sliced := false
 var feed_enabled := false
 var merge_block_meshes := false
 var seed_lab_feed := false
+# Used only by the self-driving lap benchmark to compare rendering while
+# turning, without swapping tile sets or cold-building scenery in one mode.
+var lab_pin_active := false
+var lab_pin_center := Vector2.ZERO
 var mounted_block_pages := 0
 var feed_boundary := INF
 var feed_hits := 0
@@ -465,6 +469,9 @@ func _apply_detail_ranges(tile: Node3D) -> void:
 		if item.visibility_range_end_margin != limits.y: item.visibility_range_end_margin = limits.y
 
 func stream(at: Vector2, ahead: Vector2) -> void :
+	if lab_pin_active:
+		at = lab_pin_center
+		ahead = lab_pin_center
 	if not feed_requests.is_empty(): _drain_unwanted_feeds()
 	var k: = _key(at)
 	var future: = _key(ahead)
