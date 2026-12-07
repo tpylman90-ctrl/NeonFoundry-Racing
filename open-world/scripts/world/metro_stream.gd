@@ -3,6 +3,7 @@ extends Node3D
 
 const FORGE_SITES = preload("res://scripts/world/forge_sites.gd")
 const BIOME := preload("res://scripts/world/biome_plan.gd")
+const FOREST_FLOOR := preload("res://scripts/world/forest_floor.gd")
 const CROPS := preload("res://scripts/world/country_fields.gd")
 const BIOME_TILE := preload("res://scripts/world/biome_tiles.gd")
 const RALLY := preload("res://scripts/world/rally_terrain.gd")
@@ -668,6 +669,7 @@ func _build_part(host: Node3D, k: Vector2i, state: Dictionary, step: int, pacer:
 			LIB_NATURE.mount(host, habitat)
 			BIOME_TILE.populate(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,habitat)
 			BIOME_TILE.understory(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions)
+			await FOREST_FLOOR.mount(host,self,k,bounds,lanes+destination_lanes+home_approaches,exclusions,pacer)
 			await CROPS.mount(host,self,bounds,lanes+destination_lanes+home_approaches,exclusions,pacer)
 			RALLY.mount_detail(host,self,bounds,exclusions,lanes+destination_lanes+home_approaches)
 			RALLY.mount_spires(host,self,bounds)
@@ -848,6 +850,7 @@ func _terrain(host: Node3D, r: Rect2, GRID: int = 16) -> void :
 				var greenspace: = smoothstep(0.47, 0.7, 0.5 + 0.5 * sin(p.x * 0.024) * sin(p.y * 0.021))
 				grass = Color("#817f6d").lerp(Color("#64744e"), greenspace * 0.92)
 			grass = BIOME.ground_color(p,grass,clearance(p))
+			grass = FOREST_FLOOR.ground_tint(p,grass,clearance(p))
 			grass = SHORE.shade(p, h, grass)
 			grass = RALLY.shade(p,clearance(p),n[-1],grass)
 			grass = SUNBREAK.shade(p,clearance(p),grass)
