@@ -63,15 +63,16 @@ func run()->void:
 	play._toggle_look()
 	play._toggle_detail_ranges()
 	verify(not play.dusk_on and not play.world.region.metro.detail_ranges_enabled,"Hidden tuning cannot mutate Free Drive from hotkeys.")
-	verify(play.profile.craft=="axiom_codex_helix" and play.profile.path.is_empty() and not play.career,"Fresh in-memory Exotic loaner.")
-	verify(play.craft_visual.has_meta("hull") and play.craft_visual.get_meta("owned_craft")=="axiom_codex_helix","The actual Codex Helix loaded, not the Yardbird fallback.")
-	verify(play.flight.rank=="Exotic" and play.flight.ceiling>100 and play.lift_pad.visible,"Full Exotic flight and touch lift are available.")
+	verify(play.profile.craft=="b2_terrain" and play.profile.path.is_empty() and not play.career,"Fresh in-memory B2 loaner.")
+	verify(play.craft_visual.has_meta("hull") and play.craft_visual.get_meta("owned_craft")=="b2_terrain","The actual B2 loaded, not the Yardbird fallback.")
+	verify(play.flight.rank=="B" and is_equal_approx(play.flight.ceiling,24.0) and play.lift_pad.visible,"B-Class flight and touch lift are available.")
+	verify(play.cockpit.position.x<-.2 and play.cockpit.position.y>.65 and play.cockpit.position.y<1.0,"B2 view sits inside the left-hand cockpit.")
 	var at:Vector3=play.craft.position
 	verify(play.world.region.metro.clearance(Vector2(at.x,at.z))<0.,"Free Drive spawns on a paved street.")
 	play.throttle_finger=1
 	play.lift_finger=2
 	for i in 155: await physics_frame
-	verify(play.flight.airborne and play.craft.position.y>at.y+10. and play.craft.position.distance_to(at)>23.,"Craft accelerates and takes off in the real world.")
+	verify(play.flight.airborne and play.craft.position.y>at.y+6. and play.craft.position.distance_to(at)>23.,"Craft accelerates and takes off in the real world.")
 	verify(play.profile.earn(77) and play.profile.balance==77,"Sandbox can update credits locally without saving.")
 	verify(FileAccess.get_file_as_bytes(test_save)==before,"Exotic session never touches the real save.")
 	play.return_button.pressed.emit()
@@ -96,7 +97,7 @@ func run()->void:
 			tests.id_pressed.emit(9)
 			play=await await_scene(garage)
 			if play!=null:
-				verify(play.exotic_free_drive and not play.clean_free_drive,"Tuning uses the Exotic test route.")
+				verify(play.exotic_free_drive and not play.clean_free_drive and play.profile.craft=="axiom_codex_helix","Tuning retains the Exotic comparison route.")
 				for button:Button in [play.look_button,play.sidewalk_button,play.chase_mode_button,play.visibility_button,play.shadow_button,play.stream_button,play.depot_button,play.feed_route_button,play.block_button]:
 					verify(button.visible,"Open World Tuning lost a settings button.")
 	verify(FileAccess.get_file_as_bytes(test_save)==before,"Save unchanged after returning to main menu.")

@@ -3,6 +3,7 @@ extends Node3D
 const FORGE_SITES = preload("res://scripts/world/forge_sites.gd")
 const FLIGHT: = preload("res://scripts/world/hover_flight.gd")
 const FRONT_MENU: = "res://scenes/menu/LaunchMenu.tscn"
+const B2_FREE_DRIVE_CRAFT := "b2_terrain"
 const EXOTIC_TEST_CRAFT := "axiom_codex_helix"
 const LAB_START: = Vector2(1050, 2545)
 const SKY_DAY: = preload("res://assets/city/landscape/foundry_day.jpg")
@@ -172,8 +173,10 @@ func _ready() -> void :
 	var test_variant: = str(get_tree().get_meta("nfr_graphics_test", ""))
 	career = test_variant == "career"
 	flight_lab = test_variant == "flight_lab"
-	exotic_free_drive = test_variant in ["free_drive_exotic","free_drive_tuning","block_benchmark"]
-	clean_free_drive = test_variant == "free_drive_exotic"
+	# The historical flag gates the in-memory sandbox; tuning and benchmark
+	# runs retain their Exotic loaner so comparisons are still like-for-like.
+	exotic_free_drive = test_variant in ["free_drive_b2","free_drive_exotic","free_drive_tuning","block_benchmark"]
+	clean_free_drive = test_variant in ["free_drive_b2","free_drive_exotic"]
 	river_tour = test_variant == "river_tour"
 	trinity_materials=test_variant=="trinity_materials"
 	west_hollow_fronts=test_variant=="west_hollow_fronts"
@@ -189,8 +192,9 @@ func _ready() -> void :
 	var test_path: = OS.get_environment("FOUNDRY_SAVE_PATH")
 	if exotic_free_drive:
 		profile = PROFILE.new("")
-		profile.craft = EXOTIC_TEST_CRAFT
-		profile.owns[EXOTIC_TEST_CRAFT] = true
+		var loaner := B2_FREE_DRIVE_CRAFT if test_variant == "free_drive_b2" else EXOTIC_TEST_CRAFT
+		profile.craft = loaner
+		profile.owns[loaner] = true
 	elif career:
 		profile = PROFILE.new("user://foundry_hollow_creek.cfg" if test_path.is_empty() else test_path)
 		profile.career_enabled = true
@@ -1651,7 +1655,8 @@ func _physics_process(delta: float) -> void :
 	_set_flight_ui()
 	action.visible = _can_park()
 	if exotic_free_drive and not action.visible and not flight_locked:
-		message.text = "Free Drive · Axiom Codex Helix · Exotic loaner"
+		var listing: Dictionary = CATALOG.ITEMS[profile.craft]
+		message.text = "Free Drive · %s · Class %s" % [listing.name,listing.get("vehicle_class","E")]
 	elif flight_lab:
 		message.text = "Flight Lab · Axiom X4 loaner" if flight.airborne else ("Hold Lift to take off · release to hold altitude" if walk_controls.touch_mode else "Hold Q to take off · release to hold altitude")
 	elif river_tour:

@@ -1,0 +1,8 @@
+B2 Terrain / Abyssal Teal
+Original Neon Foundry Racing asset developed for Tim Pylman from his B2 concept
+sheet. Authored 3D model and texture maps; no third-party model or material packs.
+This is the exact delivered B2-Abyssal-Teal.glb, including its two UV sets, 37
+embedded textures, 12,576 triangles, and landing gear in the deployed pose.
+Game fit and cockpit mount are set by catalog.gd and library_craft.gd.
+
+SHA-256: b1fe58693cca3088de12e3bf2162c98dfc1fe654b8f9498ecf8061532830dae4

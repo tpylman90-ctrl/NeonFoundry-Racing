@@ -28,7 +28,10 @@ static func make(id: String, showroom: bool) -> Node3D:
     var dims := bounds.size*fit
     wrapper.set_meta("hull",dims+Vector3(.025,.015,.035))
     wrapper.set_meta("hull_center",Vector3(0,base+dims.y*.5,0))
-    wrapper.set_meta("camera",Vector3(0,base+dims.y+.18,-dims.z*.29))
+    # An authored eye is in the source GLB's Y-up, nose-+Z coordinates.
+    # Move it with the fit transform so it stays behind the windshield.
+    var hood_eye := Vector3(0,base+dims.y+.18,-dims.z*.29)
+    wrapper.set_meta("camera",model.transform * entry.driver_eye if not showroom and entry.has("driver_eye") else hood_eye)
     return wrapper
 
 static func _mesh_bounds(root: Node3D) -> AABB:

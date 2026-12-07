@@ -68,7 +68,7 @@ func _ready() -> void :
 	bench.add_child(graphics_button)
 	bench.add_child(block_benchmark_button)
 	block_benchmark_button.pressed.connect(func(): _enter_graphics_test("block_benchmark"))
-	free_drive_button.pressed.connect(func(): _enter_graphics_test("free_drive_exotic"))
+	free_drive_button.pressed.connect(func(): _enter_graphics_test("free_drive_b2"))
 
 	var tests := _picker("GraphicsTestsPicker")
 	_fill_picker(tests, ["Daylight","Night","v33 Baseline","Flight Lab","Country Tour","River Tour","Scenic Drives…","Homes Preview…","Asset credits","Open World Tuning"])
