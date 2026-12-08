@@ -4,6 +4,24 @@ extends CharacterBody3D
 @onready var touch_controls: Node2D = $"../TouchControls"
 
 var low_view := false
+# Set only while walking near scenic or off-trail stops. Some streamed
+# landscape tiles have a visual surface without a full physics mesh.
+var outdoor_floor := Callable()
+var on_procedural_floor := false
+@onready var capsule: CollisionShape3D = $Capsule
+
+func standing_offset() -> float:
+    var shape := capsule.shape as CapsuleShape3D
+    return shape.height * .5 - capsule.position.y + safe_margin * 2.0
+
+func has_walking_support() -> bool:
+    return is_on_floor() or on_procedural_floor
+
+func set_standing_view() -> void:
+    low_view = false
+    on_procedural_floor = false
+    camera.position.y = .68
+    camera.rotation.x = 0.0
 
 func toggle_low_view() -> void:
     low_view = not low_view
@@ -39,3 +57,25 @@ func _physics_process(delta: float) -> void:
     velocity.z = direction.z * (1.85 if low_view else 3.15)
     velocity.y -= 14.0 * delta
     move_and_slide()
+    on_procedural_floor = false
+    # A real floor (steps, buildings, bridges) always wins. Otherwise resolve
+    # the analytic ground before this tick is presented. No fall/reset loop.
+    if outdoor_floor.is_valid() and not is_on_floor() and velocity.y <= 0.0:
+        var ground: float = outdoor_floor.call(global_position)
+        if not is_finite(ground):
+            return
+        var standing_y := ground + standing_offset()
+        if global_position.y <= standing_y + .08:
+            # Procedural and mesh floors can differ by a few centimeters.
+            # Let move_and_slide acquire a nearby physical floor before applying
+            # virtual support. This keeps native step/slope behavior at pullouts.
+            var snap := floor_snap_length
+            floor_snap_length = .20
+            apply_floor_snap()
+            floor_snap_length = snap
+            if is_on_floor():
+                return
+        if global_position.y < standing_y:
+            global_position.y = standing_y
+            velocity.y = 0.0
+            on_procedural_floor = true

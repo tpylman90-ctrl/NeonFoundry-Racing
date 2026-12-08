@@ -1074,14 +1074,31 @@ func _park_at_market(id: String) -> void :
 	notice = "Parked. Walk through the lit doorway."
 	notice_time = 4.0
 
+func _standing_point(at: Vector3, ground: float) -> Vector3:
+	var excludes: Array[RID] = [craft.get_rid(), player.get_rid()]
+	var query := PhysicsRayQueryParameters3D.create(
+		Vector3(at.x, ground + .42, at.z), Vector3(at.x, ground - .36, at.z),
+		player.collision_mask, excludes)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty() and hit.normal.y >= cos(player.floor_max_angle):
+		ground = hit.position.y
+	return Vector3(at.x, ground + player.standing_offset(), at.z)
+
 func _put_player_on_foot(at: Vector3, yaw: float) -> void :
+	var leaving_craft := driving
+	var outside_walk := offtrail_walk or not scenic_park.is_empty()
+	player.outdoor_floor = Callable(world, "elevation") if outside_walk else Callable()
+	# Off-trail already found and checked a standing point on one side.
+	if leaving_craft and not offtrail_walk:
+		at = _standing_point(at, at.y - .91)
 	driving = false
 	player.position = at
 	last_door_sample = at
 	player.rotation.y = yaw
 	player.velocity = Vector3.ZERO
-	var eye: = player.get_node("Camera3D") as Camera3D
-	eye.rotation.x = 0.0
+	player.set_standing_view()
+	player.reset_physics_interpolation()
+	var eye := player.get_node("Camera3D") as Camera3D
 	eye.make_current()
 	player.get_node("Capsule").set_deferred("disabled", false)
 	player.set_physics_process(true)
@@ -1330,8 +1347,17 @@ func _offtrail_exit() -> Vector3:
 		var to := Vector3(p.x,g+.94,p.z)
 		var query := PhysicsRayQueryParameters3D.create(from,to,1,excludes)
 		query.hit_from_inside = true
-		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty(): continue
-		return Vector3(p.x,g+.91,p.z)
+		var space := get_world_3d().direct_space_state
+		if not space.intersect_ray(query).is_empty(): continue
+		var standing := _standing_point(p, g)
+		var capsule := player.get_node("Capsule") as CollisionShape3D
+		var clearance := PhysicsShapeQueryParameters3D.new()
+		clearance.shape = capsule.shape
+		clearance.transform = Transform3D(Basis.IDENTITY, standing + capsule.position)
+		clearance.collision_mask = player.collision_mask
+		clearance.exclude = excludes
+		if not space.intersect_shape(clearance, 1).is_empty(): continue
+		return standing
 	return Vector3.INF
 
 func _scenic_parking() -> String:
@@ -1391,6 +1417,7 @@ func _interact() -> void :
 		if not offtrail_walk: _reset_flight()
 		offtrail_walk = false
 		driving = true
+		player.outdoor_floor = Callable()
 		player.set_physics_process(false)
 		player.set_process_unhandled_input(false)
 		player.get_node("Capsule").set_deferred("disabled", true)
@@ -1403,25 +1430,13 @@ func _interact() -> void :
 			cockpit.make_current()
 		_set_drive_ui(true)
 	elif driving and _can_park():
-		driving = false
 		_reset_flight()
-		speed = 0
+		speed = 0.0
 		craft.velocity = Vector3.ZERO
 		craft.position = PARK
 		craft.position.y += _cradle_clearance(PARK)
 		craft.rotation.y = PI
-		player.position = EXIT
-		player.rotation.y = - 0.45
-		player.velocity = Vector3.ZERO
-		player.get_node("Capsule").set_deferred("disabled", false)
-		player.get_node("Camera3D").make_current()
-		player.set_physics_process(true)
-		player.set_process_unhandled_input(true)
-		walk_controls._reset_center()
-		walk_controls.set_process_input(true)
-		walk_controls.visible = walk_controls.touch_mode
-		$Controls.visible = not walk_controls.touch_mode
-		_set_drive_ui(false)
+		_put_player_on_foot(EXIT, -.45)
 
 func _switch_camera() -> void :
 	if cockpit.current:
@@ -1603,13 +1618,6 @@ func _physics_process(delta: float) -> void :
 		message.text = "" if near_craft else ("Walk to the front door or go back to your craft" if not home_parked.is_empty() else ("Walk through the lit doorway to enter" if not parked_shop.is_empty() else "Approach the craft to board"))
 		if not scenic_park.is_empty():
 			message.text = scenic_park + (" · Parked" if near_craft else " · Return to your craft to board")
-			# Elsewhere in the Metro, hover uses an analytical surface rather
-			# than full terrain colliders. Never let a walker fall through it.
-		if offtrail_walk or not scenic_park.is_empty():
-			var floor_y: float = world.elevation(player.position)
-			if player.position.y<floor_y-.35:
-				player.position.y=floor_y+.82
-				player.velocity.y=0.0
 		if career and profile.salvage < 8:
 			message.text = ""
 		world.update_streaming(player.position, Vector3.ZERO)

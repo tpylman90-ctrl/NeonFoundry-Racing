@@ -63,7 +63,7 @@ func run()->void:
 	await physics_frame
 	check(not game.driving and game.scenic_park==JOB.PICKUP and game.service.carrying,"Park & Exit did not retain cargo")
 	for i in 30: await physics_frame
-	check(game.player.is_on_floor(),"Walking spawn is not supported by terrain")
+	check(game.player.has_walking_support(),"Walking spawn is not supported by terrain")
 	check(game.player.position.distance_to(game.craft.position)<2.65,"Cannot reach cockpit from exit position")
 	tap(game,game.action)
 	check(game.driving and game.scenic_park.is_empty(),"Cannot reboard at the scenic turnout")
@@ -96,7 +96,7 @@ func run()->void:
 		check(game._market_target().is_empty(),"Exotic preview exposed service job controls")
 		tap(game,game.action)
 		for i in 33: await physics_frame
-		check(not game.driving and game.player.is_on_floor(),title+" has no walkable pullout")
+		check(not game.driving and game.player.has_walking_support(),title+" has no walkable pullout")
 		tap(game,game.action)
 		check(game.driving,title+" could not reboard Exotic craft")
 	print("SERVICE_JOBS: ","PASS" if failures==0 else "FAIL")

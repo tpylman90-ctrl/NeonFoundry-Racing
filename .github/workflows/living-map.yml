@@ -1,7 +1,7 @@
 name: Living map checks
 on:
   push:
-    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin, world/indexed-map, world/sunbreak-dunes, world/farm-country, world/forest-floor, world/b2-terrain, world/offtrail-landing]
+    branches: [world/living-map-westwood-mill-creek, world/elm-waterfront, world/forge-works, world/roadside-districts, world/townships, world/greenways, world/rally-terrain, world/copper-basin, world/indexed-map, world/sunbreak-dunes, world/farm-country, world/forest-floor, world/b2-terrain, world/offtrail-landing, world/steady-dismount]
   workflow_dispatch:
 permissions:
   contents: read

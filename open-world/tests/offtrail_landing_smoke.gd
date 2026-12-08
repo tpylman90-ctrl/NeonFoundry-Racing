@@ -63,6 +63,20 @@ func run() -> void:
 			game._interact()
 			await cycle(3)
 			check(not game.driving and game.craft.position.distance_to(stop)<.03,"Exit teleported the landed craft")
+			# Simulate a rendered terrain tile with no physics floor. The production
+			# walker must remain supported without falling and getting teleported back.
+			var mask: int = game.player.collision_mask
+			game.player.collision_mask = 0
+			var low := INF
+			var high := -INF
+			for tick in 145:
+				await physics_frame
+				var eye_y: float = game.player.get_node("Camera3D").global_position.y
+				low = minf(low, eye_y)
+				high = maxf(high, eye_y)
+			print("Uncollided terrain camera span ", id, ": ", high-low)
+			check(high-low < .09 and game.player.has_walking_support(),"On-foot view bounced or lacked support after dismount: "+id)
+			game.player.collision_mask = mask
 			game._interact()
 			await cycle(3)
 			check(game.driving and game.gear.state == GEAR.LANDED,"Boarding lost the landed state")
