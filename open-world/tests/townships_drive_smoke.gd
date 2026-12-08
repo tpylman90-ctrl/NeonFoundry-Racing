@@ -23,7 +23,7 @@ func run()->void:
 		await physics_frame
 		game._interact()
 		for i in 38: await physics_frame
-		if game.driving or not game.player.is_on_floor():
+		if game.driving or not game.player.has_walking_support():
 			push_error("No walkable dismount at "+lane.name)
 			failed=true
 		else:
@@ -31,7 +31,7 @@ func run()->void:
 			game.walk_controls.movement=Vector2(1.,0.)
 			for i in 30: await physics_frame
 			game.walk_controls.movement=Vector2.ZERO
-			if game.player.position.distance_squared_to(feet)<.12 or not game.player.is_on_floor():
+			if game.player.position.distance_squared_to(feet)<.12 or not game.player.has_walking_support():
 				push_error("Dismount can't walk around "+lane.name)
 				failed=true
 			game.player.position=feet

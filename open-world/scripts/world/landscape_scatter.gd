@@ -60,7 +60,7 @@ func plan(region: Node3D,lots: Array) -> void:
                 var p := center+Vector2(rng.randf_range(-55.,55.),rng.randf_range(-55.,55.))
                 if not P.outside(p) or p.x<P.WEST+10. or p.y<158. or p.y>P.NORTH+20. or p.x>545.:
                     continue
-                var edge: float=region.road_clearance(p)
+                var edge: float=region._major_clearance(p)
                 if not _safe(p,edge,lots) or region.rural_clearance(p)<4.3:
                     rejected+=1
                     continue

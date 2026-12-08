@@ -21,7 +21,7 @@ static func surface() -> StandardMaterial3D:
     return paving
 
 static func clear(metro:Node3D,p:Vector2,gap:float)->bool:
-    if not P.in_metro(p) or P.extension(p)<32. or P.water(p) or metro.clearance(p)<gap:
+    if not P.in_metro(p) or P.extension(p)<32. or P.water(p) or metro.land_source._major_clearance(p)<gap:
         return false
     if p.distance_to(Vector2(925,3045))<18.:
         return false

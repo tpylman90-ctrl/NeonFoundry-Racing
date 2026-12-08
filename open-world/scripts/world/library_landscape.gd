@@ -89,7 +89,7 @@ static func plan(metro:Node3D,k:Vector2i,bounds:Rect2,lanes:Array,trees:Dictiona
         if selected[1] in ["cattail-stand","soft-rush"] and not near_shore and choice==1: continue
         if bank and choice==2 and not near_shore: continue
         if counts[choice]>=(5 if choice==0 else 8): continue
-        var range_:float=metro.clearance(p)
+        var range_:float=metro.land_source._major_clearance(p)
         if range_< (10. if choice==0 else 5.9) or A.nearest(p,lanes)<(7.5 if choice==0 else 5.3): continue
         if not in_park and not near_shore and sin(p.x*.039+p.y*.032)+cos(p.y*.076-p.x*.016)<-.38: continue
         var safe:=true

@@ -6,6 +6,7 @@ const WEST: = -5720.0
 const EAST: = 2800.0
 const NORTH: = 5300.0
 const TILE: = 256.0
+const JUNIPER_RIVER_OVERLOOK := Vector2(-690,3268)
 const BASE_W: = -1872.0
 const BASE_N: = 1700.0
 const BASE_E: = 565.0
@@ -101,6 +102,7 @@ const PINS: = {
 	"MS": [Vector2(124,4044),Color("#d9c096"),"MILL CREEK SQUARE"],
 	"MC": [Vector2(307,4042),Color("#9ed5ac"),"MILL CREEK SCHOOL"],
 	"JT": [Vector2(-1045,3230),Color("#9ac28a"),"JUNIPER TRAILHEAD"],
+	"JR": [JUNIPER_RIVER_OVERLOOK,Color("#8cc4b3"),"JUNIPER RIVER OVERLOOK"],
 	"PW": [Vector2(-4012,4019),Color("#c9b381"),"PRAIRIE RIDGE WALK"],
 	"DW": [Vector2(2490,4764),Color("#a3c7bb"),"SUNBREAK DUNE WALK"],
 	"IC": [Vector2(-3750,4380),Color("#c6b9a4"),"IRONCAP ESCARPMENT"],

@@ -67,6 +67,8 @@ static func index(lanes: Array, starts: Dictionary, landmarks: Array) -> Array[D
 							break
 					break
 			hint="Metro district"
+		if code=="JT": hint="Meadow Run parking · Footpath through the hay field to the river"
+		if code=="JR": hint="On foot from Juniper Trailhead (JT) · No road to the deck"
 		if code in ["FG","PG"]: title=title.replace("Forge","FORGE")
 		entries.append(_row("metro:"+code,code,title,group,p,METRO.PINS[code][1],hint))
 	for lane: Dictionary in lanes:

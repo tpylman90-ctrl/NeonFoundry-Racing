@@ -4,6 +4,7 @@ const B := preload("res://scripts/world/city_batch.gd")
 const SUNBREAK := preload("res://scripts/world/sunbreak_dunes.gd")
 const TREE := preload("res://scripts/world/landscape_assets.gd")
 const METRO := preload("res://scripts/world/metro_plan.gd")
+const JUNIPER := "Juniper Trailhead"
 const COPPER := "Copper Basin Wind Station"
 const WIND := preload("res://scripts/world/copper_wind_station.gd")
 const SITE := {
@@ -24,7 +25,7 @@ static func bounds(at:Vector2)->Rect2:
 
 static func exclusions(profile:Dictionary,area:Rect2)->Array:
 	var rows:Array=[]
-	if not bounds(profile.site).intersects(area): return rows
+	if not (profile.reserve as Rect2).intersects(area): return rows
 	var trail:PackedVector2Array=profile.path
 	for i in range(0,trail.size(),5):
 		var rect:=Rect2(trail[i]-Vector2.ONE*5.3,Vector2.ONE*10.6)
@@ -77,19 +78,44 @@ static func plan(metro:Node3D,lane:Dictionary)->Dictionary:
 			path=test
 			break
 	if path.is_empty(): return {}
+	var gravel_from := -1
+	var gravel_to := -1
+	var river: bool = lane.name == JUNIPER
+	if river:
+		# Start on the existing grove path and cut diagonally through the
+		# harvested hay parcel before turning down the dry west bank.
+		gravel_from = path.size() - 1
+		var extension := _curve(PackedVector2Array([path[-1],
+			Vector2(-928,3238),Vector2(-891,3250),Vector2(-854,3251),
+			Vector2(-817,3249),Vector2(-782,3260),Vector2(-751,3274),
+			Vector2(-727,3276),Vector2(-710,3271),Vector2(-700,3268),
+			METRO.JUNIPER_RIVER_OVERLOOK]),1.65)
+		for i in range(1,extension.size()):
+			var q := extension[i]
+			if METRO.water(q) or metro.clearance(q)<6.5: return {}
+			path.append(q)
+			if q.x < -733.: gravel_to = path.size() - 1
+	var reserve := Rect2(path[0],Vector2.ZERO)
 	var levels:=PackedFloat32Array()
 	var halfs:=PackedFloat32Array()
 	var frames:Array[Vector2]=[]
 	for i in path.size():
 		var p:=path[i]
+		reserve = reserve.expand(p)
 		var fw:=path[maxi(0,i-1)].direction_to(path[mini(path.size()-1,i+1)])
 		var right:=Vector2(fw.y,-fw.x)
 		frames.append(right)
-		var wide:=HALF+smoothstep(path.size()-7,path.size()-2,i)*1.40
+		var wide:=HALF+smoothstep(path.size()-7,path.size()-2,i)*(2.1 if river else 1.40)
+		if river and i>gravel_from and i<gravel_to:
+			wide += .17*smoothstep(0.,5.,mini(i-gravel_from,gravel_to-i))
 		halfs.append(wide)
 		var h:=visual(metro,p)
 		for x in [-1.,1.]: h=maxf(h,visual(metro,p+right*wide*x))
-		levels.append(h + lerpf(.13,.23,smoothstep(0.,6.,i)))
+		var y := h + lerpf(.13,.23,smoothstep(0.,6.,i))
+		if river:
+			var deck_blend := 1.0-smoothstep(0.,24.,p.distance_to(path[-1]))
+			y = maxf(y,lerpf(h+.23,1.78,deck_blend))
+		levels.append(y)
 	# A continuous deck never cuts through terrain. Flatten short spikes by
 	# lifting the adjoining segment instead of making a stair in the middle.
 	for i in range(1,path.size()):
@@ -100,7 +126,7 @@ static func plan(metro:Node3D,lane:Dictionary)->Dictionary:
 	for i in path.size():
 		var q:=path[i]
 		floor_points.append(Vector3(q.x,levels[i],q.y))
-	return {"path":path,"levels":levels,"halfs":halfs,"frames":frames,"bay":parking[-1],"floor":floor_points,"site":at,"outward":outward,"side":side}
+	return {"path":path,"levels":levels,"halfs":halfs,"frames":frames,"bay":parking[-1],"floor":floor_points,"site":at,"outward":outward,"side":side,"reserve":reserve.grow(14.),"gravel_from":gravel_from,"gravel_to":gravel_to}
 
 static func stick(items:Array,a:Vector3,b:Vector3,wide:float,h:float,shade:Color)->void:
 	var f:=a.direction_to(b)
@@ -108,7 +134,7 @@ static func stick(items:Array,a:Vector3,b:Vector3,wide:float,h:float,shade:Color
 	if side.length_squared()<.50: side=Vector3.RIGHT
 	B.add(items,a.lerp(b,.5),Vector3(wide,h,a.distance_to(b)),shade,Basis(side,f.cross(side),f))
 
-static func _deck(host:Node3D, data:Dictionary, coast:bool, far:bool)->void:
+static func _deck(host:Node3D, data:Dictionary, coast:bool, far:bool, start:=0, stop:=-1, gravel:=false, label:="Greenway walking deck")->void:
 	var surface:PackedVector3Array=data.floor
 	var halfs:PackedFloat32Array=data.halfs
 	var sides:Array=data.frames
@@ -118,19 +144,19 @@ static func _deck(host:Node3D, data:Dictionary, coast:bool, far:bool)->void:
 	var colors:=PackedColorArray()
 	var idx:=PackedInt32Array()
 	var distance:=0.
-	for i in surface.size():
-		if i>0: distance+=surface[i].distance_to(surface[i-1])
+	for i in range(start,surface.size() if stop<0 else stop+1):
+		if i>start: distance+=surface[i].distance_to(surface[i-1])
 		var side:Vector2=sides[i]
 		var direction:=Vector3(side.x,0,side.y)
 		for sign_:float in [-1.,1.]:
 			var p:=surface[i]+direction*halfs[i]*sign_
 			v.append(p)
 			var tint:=WOOD.lerp(Color("#c3a47b"),.45+.31*sin(distance*.81)) if coast else WOOD.lerp(Color("#8b7657"),.45+.31*sin(distance*.81))
-			colors.append(tint)
+			colors.append(Color("#a7997f").lerp(Color("#c3b499"),.5+.13*sin(distance*.43)) if gravel else tint)
 			uv.append(Vector2(sign_*.5+.5,distance*.74))
 			normals.append(Vector3.UP)
-		if i>0:
-			var a:=(i-1)*2
+		if i>start:
+			var a:=(i-start-1)*2
 			idx.append_array([a,a+1,a+2,a+1,a+3,a+2])
 	var first:=idx[0]
 	if (v[idx[1]]-v[first]).cross(v[idx[2]]-v[first]).y>0.0:
@@ -149,12 +175,12 @@ static func _deck(host:Node3D, data:Dictionary, coast:bool, far:bool)->void:
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	var material:=StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo=true
-	material.albedo_texture=preload("res://assets/garage/Foundry_FrontWorkshop_Oil_marked_hardwood.jpg")
+	material.albedo_texture=preload("res://assets/city/materials/gravel.png") if gravel else preload("res://assets/garage/Foundry_FrontWorkshop_Oil_marked_hardwood.jpg")
 	material.roughness=.91
 	material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	m.surface_set_material(0,material)
 	var node:=MeshInstance3D.new()
-	node.name="Greenway walking deck"
+	node.name=label
 	node.mesh=m
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	host.add_child(node)
@@ -184,6 +210,9 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 	var coastal:bool=lane.name=="Sunbreak Dune Walk"
 	var prairie:bool=lane.name=="Prairie Ridge Walk"
 	var copper:bool=lane.name==COPPER
+	var river:bool=lane.name==JUNIPER
+	var g0:int=data.gravel_from
+	var g1:int=data.gravel_to
 	var board:Array=[]
 	var structure:Array=[]
 	var ground:Array=[]
@@ -200,12 +229,15 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 		var sd0:Vector2=frames[i-2]
 		var frame:=Vector3(sd.x,0,sd.y)
 		var frame0:=Vector3(sd0.x,0,sd0.y)
+		var field_section := river and i>g0 and i<g1
+		if field_section: continue
 		if not far and i%2==0:
 			stick(board,q-frame*(widths[i]-.02)+Vector3.UP*.028,q+frame*(widths[i]-.02)+Vector3.UP*.028,.047,.045,WOOD.lightened(.27))
 		for sign_:float in [-1.,1.]:
 			var limit:=q+frame*widths[i]*sign_
 			var last:=p+frame0*widths[i-2]*sign_
 			var rail:bool=i>7 and (coastal or prairie or copper or i>floori(a.size()*.46))
+			if river: rail = i > g1+2 or (i>15 and i < g0)
 			if rail:
 				var foot:=visual(metro,Vector2(limit.x,limit.z))-.11
 				var top:=limit.y+.79
@@ -220,6 +252,8 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 						B.solid(support_body,across.lerp(to,.5),Vector3(.088,1.02,across.distance_to(to)),Basis(right,f.cross(right),f))
 				stick(board,last+Vector3.UP*.73,limit+Vector3.UP*.73,.108,.124,RAIL)
 	for i in range(5,5 if coastal else path.size()-2,2):
+		# Keep the field open and preserve the river sightline from the rail.
+		if river and i>g0: continue
 		var center:=path[i]
 		for s:float in [-1.,1.]:
 			var r:Vector2=frames[i]
@@ -252,7 +286,20 @@ static func scenery(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,far
 	B.add(structure,sign_pos+Vector3.UP*2.47,Vector3(4.33,.16,.33),LIGHT,basis)
 	if not far:
 		_label(host,sign_pos+Vector3.UP*2.03+basis.z*.12,out,lane.name.to_upper(),.009)
-		_label(host,sign_pos+Vector3.UP*1.69+basis.z*.12,out,"COUNTY ENVIRONMENTAL MONITORING" if copper else "FOOTPATH  /  KEEP TO THE DECK",.0052)
+		_label(host,sign_pos+Vector3.UP*1.69+basis.z*.12,out,"HAY FIELD  /  RIVER OVERLOOK" if river else ("COUNTY ENVIRONMENTAL MONITORING" if copper else "FOOTPATH  /  KEEP TO THE DECK"),.0052)
+	if river:
+		for j:int in [g0+7,g1-8]:
+			var frame:Vector2=frames[j]
+			var marker:=a[j]+Vector3(frame.x,0,frame.y)*2.55
+			var facing:=path[j].direction_to(path[j-1])
+			var sign_frame:=Basis(Vector3.UP,atan2(facing.x,facing.y))
+			B.add(structure,marker+Vector3.UP*.70,Vector3(.14,1.52,.15),RAIL,sign_frame)
+			B.add(structure,marker+Vector3.UP*1.32,Vector3(1.65,.38,.14),tint,sign_frame)
+			if not far: _label(host,marker+Vector3.UP*1.33+sign_frame.z*.083,facing,"RIVER OVERLOOK",.0041)
+		if support_body:
+			var end_basis:=Basis(Vector3.UP,atan2(path[-2].direction_to(path[-1]).x,path[-2].direction_to(path[-1]).y))
+			B.solid(support_body,a[-1]+Vector3.UP*.5,Vector3(widths[-1]*2.0,1.03,.14),end_basis)
+		host.set_meta("juniper_river_overlook",a[-1])
 	if copper: WIND.mount(host,metro,data,structure,board,far)
 	else: _overlook(host,metro,data,lane,structure,board,far)
 	B.build(host,structure,"Greenway shelter and information boards",false,"masonry")
@@ -302,9 +349,19 @@ static func _overlook(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,s
 			var angle:=TAU*i/9.
 			var blade:=basis*Basis(Vector3.BACK,angle)
 			B.add(shell,hub+blade.y*1.02,Vector3(.26,1.29,.14),Color("#aaa798"),blade)
-	B.add(shell,edge+Vector3.UP*.68,Vector3(4.6,.13,.164),RAIL,basis)
+	B.add(shell,edge+Vector3.UP*.68,Vector3(float(data.halfs[-1])*2.,.13,.164),RAIL,basis)
+	if lane.name==JUNIPER:
+		B.add(shell,edge+Vector3.UP*.30,Vector3(float(data.halfs[-1])*2.,.10,.11),RAIL,basis)
+		for offset:float in [-3.08,-1.55,0.,1.55,3.08]:
+			B.add(shell,edge+basis*Vector3(offset,.37,0),Vector3(.14,.75,.14),RAIL,basis)
+		if not far:
+			var viewer:=edge+basis*Vector3(-1.75,0,-.70)
+			B.add(close,viewer+Vector3.UP*.58,Vector3(.13,1.16,.13),TRIM,basis)
+			B.add(close,viewer+Vector3.UP*1.20,Vector3(.35,.19,.29),Color("#75878b"),basis)
+			for x:float in [-.105,.105]:
+				B.add(close,viewer+basis*Vector3(x,1.22,.158),Vector3(.10,.093,.063),Color("#33544e"),basis)
 	if not far:
-		var caption:="SUNBREAK  /  DUNE OVERLOOK" if coastal else ("PRAIRIE RIDGE  /  WIND SHELTER" if prairie else "JUNIPER  /  GROVE SHELTER")
+		var caption:="JUNIPER  /  TRINITY RIVER" if lane.name==JUNIPER else ("SUNBREAK  /  DUNE OVERLOOK" if coastal else "PRAIRIE RIDGE  /  WIND SHELTER")
 		B.add(close,at+basis*Vector3(0,2.55,-1.48),Vector3(2.5,.38,.125),cover.darkened(.32),basis)
 		_label(host,at+basis*Vector3(0,2.55,-1.57),-f,caption,.0068)
 		var p:=edge+basis.x*1.38
@@ -322,6 +379,11 @@ static func _overlook(host:Node3D,metro:Node3D,data:Dictionary,lane:Dictionary,s
 static func mount(host:Node3D,metro:Node3D,lane:Dictionary,far:=false)->void:
 	var data:Dictionary=lane.get("greenway_profile",{})
 	if data.is_empty(): return
-	_deck(host,data,lane.name=="Sunbreak Dune Walk",far)
+	if lane.name==JUNIPER:
+		_deck(host,data,false,far,0,data.gravel_from)
+		_deck(host,data,false,far,data.gravel_from,data.gravel_to,true,"Juniper hay-field footpath")
+		_deck(host,data,false,far,data.gravel_to,-1,false,"Juniper river boardwalk")
+	else:
+		_deck(host,data,lane.name=="Sunbreak Dune Walk",far)
 	scenery(host,metro,data,lane,far)
 	host.set_meta("greenway_name",lane.name)
