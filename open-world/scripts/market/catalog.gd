@@ -12,6 +12,49 @@ const DELIVERY := [Vector2(0,172),Vector2(0,239),Vector2(0,332),Vector2(0,409)]
 const DELIVERY_NAMES := ["Foundry junction","Exchange approach","Transit platform","Exchange depot"]
 const REWARD := 650
 const DELIVERY_SECONDS := 105.0
+# Presentation order only. STOCK.craft stays stable for saves and the showroom.
+const MAKERS := [
+    "Starter Craft","Assetwright","Axiom Flight Lab","Dunbar Utility","FORGE",
+    "Halloway Motor Works","Kestrel Dynamics","Marrow Competition","Vantage Aeromotive",
+]
+const MAKER_BADGES := {
+    "Starter Craft":"Starter","Assetwright":"Assetwright","Axiom Flight Lab":"Axiom",
+    "Dunbar Utility":"Dunbar","FORGE":"FORGE","Halloway Motor Works":"Halloway",
+    "Kestrel Dynamics":"Kestrel","Marrow Competition":"Marrow","Vantage Aeromotive":"Vantage",
+}
+const MAKER_TAGLINES := {
+    "Starter Craft":"The open-cockpit original",
+    "Assetwright":"Rally and all-terrain development",
+    "Axiom Flight Lab":"Experimental flight and exotic platforms",
+    "Dunbar Utility":"Work rigs and off-trail utility",
+    "FORGE":"Works prototypes and factory competition",
+    "Halloway Motor Works":"Industrial frames and club machines",
+    "Kestrel Dynamics":"Flight-led handling and sprint craft",
+    "Marrow Competition":"Wide-stance competition chassis",
+    "Vantage Aeromotive":"Twin-intake club craft and aero flagships",
+}
+const TIERS := ["E","D","C","B","A","Exotic"]
+
+static func maker_of(id: String) -> String:
+    return ITEMS[id].get("maker","Starter Craft")
+
+static func by_maker(ids: Array) -> Dictionary:
+    var groups: Dictionary = {}
+    for id: String in ids:
+        var maker := maker_of(id)
+        if not groups.has(maker): groups[maker]=[]
+        groups[maker].append(id)
+    for maker: String in groups:
+        groups[maker].sort_custom(func(a: String,b: String) -> bool:
+            var x: Dictionary = ITEMS[a]
+            var y: Dictionary = ITEMS[b]
+            var tx := TIERS.find(x.vehicle_class)
+            var ty := TIERS.find(y.vehicle_class)
+            if tx!=ty: return tx<ty
+            if x.price!=y.price: return x.price<y.price
+            return x.name.naturalnocasecmp_to(y.name)<0)
+    return groups
+
 const ITEMS := {
     "yardbird":{"kind":"craft","name":"Yardbird 01","vehicle_class":"E","description":"Your original open-cockpit starter.","price":0},
     "kite":{"kind":"craft","name":"Kite S2","description":"Low swept body, twin exhausts and a contrasting ivory deck stripe.","price":420,"vehicle_class":"E","maker":"Kestrel Dynamics","role":"Handling"},
@@ -62,10 +105,10 @@ const ITEMS := {
     "parallax":{"kind":"craft","name":"Parallax","vehicle_class":"A","maker":"Vantage Aeromotive","role":"Hybrid","description":"Sculpted deep intake shoulders and a full rear haunch.","price":2800,"factory_livery":true,"model":"res://assets/craft/fleet/parallax.glb","length":2.97,"triangles":9188,"pace":Vector3(1.183,1.197,1.074)},
     "shrike_gt":{"kind":"craft","name":"Shrike GT","vehicle_class":"A","maker":"Marrow Competition","role":"Sprint","description":"Factory Shrike with enclosed propulsion and a slim tail blade.","price":2880,"factory_livery":true,"model":"res://assets/craft/fleet/shrike_gt.glb","length":2.93,"triangles":8096,"pace":Vector3(1.206,1.219,1.016)},
     "cinderline":{"kind":"craft","name":"Cinderline","vehicle_class":"A","maker":"Marrow Competition","role":"Grip","description":"Wide professional platform with active lift balance.","price":2960,"factory_livery":true,"model":"res://assets/craft/fleet/cinderline.glb","length":2.89,"triangles":7796,"pace":Vector3(1.171,1.191,1.099)},
-    "pivot":{"kind":"craft","name":"Pivot","vehicle_class":"Exotic","maker":"Axiom Flight Lab","role":"Hybrid","description":"Independent lift pods rotate during the transition to full flight.","price":3450,"factory_livery":true,"model":"res://assets/craft/fleet/pivot.glb","length":3.04,"triangles":5672,"pace":Vector3(1.225,1.232,1.082)},
-    "keel_zero":{"kind":"craft","name":"Keel Zero","vehicle_class":"Exotic","maker":"Axiom Flight Lab","role":"Handling","description":"Canopy carried above a single recessed ring-shaped lift frame.","price":3630,"factory_livery":true,"model":"res://assets/craft/fleet/keel_zero.glb","length":3.0,"triangles":6448,"pace":Vector3(1.220,1.230,1.127)},
+    "pivot":{"kind":"craft","name":"Pivot","vehicle_class":"Exotic","maker":"Marrow Competition","role":"Hybrid","description":"Independent lift pods rotate during the transition to full flight.","price":3450,"factory_livery":true,"model":"res://assets/craft/fleet/pivot.glb","length":3.04,"triangles":5672,"pace":Vector3(1.225,1.232,1.082)},
+    "keel_zero":{"kind":"craft","name":"Keel Zero","vehicle_class":"Exotic","maker":"Vantage Aeromotive","role":"Handling","description":"Canopy carried above a single recessed ring-shaped lift frame.","price":3630,"factory_livery":true,"model":"res://assets/craft/fleet/keel_zero.glb","length":3.0,"triangles":6448,"pace":Vector3(1.220,1.230,1.127)},
     "foundry_one":{"kind":"craft","name":"Foundry One","vehicle_class":"Exotic","maker":"FORGE","role":"Endurance","description":"Works experimental high-temperature composite chassis.","price":3990,"factory_livery":true,"model":"res://assets/craft/fleet/foundry_one.glb","length":3.04,"triangles":5992,"pace":Vector3(1.216,1.219,1.059)},
-    "crosswind":{"kind":"craft","name":"Crosswind","vehicle_class":"Exotic","maker":"Axiom Flight Lab","role":"Flight","description":"Offset thrust geometry surrounding a low center-mounted cockpit.","price":3990,"factory_livery":true,"model":"res://assets/craft/fleet/crosswind.glb","length":3.0,"triangles":5672,"pace":Vector3(1.232,1.222,1.089)},
+    "crosswind":{"kind":"craft","name":"Crosswind","vehicle_class":"Exotic","maker":"Kestrel Dynamics","role":"Flight","description":"Offset thrust geometry surrounding a low center-mounted cockpit.","price":3990,"factory_livery":true,"model":"res://assets/craft/fleet/crosswind.glb","length":3.0,"triangles":5672,"pace":Vector3(1.232,1.222,1.089)},
     "axiom_codex_helix":{"kind":"craft","name":"Axiom Codex Helix","vehicle_class":"Exotic","maker":"Axiom Flight Lab","role":"Hybrid","description":"Suspended jade-glass flight cell inside an open split lift ring, isolated by truss outriggers.","price":4350,"factory_livery":true,"model":"res://assets/craft/fleet/axiom_codex_helix.glb","length":3.04,"triangles":17112,"pace":Vector3(1.225,1.232,1.082)},
     "drive":{"kind":"upgrade","name":"Flux drive","description":"Each stage adds 9% top speed and 13% acceleration.","price":220},
     "stability":{"kind":"upgrade","name":"Vector stabilizers","description":"Each stage adds 7.5% steering response.","price":190},

@@ -21,6 +21,9 @@ var wallet
 var kind := ""
 var close_button: Button
 var first_action: Button
+var maker_row: GridContainer
+var maker_buttons := {}
+var fleet_maker := "All"
 var class_row: HBoxContainer
 var class_buttons := {}
 var fleet_class := "All"
@@ -63,6 +66,23 @@ func _ready() -> void:
     credits = _label(top,"0 CR",23,GOLD)
     credits.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
     subhead = _label(stack,"FOUNDRY CITY",16,MUTE)
+    maker_row=GridContainer.new()
+    maker_row.columns=5
+    maker_row.add_theme_constant_override("h_separation",4)
+    maker_row.add_theme_constant_override("v_separation",4)
+    stack.add_child(maker_row)
+    for maker: String in ["All"] + DATA.MAKERS:
+        var caption: String = DATA.MAKER_BADGES.get(maker,"All makers")
+        var chip := _button(maker_row,caption,false,true)
+        chip.name="MakerFilter_"+caption.replace(" ","_")
+        chip.custom_minimum_size.y=36.
+        chip.add_theme_font_size_override("font_size",16)
+        chip.tooltip_text=maker if maker!="All" else "Browse all manufacturers"
+        chip.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+        chip.toggle_mode=true
+        chip.pressed.connect(_set_fleet_maker.bind(maker))
+        if touch_mode: chip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        maker_buttons[maker]=chip
     class_row=HBoxContainer.new()
     class_row.add_theme_constant_override("separation",4)
     stack.add_child(class_row)
@@ -71,7 +91,8 @@ func _ready() -> void:
         chip.name="RosterFilter_"+filter
         chip.size_flags_horizontal=Control.SIZE_EXPAND_FILL
         chip.toggle_mode=true
-        chip.pressed.connect(func(): _set_fleet_class(filter))
+        chip.custom_minimum_size.y=39.
+        chip.pressed.connect(_set_fleet_class.bind(filter))
         if touch_mode:
             chip.mouse_filter=Control.MOUSE_FILTER_IGNORE
         class_buttons[filter]=chip
@@ -96,10 +117,11 @@ func _ready() -> void:
 func open_panel(shop: String, profile) -> void:
     kind=shop
     wallet=profile
-    fleet_class="E" if shop=="craft" else "All"
+    fleet_maker="All"
+    fleet_class="All"
     close_button.text="Back to garage" if shop=="garage" else ("Back to road" if shop=="courier" else "Back to shop")
     ui.show()
-    refresh()
+    refresh("",true)
     if not OS.has_feature("mobile"):
         close_button.grab_focus()
 
@@ -116,9 +138,13 @@ func showing() -> bool:
 func _button_at(point: Vector2) -> Button:
     if close_button.get_global_rect().has_point(point):
         return close_button
+    if maker_row.visible:
+        for chip: Button in maker_buttons.values():
+            if not chip.disabled and chip.get_global_rect().has_point(point):
+                return chip
     if class_row.visible:
         for chip: Button in class_buttons.values():
-            if chip.get_global_rect().has_point(point):
+            if not chip.disabled and chip.get_global_rect().has_point(point):
                 return chip
     var view := rows.get_parent() as ScrollContainer
     if not view.get_global_rect().has_point(point):
@@ -160,14 +186,50 @@ func touch_event(event: InputEvent) -> bool:
         return caught
     return false
 
+func _eligible_craft() -> Array:
+    if kind=="craft": return DATA.STOCK.craft
+    if kind=="garage": return DATA.STOCK.craft.filter(func(id: String) -> bool: return wallet.is_owned(id))
+    return []
+
+func _set_fleet_maker(maker: String) -> void:
+    if not maker_buttons.has(maker) or maker_buttons[maker].disabled: return
+    fleet_maker=maker
+    # Preserve a compatible tier filter, otherwise show the maker's whole range.
+    var matches := _eligible_craft().any(func(id: String) -> bool: return _matches_maker(id) and _matches_class(id))
+    if not matches: fleet_class="All"
+    refresh("",true)
+
 func _set_fleet_class(filter: String) -> void:
-    if not CLASSES.has(filter):
-        return
+    if not class_buttons.has(filter) or class_buttons[filter].disabled: return
     fleet_class=filter
     refresh("",true)
 
+func _matches_maker(id: String) -> bool:
+    return fleet_maker=="All" or DATA.maker_of(id)==fleet_maker
+
 func _matches_class(id: String) -> bool:
     return fleet_class=="All" or DATA.ITEMS[id].get("vehicle_class","")==fleet_class
+
+func _fleet_rows(ids: Array) -> void:
+    var filtered := ids.filter(func(id: String) -> bool: return _matches_class(id) and _matches_maker(id))
+    var grouped := DATA.by_maker(filtered)
+    if grouped.is_empty():
+        _label(rows,"No craft match these filters.",18,MUTE)
+        return
+    for maker: String in DATA.MAKERS:
+        if not grouped.has(maker): continue
+        var collection: Array = grouped[maker]
+        var brand := HBoxContainer.new()
+        brand.name = "Manufacturer_"+String(DATA.MAKER_BADGES[maker])
+        brand.set_meta("model_ids",collection)
+        rows.add_child(brand)
+        var title := _label(brand,maker.to_upper(),20,GOLD)
+        title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+        var count := _label(brand,"%d MODEL%s"%[collection.size(),"" if collection.size()==1 else "S"],14,MUTE)
+        count.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+        if fleet_maker!="All":
+            _label(rows,DATA.MAKER_TAGLINES[maker],15,MUTE)
+        for id: String in collection: _item_row(id)
 
 func refresh(result: String = "", reset_scroll := false) -> void:
     var scroll := rows.get_parent() as ScrollContainer
@@ -176,9 +238,18 @@ func refresh(result: String = "", reset_scroll := false) -> void:
         rows.remove_child(child)
         child.queue_free()
     first_action=null
-    class_row.visible=kind in ["craft","garage"]
+    var fleet := _eligible_craft()
+    maker_row.visible=kind in ["craft","garage"]
+    class_row.visible=maker_row.visible
+    var brands := DATA.by_maker(fleet)
+    for maker: String in maker_buttons:
+        var chip: Button=maker_buttons[maker]
+        chip.disabled=maker!="All" and not brands.has(maker)
+        chip.set_pressed_no_signal(maker==fleet_maker)
+        chip.add_theme_color_override("font_color",GOLD if maker==fleet_maker else PAPER)
     for filter: String in CLASSES:
         var chip: Button=class_buttons[filter]
+        chip.disabled=filter!="All" and not fleet.any(func(id: String) -> bool: return _matches_maker(id) and DATA.ITEMS[id].vehicle_class==filter)
         chip.set_pressed_no_signal(filter==fleet_class)
         chip.add_theme_color_override("font_color",GOLD if filter==fleet_class else PAPER)
     credits.text="%d CR"%wallet.balance
@@ -189,7 +260,7 @@ func refresh(result: String = "", reset_scroll := false) -> void:
     else:
         var place: Dictionary = DATA.PLACES[kind]
         header.text=place.name
-        subhead.text=place.hint
+        subhead.text="BROWSE BY MAKER  /  FILTER BY CLASS" if kind=="craft" else place.hint
     if kind=="courier":
         var tile := VBoxContainer.new()
         tile.add_theme_constant_override("separation",12)
@@ -202,19 +273,15 @@ func refresh(result: String = "", reset_scroll := false) -> void:
             first_action.mouse_filter=Control.MOUSE_FILTER_IGNORE
         first_action.pressed.connect(func(): delivery_clicked.emit())
         return
-    if kind!="garage" or fleet_class=="All":
-        for id in DATA.STOCK[kind]:
-            if kind!="craft" or _matches_class(id):
-                _item_row(id)
-    if kind=="garage":
+    if kind=="craft":
+        _fleet_rows(fleet)
+    elif kind=="garage":
+        if fleet_maker=="All" and fleet_class=="All":
+            for id: String in DATA.STOCK.garage: _item_row(id)
         _label(rows,"OWNED CRAFT",16,GOLD)
-        var models := 0
-        for id in DATA.STOCK["craft"]:
-            if wallet.is_owned(id) and _matches_class(id):
-                _item_row(id)
-                models+=1
-        if models==0:
-            _label(rows,"No owned craft in this class yet. Visit Talon Motors.",18,MUTE)
+        _fleet_rows(fleet)
+    else:
+        for id: String in DATA.STOCK[kind]: _item_row(id)
     scroll.set_deferred("scroll_vertical",kept)
 
 func _item_row(id: String) -> void:

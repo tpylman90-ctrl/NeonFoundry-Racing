@@ -274,7 +274,7 @@ func run() -> void:
     require(game.world.urban_visible,"Touch restores the added props")
 
     if await open_site("craft"):
-        await tap_first()
+        await click_stock("kite")
         require(game.profile.balance==0 and game.profile.craft=="yardbird","Insufficient funds prevent the sale")
         var grade: Button=game.shop_panel.class_buttons["A"]
         tap(grade.get_global_rect().get_center())
@@ -293,7 +293,7 @@ func run() -> void:
         await close()
     await run_delivery()
     if await open_site("craft"):
-        await tap_first()
+        await click_stock("kite")
         require(game.profile.balance==230 and game.craft.get_node("StarterCraftVisual").get_meta("owned_craft")=="kite","Paid showroom purchase equips a new model")
         await close()
     if await open_site("upgrade"):

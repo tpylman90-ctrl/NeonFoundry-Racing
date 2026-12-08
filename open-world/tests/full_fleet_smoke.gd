@@ -97,7 +97,24 @@ func run() -> void:
     game.shop_panel.open_panel("craft",game.profile)
     await process_frame
     await process_frame
-    check(game.shop_panel.fleet_class=="E" and game.shop_panel.rows.get_child_count()==11,"Talon opens with compact E-class list including starter")
+    var panel = game.shop_panel
+    check(panel.fleet_maker=="All" and panel.fleet_class=="All" and panel.rows.find_children("MarketAction_*","Button",true,false).size()==54,"Talon opens across manufacturers")
+    for maker: String in DATA.MAKERS:
+        check(panel.rows.has_node("Manufacturer_"+DATA.MAKER_BADGES[maker]),"Missing maker group: "+maker)
+    await tap(panel.maker_buttons["Kestrel Dynamics"])
+    var kestrel: Array = panel.rows.get_node("Manufacturer_Kestrel").get_meta("model_ids")
+    check(kestrel.size()==10 and kestrel[0]=="kite" and kestrel[-1]=="crosswind","Kestrel sort runs from starter tier to Exotic")
+    check(not panel.class_buttons["Exotic"].disabled and panel.class_buttons["A"].disabled,"Class availability follows the maker")
+    await tap(panel.class_buttons["Exotic"])
+    check(panel.rows.find_children("MarketAction_*","Button",true,false).size()==1 and panel.rows.find_child("MarketAction_crosswind",true,false)!=null,"Maker and class filters intersect")
+    await tap(panel.maker_buttons["Axiom Flight Lab"])
+    check(panel.fleet_class=="Exotic" and panel.rows.find_children("MarketAction_*","Button",true,false).size()==2,"Axiom retains two flagships")
+    await tap(panel.maker_buttons["Dunbar Utility"])
+    check(panel.fleet_class=="All" and panel.rows.find_children("MarketAction_*","Button",true,false).size()==4,"Switching to a maker with no Exotic restores all its models")
+    await tap(panel.maker_buttons["All"])
+    await tap(panel.class_buttons["Exotic"])
+    check(panel.rows.find_children("MarketAction_*","Button",true,false).size()==6 and panel.rows.find_children("Manufacturer_*","HBoxContainer",true,false).size()==5,"Six Exotic craft across five makers")
+    check(DATA.maker_of("pivot")=="Marrow Competition" and DATA.maker_of("keel_zero")=="Vantage Aeromotive","Rebalanced Exotic badges")
     check(not await try_purchase("axiom_codex_helix") and game.profile.balance==1139,"Unaffordable Exotic does not replace equipped craft")
     game.profile.earn(150000)
     var balance: int=game.profile.balance
@@ -136,7 +153,9 @@ func run() -> void:
     await process_frame
     await process_frame
     await tap(game.shop_panel.class_buttons["A"])
-    check(game.shop_panel.rows.get_child_count()==8,"Owned class filter shows seven A craft and the heading")
+    check(game.shop_panel.rows.find_children("MarketAction_*","Button",true,false).size()==7,"Owned class filter shows seven A craft")
+    await tap(game.shop_panel.maker_buttons["FORGE"])
+    check(game.shop_panel.rows.find_children("MarketAction_*","Button",true,false).size()==3 and game.shop_panel.rows.has_node("Manufacturer_FORGE"),"Garage applies maker and class to owned fleet")
     var picked := game.shop_panel.rows.find_child("MarketAction_obsidian",true,false) as Button
     var scroller := game.shop_panel.rows.get_parent() as ScrollContainer
     scroller.ensure_control_visible(picked)
@@ -159,5 +178,5 @@ func run() -> void:
         touch(throttle,false)
         check(game.craft.position.z>19. and game.speed>0.,"Garages and accelerates from cradle for "+id)
     DirAccess.remove_absolute(ProjectSettings.globalize_path(save))
-    print("FULL_FLEET_SMOKE: %s | 54 live roster IDs, 44 new touch purchases & road passes, exact geometry, save compatibility, class filters, single showcase pad"%("FAIL" if failed else "PASS"))
+    print("FULL_FLEET_SMOKE: %s | 54 live roster IDs, 44 new touch purchases & road passes, exact geometry, save compatibility, maker and class filters, single showcase pad"%("FAIL" if failed else "PASS"))
     quit(1 if failed else 0)
