@@ -141,7 +141,12 @@ func open_site(kind: String) -> bool:
                 var price: int=DATA.ITEMS[lineup[i]].price
                 require(game.interior.showcase_price.text.contains(str(price)+" CR"),"Showcase sign follows the displayed model")
                 if i<2:
-                    require(tris(sample)==[49991,44800][i],"The original showroom geometry is preserved")
+                    require(tris(sample)==[49991,33644][i],"Violet and native FORGE R2 use the expected meshes")
+                if i==1:
+                    require(sample.get_meta("forge_visual_revision","")=="native_r2","Showroom mounts native FORGE 07 R2")
+                    var pane := sample.find_child("Glazing_Mesh",true,false) as MeshInstance3D
+                    var glass: BaseMaterial3D = pane.get_active_material(0) as BaseMaterial3D if pane else null
+                    require(glass!=null and glass.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED,"Talon keeps R2 glass transparent")
                 if i==0:
                     timer.start(.05)
                     await timer.timeout
@@ -376,8 +381,8 @@ func run() -> void:
         await click_stock("forge07")
         require(game.profile.balance==560 and game.profile.is_owned("forge07") and game.profile.craft=="forge07","640 earned credits buy and equip FORGE 07")
         var visual := game.craft.get_node("StarterCraftVisual") as Node3D
-        require(visual.get_meta("owned_craft")=="forge07" and tris(visual)==44800,"Driving mounts the untouched model")
-        require(visual.get_child(0).transform.basis.z.z<-.33,"The nose faces forward in the driving rig")
+        require(visual.get_meta("owned_craft")=="forge07" and tris(visual)==33644 and visual.get_meta("forge_visual_revision","")=="native_r2","Driving mounts the exact native R2 model")
+        require(visual.get_child(0).transform.basis.z.z<-.31,"The nose faces forward in the driving rig")
         var hull := game.craft.get_node("CollisionShape3D") as CollisionShape3D
         require((hull.shape as BoxShape3D).size.is_equal_approx(Vector3(1.59,.84,2.82)),"The wider road model has a matching collision hull")
         require(not game.profile.use_item("orchid",true).ok and game.profile.balance==560,"Works livery stays intact and unavailable paint cannot charge")
@@ -389,7 +394,8 @@ func run() -> void:
         require(game.driving and game.chase.current,"One touch boards FORGE 07 in chase view")
         tap(game.view.get_global_rect().get_center())
         await process_frame
-        require(game.cockpit.current and game.cockpit.position.z<-.50,"Hood view sits in front of the canopy")
+        var pilot := game.craft.get_node("StarterCraftVisual").find_child("DriverEye",true,false) as Node3D
+        require(game.cockpit.current and pilot!=null and game.cockpit.global_position.distance_to(pilot.global_position)<.025,"First-person view is placed at the modeled pilot eye")
         var start: Vector3=game.craft.position
         var forward: Vector3=-game.craft.basis.z
         var accel := InputEventScreenTouch.new()
@@ -410,7 +416,7 @@ func run() -> void:
         await process_frame
         game=current_scene
         var restarted := game.craft.get_node("StarterCraftVisual") as Node3D
-        require(game.profile.craft=="forge07" and restarted.get_meta("owned_craft")=="forge07" and tris(restarted)==44800,"Actually relaunch to the garage with FORGE 07 parked")
+        require(game.profile.craft=="forge07" and restarted.get_meta("owned_craft")=="forge07" and tris(restarted)==33644,"Actually relaunch to the garage with FORGE 07 parked")
     DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
     if not failed:
         print("MARKET_SMOKE: PASS | automatic shop entries, single-pad rotation, purchases, Violet and FORGE 07 touch drives, and fresh scene reload")

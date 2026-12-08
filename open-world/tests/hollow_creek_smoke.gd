@@ -89,6 +89,8 @@ func _run() -> void:
 	session.player.position = session._career_position(SITES.BENCH + Vector2(-1.2, 0), .95)
 	session._market_action()
 	check(profile.salvage == 8 and profile.craft == "forge07", "Workbench unlocks FORGE 07")
+	var rebuilt := session.craft.get_node("StarterCraftVisual") as Node3D
+	check(rebuilt.get_meta("forge_visual_revision","")=="native_r2" and rebuilt.find_child("Fairing_Mesh",true,false)!=null,"Restoring the story starter mounts native R2")
 	session.player.position = session.craft.position + Vector3(-1.8, .22, 0)
 	session._interact()
 	check(session.driving, "Rebuilt starter boards normally")

@@ -249,7 +249,7 @@ func _mount_showcase(id: String) -> bool:
         outgoing.queue_free()
     # Exact imported mesh bounds, so each craft hovers at the same clearance
     # over the pad without rescaling it relative to its road size.
-    var legacy_bases := {"kite":-.214,"violet":-.495466,"forge07":.00006}
+    var legacy_bases := {"kite":-.214,"violet":-.495466,"forge07":0.0}
     if legacy_bases.has(id):
         model.position.y=SHOWCASE_UNDERSIDE-float(legacy_bases[id])
     model.rotation.y=PI+.40

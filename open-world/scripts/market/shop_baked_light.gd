@@ -34,6 +34,7 @@ static func apply(room: Node3D, id: String) -> void:
     var atlas: Texture2D=ATLAS[id]
     var cache := {}
     for node in room.find_children("*","GeometryInstance3D",true,false):
+        if node.get_meta("keep_showroom_material",false): continue
         if node is MultiMeshInstance3D and node.multimesh and node.multimesh.mesh:
             var source: Material=node.material_override
             if source==null:

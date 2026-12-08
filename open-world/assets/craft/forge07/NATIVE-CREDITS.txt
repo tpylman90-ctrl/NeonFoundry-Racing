@@ -1,0 +1,6 @@
+FORGE-07-Native-R2.glb: original Blender-authored geometry and locally
+created weathering materials and markings, produced for Tim Pylman's
+Neon Foundry Racing project. No geometry or texture pixels from the
+prior FORGE-07-Android.glb are used. Native R2 SHA-256:
+a3e676cbac3225aaaa83ea98d2d71d544c117a51e1642bf11be020f23c9383a6
+The prior asset is retained in the pinned source-media archive for history.

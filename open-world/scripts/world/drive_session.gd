@@ -625,7 +625,7 @@ func _apply_craft() -> void :
 	driver_hull.size = FORGE_07.HULL if forge else (VIOLET.HULL if violet else Vector3(1.36, 0.55, 2.6))
 	ship_collision.position = FORGE_07.HULL_CENTER if forge else Vector3(0, 0.105 if violet else 0.0, 0)
 
-	cockpit.position = FORGE_07.HOOD_CAMERA if forge else (Vector3(0, 0.69, - 0.49) if violet else Vector3(0, 0.62, 0.12))
+	cockpit.position = FORGE_07.COCKPIT_CAMERA if forge else (Vector3(0, 0.69, - 0.49) if violet else Vector3(0, 0.62, 0.12))
 	var item: Dictionary = CATALOG.ITEMS[profile.craft]
 	craft_pace = item.get("pace", Vector3.ONE)
 	flight.equip(str(item.get("vehicle_class", "E")))
