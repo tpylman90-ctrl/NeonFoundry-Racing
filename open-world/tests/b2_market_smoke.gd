@@ -45,7 +45,13 @@ func at_counter()->void:
 	check(game._market_target()=="counter:craft","Talon sales counter is not reachable")
 	game._market_action()
 	await frames(3)
+	check(CATALOG.maker_of(ID)=="Merritt Motor Works","B2 must use its fictional manufacturer")
+	var maker: Button = game.shop_panel.maker_buttons.get("Merritt Motor Works")
+	check(is_instance_valid(maker) and maker.text=="Merritt","Talon must show the Merritt maker filter")
+	if not is_instance_valid(maker): return
+	await tap(maker)
 	await tap(game.shop_panel.class_buttons["B"])
+	check(game.shop_panel.rows.find_children("MarketAction_*","Button",true,false).size()==1,"Merritt's B class must show just the B2 Terrain")
 func run()->void:
 	root.size=Vector2i(1280,720)
 	var save:="user://b2-market-%d.cfg"%Time.get_ticks_usec()

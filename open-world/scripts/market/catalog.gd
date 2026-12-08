@@ -14,17 +14,17 @@ const REWARD := 650
 const DELIVERY_SECONDS := 105.0
 # Presentation order only. STOCK.craft stays stable for saves and the showroom.
 const MAKERS := [
-    "Starter Craft","Assetwright","Axiom Flight Lab","Dunbar Utility","FORGE",
-    "Halloway Motor Works","Kestrel Dynamics","Marrow Competition","Vantage Aeromotive",
+    "Starter Craft","Axiom Flight Lab","Dunbar Utility","FORGE",
+    "Halloway Motor Works","Kestrel Dynamics","Marrow Competition","Merritt Motor Works","Vantage Aeromotive",
 ]
 const MAKER_BADGES := {
-    "Starter Craft":"Starter","Assetwright":"Assetwright","Axiom Flight Lab":"Axiom",
+    "Starter Craft":"Starter","Merritt Motor Works":"Merritt","Axiom Flight Lab":"Axiom",
     "Dunbar Utility":"Dunbar","FORGE":"FORGE","Halloway Motor Works":"Halloway",
     "Kestrel Dynamics":"Kestrel","Marrow Competition":"Marrow","Vantage Aeromotive":"Vantage",
 }
 const MAKER_TAGLINES := {
     "Starter Craft":"The open-cockpit original",
-    "Assetwright":"Rally and all-terrain development",
+    "Merritt Motor Works":"Rally and all-terrain development",
     "Axiom Flight Lab":"Experimental flight and exotic platforms",
     "Dunbar Utility":"Work rigs and off-trail utility",
     "FORGE":"Works prototypes and factory competition",
@@ -95,7 +95,7 @@ const ITEMS := {
     "ashline":{"kind":"craft","name":"Ashline","vehicle_class":"B","maker":"Marrow Competition","role":"Endurance","description":"Wide shoulders covering dual large-volume endurance radiators.","price":2010,"factory_livery":true,"model":"res://assets/craft/fleet/ashline.glb","length":2.92,"triangles":9076,"pace":Vector3(1.136,1.153,1.043)},
     "osprey_r":{"kind":"craft","name":"Osprey R","vehicle_class":"B","maker":"Kestrel Dynamics","role":"Hybrid","description":"Long-flight lineage with a revised ground-effect deck.","price":2070,"factory_livery":true,"model":"res://assets/craft/fleet/osprey_r.glb","length":2.92,"triangles":8016,"pace":Vector3(1.145,1.166,1.066)},
     "dunbar_fieldhand_c3":{"kind":"craft","name":"Dunbar Fieldhand C3","vehicle_class":"C","maker":"Dunbar Utility","role":"All-terrain","description":"A short-bed utility pickup with four telescoping landing skids. Built to stop off the road.","price":1540,"factory_livery":true,"model":"res://assets/craft/terrain/Dunbar-Fieldhand-C3-R4.glb","length":3.00,"triangles":22824,"pace":Vector3(1.04,1.12,1.09),"driver_eye":Vector3(.505,2.007,.18),"landing_rig":"fieldhand"},
-    "b2_terrain":{"kind":"craft","name":"B2 Terrain","vehicle_class":"B","maker":"Assetwright","role":"All-terrain","description":"Abyssal Teal rally utility craft with four articulated-style landing sleds, a full cockpit, and stable low-altitude flight.","price":2080,"factory_livery":true,"model":"res://assets/craft/terrain/B2-Abyssal-Teal.glb","length":3.00,"triangles":12576,"pace":Vector3(1.10,1.15,1.105),"driver_eye":Vector3(.563,2.02,.17),"landing_rig":"b2"},
+    "b2_terrain":{"kind":"craft","name":"B2 Terrain","vehicle_class":"B","maker":"Merritt Motor Works","role":"All-terrain","description":"Abyssal Teal rally utility craft with four articulated-style landing sleds, a full cockpit, and stable low-altitude flight.","price":2080,"factory_livery":true,"model":"res://assets/craft/terrain/B2-Abyssal-Teal.glb","length":3.00,"triangles":12576,"pace":Vector3(1.10,1.15,1.105),"driver_eye":Vector3(.563,2.02,.17),"landing_rig":"b2"},
     "stratum":{"kind":"craft","name":"Stratum","vehicle_class":"B","maker":"Vantage Aeromotive","role":"Endurance","description":"Low-run endurance machine with a longer canopy and sealed ducts.","price":2130,"factory_livery":true,"model":"res://assets/craft/fleet/stratum.glb","length":2.92,"triangles":10060,"pace":Vector3(1.136,1.153,1.043)},
     "nightrail":{"kind":"craft","name":"Nightrail","vehicle_class":"B","maker":"Marrow Competition","role":"Sprint","description":"Narrow centerbody and high-density thrust pack set between wide hips.","price":2190,"factory_livery":true,"model":"res://assets/craft/fleet/nightrail.glb","length":2.88,"triangles":8168,"pace":Vector3(1.168,1.188,1.008)},
     "obsidian":{"kind":"craft","name":"FORGE Obsidian","vehicle_class":"A","maker":"FORGE","role":"Sprint","description":"Black composite body, violet lighting, and a sculpted high-downforce profile.","price":3130,"factory_livery":true,"model":"res://assets/craft/fleet/FORGE-Obsidian.glb","length":2.93,"triangles":44000,"pace":Vector3(1.206,1.219,1.016)},

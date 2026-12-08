@@ -14,13 +14,13 @@ The three maker assignments below are revised studio directions, not new craft.
 | Maker | Entry tiers | Mid tiers | A-class | Exotic |
 |---|---|---|---|---|
 | Starter Craft | Yardbird 01 (E) | | | |
-| Assetwright | | B2 Terrain (B) | | |
 | Axiom Flight Lab | | | | Axiom X4, Axiom Codex Helix |
 | Dunbar Utility | Dock Runner, Dunbar Yard Tug, Shift Boss (E) | Dunbar Fieldhand C3 (C) | | |
 | FORGE | FORGE 07 (E) | | Anvil Works, Crucible, FORGE Obsidian | Foundry One |
 | Halloway Motor Works | Bolt 3, Leadfoot, Riverline (E); Breakwater D2, Dustjack, Ironwake (D) | | | |
 | Kestrel Dynamics | Kite S2 (E); Merlin Club, Peregrine D (D) | Harrier, Kestrel K21, Osprey, Saker (C); Gyrfalcon, Osprey R (B) | | **Crosswind** |
 | Marrow Competition | Rook, Trackhand (D) | Crossbrace, Hyde, Ridgeback (C); Ashline, Nightrail, Shrike, Violet R9 (B) | Cinderline, Shrike GT | **Pivot** |
+| Merritt Motor Works | | B2 Terrain (B) | | |
 | Vantage Aeromotive | Gauge, Vantage Codex (E); Slipstream D2, Vector Club, Verge (D) | Camber, Highline, Tangent (C); Stratum, Vector R (B) | Codex RS, Parallax | **Keel Zero** |
 
 ## Art pass
