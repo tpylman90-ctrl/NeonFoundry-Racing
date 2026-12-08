@@ -25,6 +25,18 @@ static func make(id: String, showroom: bool) -> Node3D:
     model.scale=Vector3.ONE*fit
     model.position=Vector3(pivot.x*fit,base-bounds.position.y*fit,pivot.z*fit)
     wrapper.add_child(model)
+    if entry.get("landing_rig","") == "bramble":
+        # Godot imports the rest pose with the four soles deployed. Use the
+        # actual fitted shoes instead of the legacy rectangular footprint.
+        var pads: Array[Vector2] = [Vector2.ZERO]
+        for shoe: MeshInstance3D in model.find_children("Shoes_*", "MeshInstance3D", true, false):
+            var point := model.transform * (_mesh_transform(shoe, model) * shoe.get_aabb().get_center())
+            pads.append(Vector2(point.x, point.z))
+        if pads.size() == 5:
+            wrapper.set_meta("landing_samples", pads)
+        var glass := model.find_child("Transparent_Mesh", true, false)
+        if glass:
+            glass.set_meta("keep_showroom_material", true)
     var dims := bounds.size*fit
     wrapper.set_meta("hull",dims+Vector3(.025,.015,.035))
     wrapper.set_meta("hull_center",Vector3(0,base+dims.y*.5,0))
@@ -40,12 +52,15 @@ static func _mesh_bounds(root: Node3D) -> AABB:
     for leaf: MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
         if leaf.mesh==null:
             continue
-        var xform := leaf.transform
-        var parent := leaf.get_parent() as Node3D
-        while parent!=null and parent!=root:
-            xform=parent.transform*xform
-            parent=parent.get_parent() as Node3D
-        var box: AABB=xform*leaf.get_aabb()
+        var box: AABB=_mesh_transform(leaf, root)*leaf.get_aabb()
         out=out.merge(box) if found else box
         found=true
     return out
+
+static func _mesh_transform(leaf: Node3D, root: Node3D) -> Transform3D:
+    var xform := leaf.transform
+    var parent := leaf.get_parent() as Node3D
+    while parent != null and parent != root:
+        xform = parent.transform * xform
+        parent = parent.get_parent() as Node3D
+    return xform

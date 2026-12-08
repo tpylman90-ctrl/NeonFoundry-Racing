@@ -10,3 +10,9 @@ SHA-256: b1fe58693cca3088de12e3bf2162c98dfc1fe654b8f9498ecf8061532830dae4
 Dunbar-Fieldhand-C3-R4.glb: original Neon Foundry Racing pickup body, materials,
 and four telescoping skids, authored for Tim Pylman. Embedded textures and
 LandingGear_Stow animation. No external model, texture, or vehicle branding.
+
+Bramble-D4-R1.glb: original Neon Foundry Racing compact trail rig for Tim
+Pylman. Original Blender geometry and weathered ochre materials, four folding
+skids and embedded textures; no third-party models, textures, or branding.
+The game uses the exact approved R1. SHA-256:
+a494320cae4790433006552d4fe4da54ed4a8844898f437adb3afe8f429333a7

@@ -27,7 +27,7 @@ func attach(root: Node3D, rig: String) -> void:
 	animation = null
 	hinges.clear()
 	shoes.clear()
-	if rig == "fieldhand":
+	if rig in ["fieldhand", "bramble"]:
 		animation = root.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if animation != null and animation.has_animation("LandingGear_Stow"):
 			duration = animation.get_animation("LandingGear_Stow").length

@@ -1322,7 +1322,7 @@ func _offtrail_surface(ground: float, hover_y: float) -> float:
 	var heights := PackedFloat32Array()
 	var highest := -INF
 	var excludes: Array[RID] = [craft.get_rid(),player.get_rid()]
-	for offset: Vector2 in OFFTRAIL.CORNERS:
+	for offset: Vector2 in craft_visual.get_meta("landing_samples", OFFTRAIL.CORNERS):
 		var p: Vector3 = craft.position + craft.basis * Vector3(offset.x,0,offset.y)
 		var g: float = world.elevation(p)
 		if g < -.34 and METRO.water(Vector2(p.x,p.z)): return INF
@@ -1506,9 +1506,11 @@ func _reset_flight() -> void :
 	_reset_view_lean()
 
 func _set_flight_ui() -> void :
-	var show_pads: bool = driving and walk_controls.touch_mode and flight.ceiling > 0.0 and not courier.running and not trial.running
-	lift_pad.visible = show_pads
-	lower_pad.visible = show_pads
+	var show_pads: bool = driving and walk_controls.touch_mode and not courier.running and not trial.running
+	var can_fly := flight.ceiling > 0.0
+	lift_pad.visible = show_pads and (can_fly or (gear.ready and gear.state >= OFFTRAIL.SETTLE))
+	lift_pad.text = "↑ Lift" if can_fly else "↑ Hover"
+	lower_pad.visible = show_pads and (can_fly or gear.ready)
 	lower_pad.text = "↓ Land" if gear.ready else "↓ Lower"
 	flight_status.visible = driving
 
@@ -1876,7 +1878,10 @@ func _process(delta: float) -> void :
 		if gear.refusal_time > 0.0:
 			flight_status.text = gear.refusal
 		elif gear.state == OFFTRAIL.LANDED:
-			flight_status.text = "On skids · Lift to take off" if walk_controls.touch_mode else "On skids · Q to take off"
+			if flight.ceiling <= 0.0:
+				flight_status.text = "On skids · Tap Hover" if walk_controls.touch_mode else "On skids · Q to hover"
+			else:
+				flight_status.text = "On skids · Lift to take off" if walk_controls.touch_mode else "On skids · Q to take off"
 		elif gear.state == OFFTRAIL.SETTLE:
 			flight_status.text = "Extending landing gear" if gear.down < .999 else "Settling onto skids"
 		elif gear.state == OFFTRAIL.APPROACH:
@@ -1886,6 +1891,8 @@ func _process(delta: float) -> void :
 				("Landing" if flight.landing else ("Skimming" if flight.rank == "C" else "Flight")), alt, flight.vertical_speed]
 		elif flight.ceiling > 0.0:
 			flight_status.text = FLIGHT.label(flight.rank) + ("  ·  Hold Lift" if walk_controls.touch_mode else "  ·  Q climb / Z descend")
+		elif gear.ready:
+			flight_status.text = "Ground hover · Stop and tap Land" if walk_controls.touch_mode else "Ground hover · Stop and press Z to land"
 		else:
 			flight_status.text = "Road hover  ·  Class " + flight.rank
 		minimap.set_vehicle(craft.position, - craft.basis.z)

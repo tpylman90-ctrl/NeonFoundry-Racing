@@ -12,6 +12,13 @@ func check(ok: bool, label: String) -> void:
 func cycle(n: int) -> void:
 	for i in n: await physics_frame
 
+func touch(button: Button, index: int, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.pressed = pressed
+	event.position = button.get_global_rect().get_center()
+	root.push_input(event, true)
+
 func run() -> void:
 	root.size=Vector2i(1280,720)
 	OS.set_environment("FOUNDRY_SAVE_PATH","user://offtrail-never-written-%d.cfg"%Time.get_ticks_usec())
@@ -22,11 +29,22 @@ func run() -> void:
 	check(game.profile.craft == "dunbar_fieldhand_c3" and game.driving and game.clean_free_drive, "Dunbar loaner did not open")
 	check(CATALOG.ITEMS.dunbar_fieldhand_c3.price == 1540 and "dunbar_fieldhand_c3" in CATALOG.STOCK.craft,"Dunbar must be purchasable")
 	check(GEAR.terrain_ok(PackedFloat32Array([0.,.1,.04,.12,.04])) and not GEAR.terrain_ok(PackedFloat32Array([0.,.41,.04,.12,.04])),"Uneven footprints are rejected")
-	for id in ["dunbar_fieldhand_c3","b2_terrain"]:
+	for id: String in ["dunbar_fieldhand_c3","b2_terrain","bramble_d4"]:
+		var ground_only := id == "bramble_d4"
 		game.profile.craft=id
 		game._apply_craft()
 		check(game.gear.ready and game.lower_pad.text == "↓ Land", "Missing Land control or landing rig on "+id)
 		await cycle(2)
+		var hip: Node3D
+		var stowed := Quaternion.IDENTITY
+		if ground_only:
+			hip = game.craft_visual.find_child("LandingHip_L_Front",true,false)
+			check(is_instance_valid(hip) and game.gear.animation != null and game.craft_visual.get_meta("landing_samples",[]).size()==5,
+				"Bramble must use the imported folding motion and four actual shoe contacts")
+			if not is_instance_valid(hip): continue
+			stowed = hip.quaternion
+			check(game.flight.rank=="D" and game.flight.ceiling==0.0 and game.lower_pad.visible and not game.lift_pad.visible,
+				"Bramble should offer Land on touch without offering flight")
 		var p := Vector3(1050,0,2545)
 		var found := false
 		for dx in [-18.,18.,-26.,26.,-35.,35.]:
@@ -47,10 +65,20 @@ func run() -> void:
 		game.lift_finger=9
 		await cycle(35)
 		game.lift_finger=-1
-		check(game.flight.airborne and game.craft.position.y>game.world.elevation(p)+.75,"Off-road takeoff failed " + id)
-		game.lower_finger=8
+		if ground_only:
+			check(not game.flight.airborne and absf(game.craft.position.y-game.world.elevation(p)-.65)<.03,"Bramble climbed above ground hover")
+		else:
+			check(game.flight.airborne and game.craft.position.y>game.world.elevation(p)+.75,"Off-road takeoff failed " + id)
+		if ground_only:
+			touch(game.lower_pad,8,true)
+			check(game.lower_finger==8,"Touch input missed the Land control")
+		else:
+			game.lower_finger=8
 		await cycle(3)
-		game.lower_finger=-1
+		if ground_only:
+			touch(game.lower_pad,8,false)
+		else:
+			game.lower_finger=-1
 		var deployed := false
 		for tick in 450:
 			await physics_frame
@@ -58,6 +86,12 @@ func run() -> void:
 			if game.gear.state == GEAR.LANDED: break
 		check(deployed and game.gear.state == GEAR.LANDED and not game.flight.airborne, "Landing sequence did not finish: " + id + " / " + game.gear.refusal)
 		check(absf(game.craft.position.y-game.gear.seat_y)<.04 and absf(game.speed)<.05,"Landed height or speed unstable")
+		if ground_only:
+			check(hip.quaternion.angle_to(stowed)>.3 and game.lift_pad.visible and game.lift_pad.text=="↑ Hover",
+				"Bramble skids did not rotate into the landing pose or show the Hover button")
+			for shoe: MeshInstance3D in game.craft_visual.find_children("Shoes_*","MeshInstance3D",true,false):
+				var sole: float = (shoe.global_transform * shoe.get_aabb()).position.y
+				check(absf(sole-(game.gear.seat_y-.263))<.05,"Deployed shoe height does not match ground contact")
 		if game.gear.state == GEAR.LANDED:
 			var stop: Vector3=game.craft.position
 			game._interact()
@@ -80,10 +114,22 @@ func run() -> void:
 			game._interact()
 			await cycle(3)
 			check(game.driving and game.gear.state == GEAR.LANDED,"Boarding lost the landed state")
-		game.lift_finger=9
+		if ground_only:
+			touch(game.lift_pad,9,true)
+			check(game.lift_finger==9,"Touch input missed the Hover control")
+		else:
+			game.lift_finger=9
 		await cycle(97)
-		game.lift_finger=-1
-		check(game.flight.airborne and game.gear.down < .015,"Gear did not retract on lift: " + id)
+		if ground_only:
+			touch(game.lift_pad,9,false)
+		else:
+			game.lift_finger=-1
+		if ground_only:
+			check(not game.flight.airborne and game.gear.state==GEAR.NONE and game.gear.down<.015 and hip.quaternion.angle_to(stowed)<.01,
+				"Bramble did not fold its skids and return to hover")
+			check(absf(game.craft.position.y-game.world.elevation(p)-.65)<.03,"Bramble did not recover its ground hover height")
+		else:
+			check(game.flight.airborne and game.gear.down < .015,"Gear did not retract on lift: " + id)
 	game.profile.craft="axiom_codex_helix"
 	game._apply_craft()
 	check(not game.gear.ready and game.lower_pad.text=="↓ Lower","Non-off-trail craft changed")
