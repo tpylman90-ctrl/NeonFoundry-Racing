@@ -1,4 +1,4 @@
-# Neon Foundry Racing | Maker portfolio (v81)
+# Neon Foundry Racing | Maker portfolio (v82)
 
 Talon Motors opens on the full manufacturer portfolio. Choose a maker, then
 narrow that lineup by class. A maker change preserves the class when available.
@@ -29,8 +29,9 @@ Retain the seven current visual keepers: FORGE 07, Vantage Codex, Slipstream D2,
 FORGE Obsidian, Violet R9, B2 Terrain and Dunbar Fieldhand C3. Bramble D4 joins
 these visual keepers in v81.
 
-Rebuild Crosswind (existing ID `crosswind`) first. Kestrel's beaked nose and
-swept wings should be visible in silhouette from street level. Pivot
+Crosswind (existing ID `crosswind`) now uses the approved original R9 model.
+Its beaked nose, swept wings, and slate-and-copper paint establish Kestrel's
+Exotic design direction. Pivot
 (`pivot`) should favor Marrow's broad rear shoulders, and Keel Zero
 (`keel_zero`) should carry Vantage's twin intakes into a recognizable ring
 platform. Keep the current IDs when those models are replaced so ownership and

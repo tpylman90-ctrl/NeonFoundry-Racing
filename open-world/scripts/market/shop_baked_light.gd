@@ -48,6 +48,9 @@ static func apply(room: Node3D, id: String) -> void:
                 var source: Material=node.get_active_material(i)
                 if source==null:
                     continue
+                if node.get_meta("keep_showroom_alpha",false) and source is BaseMaterial3D \
+                    and source.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED:
+                    continue
                 if not cache.has(source):
                     cache[source]=_translate(source,atlas)
                 node.set_surface_override_material(i,cache[source])

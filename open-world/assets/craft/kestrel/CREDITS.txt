@@ -1,0 +1,5 @@
+Kestrel-Crosswind-R9.glb
+Original Neon Foundry Racing Blender model for Tim Pylman. Inspired by the
+American kestrel; contains no third-party meshes, photos, decals, or textures.
+The GLB is the approved Crosswind R9 review file, unchanged.
+SHA-256: 675d6ef70347f0f21850e464b91b4b01d2d9ac989f66a7921e1cc7c3a5082526

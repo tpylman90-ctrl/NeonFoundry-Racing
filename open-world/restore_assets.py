@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Populate the v47 Godot project with the checked-in binary assets."""
+"""Restore checked-in binary media used by the current Godot project."""
 import hashlib
 import json
 import shutil
@@ -9,6 +9,9 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
 MEDIA = ROOT / "source-media"
+# Keep byte-for-byte archive verification for historical builds, but don't
+# unpack the retired Crosswind placeholder into fresh current checkouts.
+RETIRED_ASSETS = {"assets/craft/fleet/crosswind.glb"}
 
 def file_hash(path):
     with path.open("rb") as source:
@@ -39,12 +42,14 @@ def main():
                         or not path.parts or path.parts[0] != "assets"
                         or not target.is_relative_to(ROOT)):
                     raise SystemExit(f"Unexpected asset path: {path}")
+                if member.filename in RETIRED_ASSETS:
+                    continue
                 if target.exists():
                     with bundle.open(member) as source:
                         if file_hash(target) != hashlib.file_digest(source, "sha256").hexdigest():
                             raise SystemExit(f"Local asset differs; not overwriting {path}")
             for member in contents:
-                if (ROOT / member.filename).exists():
+                if member.filename in RETIRED_ASSETS or (ROOT / member.filename).exists():
                     continue
                 target = ROOT / member.filename
                 target.parent.mkdir(parents=True, exist_ok=True)

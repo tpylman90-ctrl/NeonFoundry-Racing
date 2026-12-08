@@ -90,6 +90,9 @@ func run() -> void:
     check(game.profile.craft=="dunbar_yard_tug" and game.profile.balance==1139 and is_equal_approx(game.profile.redline_best,55.75),"Restored v25 equipped craft, credits and Redline best")
     check(DATA.ITEMS.forge07.vehicle_class=="E" and DATA.ITEMS.obsidian.vehicle_class=="A","FORGE prototype and A-class remain distinct")
     check(DATA.ITEMS.axiom_codex_helix.vehicle_class=="Exotic","Codex Helix is a separate Exotic")
+    check(DATA.ITEMS.crosswind.vehicle_class=="Exotic" and DATA.ITEMS.crosswind.price==3990
+        and DATA.maker_of("crosswind")=="Kestrel Dynamics","Crosswind kept its maker, class and price")
+    check(not ResourceLoader.exists("res://assets/craft/fleet/crosswind.glb"),"Retired Crosswind must not import in the current project")
     game.walk_controls.set_process_input(false)
     game.player.set_physics_process(false)
     game.player.set_process_unhandled_input(false)
@@ -142,6 +145,12 @@ func run() -> void:
         var camera_fit: bool=bounds.has_point(game.cockpit.position) if cabin_eye else game.cockpit.position.y>bounds.end.y
         check(bounds.size.x<=2.101 and bounds.size.z<=3.041 and camera_fit,"Road and camera fit "+id)
         check(visual.get_child(0).basis.z.z<0. and game.craft_pace==DATA.ITEMS[id].pace,"Orientation and tuning "+id)
+        if id=="crosswind":
+            var driver: Node3D=visual.find_child("DriverEye",true,false) as Node3D
+            check(driver!=null and game.cockpit.position.is_equal_approx(game.craft.to_local(driver.global_position)),
+                "Crosswind cockpit is aligned to its model's driver marker")
+            check(game.flight.rank=="Exotic" and is_equal_approx(game.flight.ceiling,135.0),
+                "Crosswind keeps Exotic flight tuning")
     var persisted := PROFILE.new(save)
     check(persisted.craft=="axiom_codex_helix" and persisted.balance==balance and is_equal_approx(persisted.redline_best,55.75),"New save preserves wallet and best time")
     for id: String in found:
@@ -156,6 +165,20 @@ func run() -> void:
         check(room.showcase.get_child_count()==1,"Always one mounted display craft")
         var on_pad := room.showcase.get_child(0) as Node3D
         check(on_pad.get_meta("display_craft")==id and tris(on_pad)==DATA.ITEMS[id].triangles,"Actual mesh loaded on pad: "+id)
+        if id=="crosswind":
+            var roof := on_pad.find_child("*Canopy*fairing*",true,false) as MeshInstance3D
+            var glass_preserved := false
+            var fairing_baked := false
+            if roof:
+                for j: int in roof.mesh.get_surface_count():
+                    var material := roof.mesh.surface_get_material(j) as BaseMaterial3D
+                    if material==null:
+                        continue
+                    if material.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED:
+                        glass_preserved=roof.get_active_material(j)==material
+                    else:
+                        fairing_baked=roof.get_active_material(j) is ShaderMaterial
+            check(glass_preserved and fairing_baked,"Crosswind glass remains clear and rear fairing is baked on the single pad")
     room.queue_free()
     game.shop_panel.open_panel("garage",game.profile)
     await process_frame
@@ -185,6 +208,18 @@ func run() -> void:
             await physics_frame
         touch(throttle,false)
         check(game.craft.position.z>19. and game.speed>0.,"Garages and accelerates from cradle for "+id)
+
+    var before_swap := ConfigFile.new()
+    var old_crosswind_save := "user://crosswind-before-swap-%d.cfg"%Time.get_ticks_usec()
+    before_swap.set_value("profile","version",1)
+    before_swap.set_value("profile","credits",201)
+    before_swap.set_value("profile","craft","crosswind")
+    before_swap.set_value("profile","owned",["yardbird","crosswind"])
+    check(before_swap.save(old_crosswind_save)==OK,"Saved Crosswind pre-swap fixture")
+    var old_crosswind := PROFILE.new(old_crosswind_save)
+    check(old_crosswind.craft=="crosswind" and old_crosswind.is_owned("crosswind") and old_crosswind.balance==201,
+        "Old Crosswind owners get R9 without repurchasing")
+    DirAccess.remove_absolute(ProjectSettings.globalize_path(old_crosswind_save))
     DirAccess.remove_absolute(ProjectSettings.globalize_path(save))
     print("FULL_FLEET_SMOKE: %s | 55 live roster IDs, 45 touch purchases & road passes, exact geometry, save compatibility, maker and class filters, single showcase pad"%("FAIL" if failed else "PASS"))
     quit(1 if failed else 0)

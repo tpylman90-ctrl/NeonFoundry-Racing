@@ -25,6 +25,11 @@ static func make(id: String, showroom: bool) -> Node3D:
     model.scale=Vector3.ONE*fit
     model.position=Vector3(pivot.x*fit,base-bounds.position.y*fit,pivot.z*fit)
     wrapper.add_child(model)
+    if entry.get("showroom_glass",false):
+        # Some craft share a single mesh between the windshield and painted
+        # fairing. Let the showroom bake the opaque surfaces only.
+        for leaf: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+            leaf.set_meta("keep_showroom_alpha",true)
     if entry.get("landing_rig","") == "bramble":
         # Godot imports the rest pose with the four soles deployed. Use the
         # actual fitted shoes instead of the legacy rectangular footprint.
